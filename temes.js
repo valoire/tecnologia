@@ -24,14 +24,13 @@ function menuSections(u,g,selected){
  if(u.id===2){
    extras.push(menuLink(linkOf(u,g,'ods'),'🌍','Laboratori dels 17 ODS','Explorador oficial i joc interactiu',selected==='ods'));
    extras.push(menuLink(linkOf(u,g,'fanal'),'🎄','Projecte · Fanalet de Halloween a Nadal','Reutilització, taller i càlcul energètic',selected==='fanal'));
-   extras.push(menuLink(linkOf(u,g,'debat'),'🎤','Debat amb equips i cronòmetre','Arguments, rèpliques i jurat',selected==='debat'));
  }else extras.push(menuLink(linkOf(u,g,'projecte'),'🧪','Projecte del grup','Taller, experimentació i aplicació',selected==='projecte'));
  extras.push(menuLink(linkOf(u,g,'repas'),'🎮','Repte final de la unitat','Comprova què has après',selected==='repas'));
  const resources=[menuLink(linkOf(u,g,'materials'),'📎','Documents i fotografies','Fitxes, materials i imatges disponibles',selected==='materials'),
  menuLink(linkOf(u,g,'esquema'),'🖼️','Esquema general','Repàs visual de la unitat',selected==='esquema')];
  return [
    accordion('📚 Temes centrals · una sessió cada dia',!selected || /^\d+$/.test(selected),topics),
-   accordion('🚀 Projectes, jocs i debats',!!selected&&['ods','fanal','debat','projecte','repas'].includes(selected),extras),
+   accordion('🚀 Projectes i jocs',!!selected&&['ods','fanal','projecte','repas'].includes(selected),extras),
    accordion('📂 Materials i recursos',!!selected&&['materials','esquema'].includes(selected),resources)
  ];
 }
@@ -156,11 +155,11 @@ function initUnit(){
      head.textContent='🎮 Joc per practicar els ODS';intro.hidden=true;
      extra.querySelectorAll('.exercise').forEach(s=>s.hidden=s.id!=='ods-quiz'&&s.id!=='ud2-concepts');
    }
- }else if(['ods','fanal','debat','projecte'].includes(selected)){
+ }else if(['ods','fanal','projecte'].includes(selected)){
    project.hidden=false;
    const head=document.getElementById('project-heading'),intro=document.getElementById('unit-project');
    if(u.id===2){
-    const cases={ods:['🌍 Els 17 ODS i el joc',['ods-explorer','ods-quiz']],fanal:['🎄 Projecte: transformem el fanalet',['fanal-energy']],debat:['🎤 Debat acadèmic amb cronòmetre',['ods-debate']]};
+    const cases={ods:['🌍 Els 17 ODS i el joc',['ods-explorer','ods-quiz']],fanal:['🎄 Projecte: transformem el fanalet',['fanal-energy']]};
     const choice=cases[selected]||cases.fanal;head.textContent=choice[0];intro.hidden=true;
     extra.querySelectorAll('.exercise').forEach(s=>s.hidden=!choice[1].includes(s.id));
    }

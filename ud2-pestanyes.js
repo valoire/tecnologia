@@ -149,7 +149,6 @@ function reorderExtras(originalGroups,panels,g,list){
  function getByTitle(fragment){return drop.find(d=>d.querySelector('.concept-title strong')?.textContent?.includes(fragment));}
  const ods=getByTitle('17 ODS');
  const fanal=getByTitle('Transformem el fanalet');
- const debat=getByTitle('Debat acadèmic');
  const ampliacio=getByTitle('Ampliació');
  const docs=getByTitle('Documents i fotografies')||list.querySelector(':scope > .concept-drop');
  // Els 17 ODS, directament al tema de l'Agenda 2030, en format consultable.
@@ -159,19 +158,14 @@ function reorderExtras(originalGroups,panels,g,list){
   if(explorer){makeODSCards(explorer);panels[1].insertBefore(explorer,panels[1].querySelector('.ud2-oral-questions'));}
   // L'antic joc no es mostra: hi ha un únic qüestionari final.
  }
- const extrasData=[
-  {title:'Projecte: del fanalet de Halloween al de Nadal',short:'Projecte de Nadal',tag:'PROJECTE DE TALLER',icon:'🎄',subtitle:'Reutilització, transformació i càlcul del consum de la il·luminació.',source:fanal},
-  {title:'Debat acadèmic a secundària',short:'Debat',tag:'ACTIVITAT D’ARGUMENTACIÓ',icon:'🎤',subtitle:'Mocions, equips, recerca, refutacions i cronòmetre.',source:debat}
- ];
- for(const meta of extrasData){
-  const i=panels.length;
-  const panel=createPanel(meta,i);
-  if(meta.source){
-   const body=meta.source.querySelector(':scope > .concept-content');
-   if(body){flattenChildren(body);panel.append(body);}
-  }
-  panels.push(panel);
- }
+ const projectPanel=createPanel({
+  title:'Projecte: del fanalet de Halloween al de Nadal',
+  short:'Projecte de Nadal',tag:'PROJECTE DE TALLER',icon:'🎄',
+  subtitle:'Reutilització, transformació i càlcul del consum de la il·luminació.'
+ },panels.length);
+ const projectBody=fanal?.querySelector(':scope > .concept-content');
+ if(projectBody){flattenChildren(projectBody);projectPanel.append(projectBody);}
+ panels.push(projectPanel);
  if(ampliacio){
   const body=ampliacio.querySelector(':scope > .concept-content');
   if(body){
@@ -196,46 +190,6 @@ function reorderExtras(originalGroups,panels,g,list){
   }
  }
  return null;
-}
-function addDebateExample(panel){
- if(!panel||panel.querySelector('#ud2-debate-exemple'))return;
- const block=n('section','ud2-debate-example');
- block.id='ud2-debate-exemple';
- block.setAttribute('aria-labelledby','ud2-debate-exemple-titol');
- const video=n('div','ud2-debate-video');
- appendText(video,'span','▶️ VÍDEO D’EXEMPLE','ud2-debate-kicker');
- const title=appendText(video,'h3','Mira un debat acadèmic de secundària');
- title.id='ud2-debate-exemple-titol';
- appendText(video,'p','Mira els torns de paraula, els arguments i les rèpliques d’una final de debat. El debat comença aproximadament al minut 7:30.');
- const link=appendText(video,'a','▶ Veure el debat de secundària a YouTube ↗','ud2-debate-video-link');
- link.href='https://youtu.be/7oNHT1DtI1w?si=QhhhnlMIDJTsFcHL';
- link.target='_blank';link.rel='noopener noreferrer';
- block.append(video);
- const sample=n('div','ud2-debate-motion');
- appendText(sample,'span','💬 EXEMPLE PER PREPARAR EL DEBAT','ud2-debate-kicker');
- appendText(sample,'h3','Tema: Cal mantenir les centrals nuclears mentre s’amplien les energies renovables?');
- appendText(sample,'p','Un mateix tema es pot defensar des de dues posicions. Aquests arguments serveixen d’exemple: cal justificar-los amb dades o situacions reals.');
- const wrap=n('div','ud2-debate-table-wrap');
- const table=n('table','ud2-debate-table');
- const thead=n('thead'),tr=n('tr');
- appendText(tr,'th','A FAVOR').setAttribute('scope','col');
- appendText(tr,'th','EN CONTRA').setAttribute('scope','col');
- thead.append(tr);table.append(thead);
- const tbody=n('tbody');
- const rows=[
-  ['Proporcionen electricitat de manera constant, independentment del vent i del sol.','Generen residus radioactius que necessiten una gestió segura durant molt de temps.'],
-  ['Les emissions de CO₂ al llarg del seu cicle de vida són baixes.','La construcció i el desmantellament requereixen temps i inversions importants.'],
-  ['Poden complementar les renovables quan no produeixen prou energia.','Cal mantenir controls de seguretat estrictes davant de possibles accidents.']
- ];
- rows.forEach(([favor,contra])=>{
-  const row=n('tr');appendText(row,'td',favor);appendText(row,'td',contra);tbody.append(row);
- });
- table.append(tbody);wrap.append(table);sample.append(wrap);
- appendText(sample,'p','Ara, en equips, afegiu exemples i prepareu una resposta als arguments de l’altre grup.','ud2-debate-prompt');
- block.append(sample);
- const content=panel.querySelector(':scope > .concept-content');
- if(content)panel.insertBefore(block,content);
- else panel.append(block);
 }
 function install(){
  const query=new URLSearchParams(location.search);
@@ -272,15 +226,8 @@ function install(){
  const actA=appendText(odsLinks,'a','ONU · Campanya Actua Ara ↗');
  actA.href='https://www.un.org/es/actnow';actA.target='_blank';actA.rel='noopener noreferrer';
  panels[1].insertBefore(odsLinks,panels[1].querySelector('.ud2-oral-questions'));
- const debatLinks=n('div','ud2-context-links');
- appendText(debatLinks,'h3','Material per preparar el debat');
- const fiche=appendText(debatLinks,'a','Fitxa imprimible · Investigació dels ODS i debat ↗');
- fiche.href='fitxa-ud2.html';debatLinks.setAttribute('aria-label','Material del debat');
- panels[8].append(debatLinks);
- addDebateExample(panels[8]);
  const allMeta=TEMES.concat([
-  {title:'Projecte: fanalet de Nadal',short:'Projecte',tag:'TALLER',icon:'🎄'},
-  {title:'Debat acadèmic',short:'Debat',tag:'ARGUMENTACIÓ',icon:'🎤'}
+  {title:'Projecte: fanalet de Nadal',short:'Projecte',tag:'TALLER',icon:'🎄'}
  ]);
  allMeta.forEach((meta,i)=>{
   const tab=createTab(meta,i,'ud2-main-panel-'+i);
@@ -336,7 +283,6 @@ function install(){
  // El qüestionari de 10 preguntes queda sempre al FINAL de tota la UD2.
  const footer=n('div','ud2-after-tabs');
  appendText(footer,'span','✦ AVALUACIÓ FINAL','ud2-main-eyebrow');
- // Els documents ja són als apartats d’Agenda 2030 i Debat.
  footer.append(oldQuiz);
  hub.append(footer);
  const initial=Number(query.get('tema'));

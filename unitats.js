@@ -18,7 +18,7 @@ const UNITATS=[
   },
   {
     id:2,nom:'Tecnologia sostenible',
-    resum:'Els ODS de l’ONU, els recursos naturals i les decisions tecnològiques: investiga, debat i proposa.',
+    resum:'Els ODS de l’ONU, els recursos naturals i les decisions tecnològiques: investiga i proposa.',
     objectius:['Conèixer l’Agenda 2030 i relacionar els ODS amb problemes reals.','Explicar els impactes de l’extracció, l’energia, l’aigua i la mobilitat.','Diferenciar economia lineal i economia circular al llarg del cicle de vida.','Defensar una opinió amb dades, escoltar altres punts de vista i proposar millores per a l’institut.'],
     blocs:[
       {titol:'1. Què vol dir desenvolupament sostenible?',paragrafs:['Una tecnologia és útil quan resol un problema. Però, si per fer-ho esgotem materials, generem residus o deixem persones sense accés a la solució, hem de revisar-la. El desenvolupament sostenible busca cobrir les necessitats presents sense perjudicar les possibilitats de les generacions futures.','Una bona decisió equilibra tres dimensions que sovint entren en tensió: la protecció dels ecosistemes, el benestar i els drets de les persones, i la viabilitat econòmica. També demana participació ciutadana, adaptació al context local i revisió de les solucions a mesura que canvien les necessitats.','Exemple propi: un sistema d’il·luminació de pati amb sensors pot estalviar electricitat, però també hem d’estudiar-ne el cost, la reparabilitat i si la llum és suficient per circular amb seguretat.'],punts:['Dimensió ambiental: biodiversitat, aigua, energia, emissions i residus.','Dimensió social: salut, igualtat, accessibilitat, seguretat i condicions laborals.','Dimensió econòmica: inversió, costos de funcionament i manteniment, vida útil i benefici real.','Principi de participació: cal escoltar tant les persones expertes com les que utilitzaran la solució.']},
@@ -30,7 +30,7 @@ const UNITATS=[
       {titol:'7. Cicle de vida i economia circular',paragrafs:['El cicle de vida d’un producte inclou l’extracció de materials, la fabricació, el transport, l’ús i la gestió final. Un producte pot consumir poca energia en funcionament i, alhora, haver requerit molts recursos per fabricar-se.','L’economia lineal segueix el camí «extreure → fabricar → utilitzar → llençar». L’economia circular intenta reduir residus i conservar els materials en ús: prevenir, reparar, reutilitzar, compartir i, quan toca, reciclar. Reciclar ajuda, però normalment és millor evitar generar residus.'],punts:['Exemple: reparar una cadira abans de comprar-ne una de nova.','Exemple: dissenyar un objecte que es pugui desmuntar i substituir peces.','Exemple: compartir eines que només s’utilitzen de tant en tant.']}],
     optativa:'Projecte real de la UD2: transformarem el fanalet de Halloween en una decoració de Nadal reutilitzant-ne l’estructura. Dissenya elements nadalencs desmuntables, reutilitza retalls i peces que ja teniu, i revisa l’ús de LEDs de baixa tensió. Documenta amb un abans/després, una llista de materials recuperats, el consum estimat de la llum i una reflexió sobre els ODS 7, 12 i 13. No cal començar un fanalet nou: el repte és adaptar el que ja tenim.',
     e:'Investigació de 4t E: compara dues formes d’il·luminar o decorar el fanalet reciclat sense malbaratar recursos. Formula una hipòtesi, mesura la potència i les hores d’ús o pesa els materials reutilitzats, calcula el consum estimat i representa les dades. Conclou quina opció és millor i quins límits tenen les mesures.',
-    esquema:'ud2',peu:'L’economia circular intenta allargar la vida dels productes i reduir residus.',recursos:[{nom:'Fitxa imprimible · investigació dels ODS i debat',url:'fitxa-ud2.html'},{nom:'ONU · Els 17 Objectius de Desenvolupament Sostenible',url:'https://sdgs.un.org/es/goals'},{nom:'ONU · Campanya Actua Ara',url:'https://www.un.org/es/actnow'}],fotos:[]
+    esquema:'ud2',peu:'L’economia circular intenta allargar la vida dels productes i reduir residus.',recursos:[{nom:'ONU · Els 17 Objectius de Desenvolupament Sostenible',url:'https://sdgs.un.org/es/goals'},{nom:'ONU · Campanya Actua Ara',url:'https://www.un.org/es/actnow'}],fotos:[]
   },
   {
     id:3,nom:'Habitatges sostenibles',
@@ -215,7 +215,7 @@ function renderUD2Activities(host,g){
       </details>
       <details class="study-more"><summary>Ampliació per preparar Batxillerat: els quatre principis de la termodinàmica</summary>
         <ul><li><strong>Principi zero:</strong> si dos cossos estan per separat en equilibri tèrmic amb un tercer, també ho estan entre ells; això permet definir la temperatura.</li><li><strong>Primer principi:</strong> l’energia no es crea del no-res ni desapareix; es transfereix i es transforma.</li><li><strong>Segon principi:</strong> els processos espontanis tenen una direcció i l’entropia total d’un sistema aïllat no disminueix.</li><li><strong>Tercer principi:</strong> en apropar-se al zero absolut, l’entropia d’un cristall perfecte amb estat fonamental únic tendeix a zero.</li></ul>
-        <p>No cal memoritzar-los tots per participar en el debat: utilitza’ls per entendre per què una màquina real no transforma tota l’energia en treball útil.</p>
+        <p>Aquests principis ajuden a entendre per què una màquina real no transforma tota l’energia en treball útil.</p>
       </details>
     </div>
     <div class="exercise" id="ods-explorer"><h3>Explora els 17 ODS</h3>
@@ -235,18 +235,6 @@ function renderUD2Activities(host,g){
       <div class="energy-answer" role="status" aria-live="polite"><span>Energia estimada</span><strong id="light-energy">0,240 kWh</strong><small>E (kWh) = P (W) × hores/dia × dies ÷ 1000</small></div>
       <p class="subtle">Calculadora de consum elèctric durant l’ús; no mesura l’impacte total ni el consum de fabricació. Només cal fer servir circuits de baixa tensió i treballar seguint les normes del taller.</p>
       <ul><li><strong>Abans:</strong> fotografia el fanalet de Halloween i identifica què es pot conservar.</li><li><strong>Transformació:</strong> incorpora decoració nadalenca desmuntable, preferiblement amb retalls recuperats.</li><li><strong>Després:</strong> fotografia el resultat i justifica quins materials i quanta energia heu estalviat o estimat.</li></ul>
-    </div>
-    <div class="exercise" id="ods-debate"><h3>Debat acadèmic a secundària</h3>
-      <p>Debat estructurat amb una <strong>moció</strong> clara, equip afirmatiu, equip negatiu, moderació i jurat. No és una baralla ni un concurs de cridar: guanya força l’argument més ben defensat, no necessàriament el més popular.</p>
-      <label class="field-label" for="debate-topic">Quina qüestió debatrem?</label>
-      <select id="debate-topic" class="simple-select"><option value="0">Moció 1 · Cal reparar abans de comprar nous dispositius?</option><option value="1">Moció 2 · Cal limitar els cotxes davant de l’institut?</option><option value="2">Moció 3 · Els governs han d’assumir la major responsabilitat pels ODS?</option><option value="3">Moció 4 · És millor reutilitzar el fanalet que fabricar-ne un de nou?</option></select>
-      <div class="debate-prompt" id="debate-prompt" aria-live="polite"></div>
-      <h4>Els quatre rols</h4><div class="debate-roles"><div><strong>Equip afirmatiu</strong><span>Defensa la moció amb proves.</span></div><div><strong>Equip negatiu</strong><span>Explica objeccions amb proves.</span></div><div><strong>Moderació</strong><span>Controla torns i respecte.</span></div><div><strong>Jurat</strong><span>Escolta, anota i valora la qualitat dels arguments.</span></div></div>
-      <h4>Format de debat adaptat a l’aula</h4>
-      <ol><li><strong>Recerca prèvia:</strong> cada equip consulta almenys dues fonts i prepara fets, arguments i possibles objeccions.</li><li><strong>Obertures:</strong> 90 segons per equip per presentar la posició.</li><li><strong>Interrogatori creuat:</strong> 2 minuts de preguntes breus entre equips, amb moderació.</li><li><strong>Refutacions:</strong> 60 segons per equip per respondre a arguments concrets.</li><li><strong>Conclusions:</strong> 60 segons per equip; després el jurat explica la seva decisió amb criteris.</li></ol>
-      <div class="debate-timer"><label class="field-label" for="debate-round">Cronòmetre dels torns</label><div class="timer-row"><select id="debate-round" class="simple-select"><option value="90">Obertura · 1:30</option><option value="120">Preguntes creuades · 2:00</option><option value="60">Refutació o conclusió · 1:00</option></select><strong id="debate-clock" aria-live="off">01:30</strong></div><div class="timer-buttons"><button type="button" class="button" id="debate-start">Comença</button><button type="button" class="button secondary" id="debate-reset">Reinicia el torn</button></div></div>
-      <p class="subtle">El jurat valora: <strong>evidències (40 %), capacitat de refutar amb respecte (30 %), claredat (20 %) i escolta (10 %).</strong> Són criteris orientatius per al joc, no una nota de la web.</p>
-      <a class="button secondary" href="fitxa-ud2.html" target="_blank" rel="noopener">Obrir la fitxa per investigar i preparar el debat ↗</a>
     </div>
   `;
   host.append(container);
@@ -296,178 +284,4 @@ function renderUD2Activities(host,g){
   function calculate(){const v=[power,hours,days].map(input=>Math.max(0,Number(input.value)||0));energy.textContent=(v[0]*v[1]*v[2]/1000).toLocaleString('ca-ES',{maximumFractionDigits:4,minimumFractionDigits:3})+' kWh'}
   for(const el of [power,hours,days])el.addEventListener('input',calculate);
   calculate();
-
-  const debates=[
-  {
-    "isSample": true,
-    "icon": "🌳",
-    "short": "Arbres al pati",
-    "summary": "Exemple per fer a classe: aprendrem a defensar dues opinions sobre un canvi al pati.",
-    "question": "Cal plantar més arbres al pati de l’institut?",
-    "ods": "ODS 11, 13 i 15",
-    "pro": "Els arbres poden crear zones d’ombra durant els dies calorosos. També afavoreixen la biodiversitat i poden fer més agradable el pati. Un espai amb vegetació pot ajudar a millorar el benestar de l’alumnat.",
-    "contra": "Els arbres joves necessiten aigua i cures per créixer. Les arrels i l’espai que ocupen poden condicionar l’ús del pati. Caldria planificar la despesa, les espècies adequades i el manteniment.",
-    "data": "On els plantaríem, quanta aigua necessitarien i quin cost tindria mantenir-los?"
-  },
-  {
-    "icon": "⚛️",
-    "short": "Centrals nuclears",
-    "summary": "Valorem si cal mantenir aquesta font d’electricitat mentre augmenten les energies renovables.",
-    "question": "Cal mantenir les centrals nuclears mentre s’amplien les energies renovables?",
-    "ods": "ODS 7 i 13",
-    "pro": "Generen electricitat de manera estable amb baixes emissions de CO₂ durant el funcionament. Això pot ajudar a cobrir la demanda quan el sol o el vent no produeixen prou energia. La continuïtat de la producció pot donar estabilitat al sistema elèctric mentre es despleguen altres fonts.",
-    "contra": "Produeixen residus radioactius que requereixen una gestió segura a llarg termini. També cal mantenir controls de seguretat estrictes i preveure el cost de desmantellar les instal·lacions. Construir noves centrals pot requerir molts anys i una inversió elevada.",
-    "data": "Com comparem les emissions, els costos, la seguretat i els residus de cada font?"
-  },
-  {
-    "icon": "♻️",
-    "short": "Plàstics d’un sol ús",
-    "summary": "Imaginem un institut sense envasos d’un sol ús i pensem com afectaria el dia a dia.",
-    "question": "Cal prohibir els envasos de plàstic d’un sol ús a l’institut?",
-    "ods": "ODS 12 i 14",
-    "pro": "Es reduirien residus i es fomentarien alternatives reutilitzables. Amb ampolles i carmanyoles reutilitzables, el centre podria generar menys brossa cada dia. Reduir els envasos també pot facilitar la separació dels residus al centre.",
-    "contra": "Cal garantir alternatives accessibles i pràctiques per a tothom. Sense fonts d’aigua i recipients assequibles, la prohibició podria crear dificultats a algunes famílies. Alguns productes necessiten envasos adequats per garantir-ne la higiene i la conservació.",
-    "data": "Quants envasos llencem al centre i quin impacte tenen les alternatives?"
-  },
-  {
-    "icon": "🚗",
-    "short": "Cotxes a l’institut",
-    "summary": "Analitzem si s’hauria de limitar l’arribada de cotxes a la porta del centre.",
-    "question": "Cal restringir l’accés dels cotxes particulars a l’entrada del Rovira-Forns?",
-    "ods": "ODS 11 i 13",
-    "pro": "L’entorn podria ser més segur i menys contaminat. Menys vehicles a la porta també podria reduir el soroll i els riscos per als vianants. Un entorn amb menys trànsit podria animar més alumnes a arribar a peu o en bicicleta.",
-    "contra": "Algunes famílies necessiten alternatives de transport que no sempre existeixen. Abans de restringir l’accés cal estudiar rutes segures, transport públic i necessitats de mobilitat. Cal preveure excepcions per a persones amb mobilitat reduïda i necessitats especials.",
-    "data": "Quin trànsit hi ha a l’entrada i quines alternatives reals tenim?"
-  },
-  {
-    "icon": "☀️",
-    "short": "Plaques solars",
-    "summary": "Debatem si els edificis públics haurien d’instal·lar plaques solars quan sigui possible.",
-    "question": "Cal instal·lar plaques solars als edificis públics sempre que sigui viable?",
-    "ods": "ODS 7, 11 i 13",
-    "pro": "Es pot produir electricitat renovable prop d’on es consumeix. Una part del consum de cada edifici podria cobrir-se amb energia generada al mateix sostre. A llarg termini, la instal·lació pot disminuir una part de la factura elèctrica.",
-    "contra": "La inversió inicial i el manteniment poden dificultar alguns projectes. Cal comprovar l’orientació, l’estat de la coberta i si el cost compensa l’energia que es produirà. La producció és variable i no hi ha generació solar durant la nit.",
-    "data": "Quin estalvi energètic i econòmic es pot aconseguir?"
-  },
-  {
-    "icon": "🔧",
-    "short": "Reparar dispositius",
-    "summary": "Pensem quan convé reparar un aparell electrònic en lloc de comprar-ne un altre.",
-    "question": "Cal reparar els dispositius electrònics abans de comprar-ne de nous sempre que sigui viable?",
-    "ods": "ODS 9 i 12",
-    "pro": "La reparació pot evitar residus i allargar la vida útil dels aparells. Aprofitar components que encara funcionen pot evitar fabricar aparells nous innecessàriament. Reparar també ajuda a valorar els coneixements i els oficis tècnics.",
-    "contra": "Algunes reparacions poden resultar massa cares o poc eficients. Si l’aparell és molt antic o no té recanvis, pot ser més raonable substituir-lo i reciclar-lo correctament. Un aparell nou pot consumir menys energia que un model molt antic.",
-    "data": "Com comparem el cost, la durada i l’impacte ambiental?"
-  },
-  {
-    "icon": "🤖",
-    "short": "IA a les aules",
-    "summary": "Decidim si la intel·ligència artificial pot ajudar a aprendre i amb quines normes.",
-    "question": "Cal permetre l’ús supervisat de la intel·ligència artificial als treballs escolars?",
-    "ods": "ODS 4 i 9",
-    "pro": "Amb criteris clars, la IA pot ajudar a aprendre i a programar. Pot servir per detectar errors i explorar solucions, sempre que l’alumnat comprovi el que proposa. Pot oferir pistes i explicacions adaptades quan un alumne no entén un problema.",
-    "contra": "Sense supervisió pot generar dependència, errors i desigualtats. També pot portar a copiar respostes sense entendre-les o a confiar en informació incorrecta. Cal protegir les dades personals i comprovar d’on surt la informació.",
-    "data": "Quines normes i proves mostrarien si realment millora l’aprenentatge?"
-  },
-  {
-    "icon": "💧",
-    "short": "Aigua i sequera",
-    "summary": "Reflexionem sobre els límits del consum d’aigua quan hi ha períodes de sequera.",
-    "question": "Cal limitar obligatòriament el consum d’aigua durant els períodes de sequera?",
-    "ods": "ODS 6, 11 i 13",
-    "pro": "Els límits poden ajudar a preservar les reserves per als usos essencials. Així es pot prioritzar l’aigua per beure, la higiene i altres necessitats bàsiques. Reduir els usos no essencials pot ajudar a conservar l’aigua dels embassaments.",
-    "contra": "Les restriccions poden afectar de manera desigual famílies i serveis. Una mateixa limitació per a tothom pot ser injusta si no es tenen en compte les necessitats de cada llar o servei. Algunes activitats econòmiques poden patir pèrdues si no hi ha mesures de suport.",
-    "data": "Quines dades d’aigua disponible i de consum necessitem?"
-  },
-  {
-    "icon": "⛏️",
-    "short": "Mines per a bateries",
-    "summary": "Debatem l’extracció dels minerals que s’utilitzen per fabricar bateries.",
-    "question": "Cal autoritzar noves mines de minerals necessaris per fabricar bateries?",
-    "ods": "ODS 9, 12 i 15",
-    "pro": "Les bateries faciliten l’emmagatzematge d’energia i la mobilitat elèctrica. Aconseguir minerals pot facilitar tecnologies que redueixen l’ús de combustibles fòssils. Produir alguns minerals més a prop pot disminuir la dependència de proveïdors llunyans.",
-    "contra": "L’extracció pot afectar ecosistemes i comunitats locals. Cal valorar el consum d’aigua, els residus de la mina i els possibles efectes sobre el territori. Una mina pot transformar el paisatge i tenir efectes que duren molts anys.",
-    "data": "Quines opcions de reciclatge i alternatives a la mineria existeixen?"
-  },
-  {
-    "icon": "🚌",
-    "short": "Transport públic gratuït",
-    "summary": "Ens preguntem si viatjar sense pagar bitllet reduiria l’ús del cotxe.",
-    "question": "Cal fer gratuït el transport públic per reduir l’ús del cotxe?",
-    "ods": "ODS 10, 11 i 13",
-    "pro": "Pot facilitar la mobilitat i animar a utilitzar transports col·lectius. La gratuïtat pot ajudar especialment les persones amb menys recursos a desplaçar-se. Si més persones deixen el cotxe, també es podria reduir part de la contaminació.",
-    "contra": "Cal finançar el servei i garantir-ne la qualitat i la freqüència. Si augmenten els viatgers sense ampliar les línies, el servei podria saturar-se. La gratuïtat per si sola no resol la manca de línies o d’horaris adequats.",
-    "data": "Quant costaria i com canviaria l’ús del transport?"
-  },
-  {
-    "icon": "🌍",
-    "short": "Responsabilitat pels ODS",
-    "summary": "Valorem qui hauria de liderar els canvis: governs, empreses o ciutadania.",
-    "question": "Els governs i les empreses han d’assumir més responsabilitat pels ODS que la ciutadania?",
-    "ods": "ODS 12, 13, 16 i 17",
-    "pro": "Les lleis i les infraestructures tenen un impacte molt gran. Poden canviar normes i processos de producció amb efectes sobre moltes persones. Les empreses poden reduir l’impacte canviant materials, transports i consum d’energia.",
-    "contra": "Els hàbits de consum i la participació també poden impulsar canvis. Si la ciutadania no canvia hàbits ni exigeix responsabilitats, les mesures institucionals poden ser insuficients. Les decisions quotidianes de moltes persones també sumen un impacte important.",
-    "data": "Quines accions han tingut resultats mesurables i qui les ha impulsades?"
-  }
-];
-  const select=container.querySelector('#debate-topic'),prompt=container.querySelector('#debate-prompt');
-
-  select.replaceChildren();
-  const topicGrid=document.createElement('div');
-  topicGrid.className='debate-topic-grid';
-  topicGrid.setAttribute('role','group');
-  topicGrid.setAttribute('aria-label','Una mostra i deu temes per escollir el debat');
-  const topicButtons=[];
-  debates.forEach((d,i)=>{
-    const label=d.isSample?'MOSTRA':i+'. TEMA';
-    const opt=document.createElement('option');opt.value=String(i);opt.textContent=label+' · '+d.short;select.append(opt);
-    const button=document.createElement('button');button.type='button';button.className='debate-topic-card'+(d.isSample?' is-sample':'');
-    button.setAttribute('aria-label',(d.isSample?'Mostra':'Tema '+i)+': '+d.question);
-    const icon=document.createElement('span');icon.className='debate-topic-icon';icon.textContent=d.icon;
-    const copy=document.createElement('span');copy.className='debate-topic-copy';
-    const n=document.createElement('small');n.textContent=label;
-    const name=document.createElement('strong');name.textContent=d.short;
-    const description=document.createElement('span');description.className='debate-topic-summary';description.textContent=d.summary||'';
-    copy.append(n,name,description);button.append(icon,copy);
-    button.addEventListener('click',()=>{select.value=String(i);drawDebate()});
-    topicGrid.append(button);topicButtons.push(button);
-  });
-  const heading=container.querySelector('label[for="debate-topic"]');
-  if(heading){
-    heading.textContent='Tria el tema que vols debatre';
-    heading.classList.add('debate-picker-heading');
-    const note=document.createElement('p');note.className='debate-picker-help';
-    note.textContent='Comença amb la MOSTRA per veure com funciona. Després tria un dels deu temes i prepara els teus arguments.';
-    heading.after(note);
-  }
-  select.hidden=true;
-  select.after(topicGrid);
-  function drawDebate(){const d=debates[Number(select.value)];prompt.replaceChildren();
-    topicButtons.forEach((btn,i)=>{
-      const isCurrent=i===Number(select.value);
-      btn.classList.toggle('is-selected',isCurrent);
-      btn.setAttribute('aria-pressed',String(isCurrent));
-    });
-    const title=document.createElement('h4');title.textContent=d.question;prompt.append(title);
-    for(const [label,txt] of [['ODS relacionats',d.ods],['Una raó a favor',d.pro],['Una objecció possible',d.contra],['Quina prova necessitem?',d.data]]){const p=document.createElement('p');const strong=document.createElement('strong');strong.textContent=label+': ';p.append(strong,document.createTextNode(txt));prompt.append(p)}
-  }
-  select.addEventListener('change',drawDebate);drawDebate();
-
-  const round=container.querySelector('#debate-round'),clock=container.querySelector('#debate-clock'),start=container.querySelector('#debate-start'),reset=container.querySelector('#debate-reset');
-  let left=Number(round.value),timer=null,deadline=0;
-  function stopTimer(){if(timer!==null){clearInterval(timer);timer=null}start.textContent='Comença'}
-  function formatClock(){clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')}
-  function resetTimer(){stopTimer();left=Number(round.value);clock.classList.remove('time-up');clock.removeAttribute('aria-label');formatClock()}
-  start.addEventListener('click',()=>{
-    if(timer!==null){stopTimer();return}
-    if(left===0)left=Number(round.value);
-    start.textContent='Pausa';clock.classList.remove('time-up');formatClock();deadline=Date.now()+left*1000;
-    timer=setInterval(()=>{left=Math.max(0,Math.ceil((deadline-Date.now())/1000));formatClock();if(left===0){stopTimer();clock.classList.add('time-up');clock.setAttribute('aria-label','Temps esgotat')}},250);
-  });
-  round.addEventListener('change',resetTimer);reset.addEventListener('click',resetTimer);resetTimer();
-
-  if(g==='e'){
-    const note=document.createElement('p');note.className='subtle';note.textContent='4t E: abans del debat, utilitzeu les vostres pròpies mesures o dades anònimes com a evidència. Expliqueu el mètode i les seves limitacions.';
-    container.querySelector('#ods-debate').append(note);
-  }
 }

@@ -139,7 +139,6 @@ function extras(u,g,selected){
   const get=id=>c.querySelector('#'+id);
   collection.push(innerDetail('Els 17 ODS + joc','Descobreix els ODS de la ONU i resol el repte','🌍',[get('ods-explorer'),get('ods-quiz')],selected==='ods'));
   collection.push(innerDetail('Projecte de Nadal','Transforma el fanalet de Halloween i calcula el consum','🎄',[project(u,g),get('fanal-energy')],selected==='fanal'));
-  collection.push(innerDetail('Debat acadèmic','Arguments, torns, jurat i cronòmetre','🎤',get('ods-debate'),selected==='debat'));
   collection.push(innerDetail('Repàs i ampliació','Consolida els coneixements i prepara Batxillerat','🏆',[get('ud2-concepts'),review(u)],selected==='repas'));
  }else{
   collection.push(innerDetail('Projecte del grup','Taller i pràctica de la unitat','🧪',project(u,g),selected==='projecte'));
@@ -157,7 +156,7 @@ function groupIndex(u,g,selected){
  ];
  return [
   section('📚 Temes centrals · un cada dia',!focus||/^\d+$/.test(focus),topics),
-  section('🚀 Projectes, debats i jocs',['ods','fanal','debat','projecte','repas'].includes(focus),supplementary),
+  section('🚀 Projectes i jocs',['ods','fanal','projecte','repas'].includes(focus),supplementary),
   section('📂 Materials i recursos',['materials','esquema'].includes(focus),resources)
  ];
 }

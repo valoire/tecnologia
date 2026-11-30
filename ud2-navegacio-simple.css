@@ -1,7 +1,7 @@
 /* UD2: quatre camins clars. Continguts originals intactes. */
 .ud2-simple-menu{margin:18px 0 22px;scroll-margin-top:90px}
 .ud2-simple-menu-heading{font-size:clamp(21px,2.8vw,27px);font-weight:900;color:#73328d;margin:0 0 14px}
-.ud2-simple-menu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.ud2-simple-menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
 .ud2-simple-menu-button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:116px;padding:16px;text-align:left;background:#fff;border:2px solid #e9c8e4;border-radius:16px;box-shadow:0 4px 12px #672c8210;color:#663076;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .ud2-simple-menu-button:hover,.ud2-simple-menu-button:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px #672c8220}
 .ud2-simple-menu-icon{font-size:29px;line-height:1}
@@ -10,11 +10,10 @@
 .ud2-simple-menu-words small{font-size:12px;font-weight:600;color:#6b6071;line-height:1.35}
 .ud2-simple-menu-0{border-top:5px solid #ee8a19}
 .ud2-simple-menu-1{border-top:5px solid #25845d;background:#f5fff9}
-.ud2-simple-menu-2{border-top:5px solid #9659d8}
-.ud2-simple-menu-3{border-top:5px solid #db4b99;background:#fff8fd}
+.ud2-simple-menu-2{border-top:5px solid #db4b99;background:#fff8fd}
 .ud2-simple-menu-button.is-current{border-color:#9b4abb;background:#f8efff;box-shadow:0 0 0 3px #ca90d42c}
 .ud2-simple-menu-1.is-current{background:#e3f8eb;border-color:#25845d}
-.ud2-simple-menu-3.is-current{background:#ffe8f5;border-color:#cc4a91}
+.ud2-simple-menu-2.is-current{background:#ffe8f5;border-color:#cc4a91}
 .ud2-theory-choose{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 14px;margin:16px 0 11px;padding:0 2px}
 .ud2-theory-choose strong{color:#78378e;font-size:17px;font-weight:900}
 .ud2-theory-choose span{color:#715f75;font-size:13px}
@@ -117,8 +116,8 @@
 }
 @media(prefers-reduced-motion:reduce){.ud2-topic-redesign .ud2-mini-answer{transition:none}}
 
-/* Quatre opcions principals, incloent el qüestionari independent. */
-.ud2-simple-menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* Tres opcions principals, incloent el qüestionari independent. */
+.ud2-simple-menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ud2-topic-redesign .ud2-final-quiz-footer{
  margin:42px 0 10px;padding-top:25px;border-top:5px solid #e2b6d8;
  scroll-margin-top:75px;
@@ -132,7 +131,7 @@
 /* Qüestionari visible únicament a la seva pestanya. */
 .ud2-topic-redesign .ud2-final-quiz-footer[hidden]{display:none!important}
 
-/* Navegació principal de la UD2: quatre accessos centrats. */
+/* Navegació principal de la UD2: tres accessos centrats. */
 .ud2-topic-redesign .ud2-simple-menu{
  display:flex;
  flex-direction:column;
@@ -152,7 +151,7 @@
 }
 .ud2-topic-redesign .ud2-simple-menu-grid{
  display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
+ grid-template-columns:repeat(3,minmax(0,1fr));
  gap:12px;
  width:100%;
  max-width:960px;
@@ -218,13 +217,6 @@
  color:#155d3a;
 }
 .ud2-topic-redesign .ud2-simple-menu-1 .ud2-simple-menu-words small{color:#346649}
-.ud2-topic-redesign .ud2-simple-menu-button.ud2-simple-menu-2{
- background:linear-gradient(125deg,#ffebce,#ffd39a);
- border:2px solid #e8b36d;
- border-top:6px solid #e58a1f;
- color:#754015;
-}
-.ud2-topic-redesign .ud2-simple-menu-2 .ud2-simple-menu-words small{color:#805633}
 .ud2-topic-redesign .ud2-simple-menu-button.is-current{
  box-shadow:0 0 0 3px rgba(97,41,95,.13),0 10px 22px rgba(75,42,78,.14);
 }
@@ -235,10 +227,6 @@
 .ud2-topic-redesign .ud2-simple-menu-1.is-current{
  background:linear-gradient(125deg,#c7efd4,#91d7b1);
  border-color:#207b4e;
-}
-.ud2-topic-redesign .ud2-simple-menu-2.is-current{
- background:linear-gradient(125deg,#ffe1b6,#ffc178);
- border-color:#cc781e;
 }
 .ud2-topic-redesign .ud2-simple-menu-button:focus-visible{
  outline:3px solid #77318e;
@@ -723,6 +711,5 @@
 }
 
 .ud2-topic-redesign .ud2-panel-frame[hidden]{display:none!important}
-.ud2-topic-redesign .ud2-simple-menu-button.ud2-simple-menu-3{background:linear-gradient(125deg,#ffe2f2,#f6d4fa);border:2px solid #da9acc;border-top:6px solid #c84d9d;color:#763176}
-.ud2-topic-redesign .ud2-simple-menu-3.is-current{background:linear-gradient(125deg,#fbd2eb,#edc0f1);border-color:#b9438d}
-@media(max-width:960px) and (min-width:641px){.ud2-topic-redesign .ud2-simple-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ud2-topic-redesign .ud2-simple-menu-button.ud2-simple-menu-2{background:linear-gradient(125deg,#ffe2f2,#f6d4fa);border:2px solid #da9acc;border-top:6px solid #c84d9d;color:#763176}
+.ud2-topic-redesign .ud2-simple-menu-2.is-current{background:linear-gradient(125deg,#fbd2eb,#edc0f1);border-color:#b9438d}

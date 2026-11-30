@@ -251,7 +251,6 @@ function allConcepts(u,g){
   activities.append(concept('Transformem el fanalet de Halloween a Nadal','Projecte de taller i energia',p,'🎄'));
   const ods=N('div','concept-reading');ods.append(get('ods-explorer'),get('ods-quiz'));
   activities.append(concept('Explora i practica els 17 ODS','Explorador interactiu i qüestionari',ods,'🌍'));
-  activities.append(concept('Debat acadèmic a l’estil nord-americà','Equips, arguments, torns i cronòmetre',get('ods-debate'),'🎤'));
   activities.append(concept('Ampliació: idees per Batxillerat','Fórmules i principis de termodinàmica',get('ud2-concepts'),'🎓'));
  }else{
   activities.append(concept('Projecte del grup','Activitat pràctica',projectContent(u,g),'🧪'));
