@@ -43,6 +43,110 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 .energy-flow .flow-equation{grid-column:1/-1;text-align:center;font-weight:750}
 @media(max-width:560px){.energy-flow figcaption{grid-template-columns:1fr;gap:8px}.energy-flow .flow-key{border-top:0;border-left:4px solid;padding:0 0 0 8px}.energy-flow .flow-key:first-child{border-color:#be561c}.energy-flow .flow-equation{text-align:left}}
 </style>
+<style>
+.motor-sim{margin:20px 0 23px;padding:21px;border:2px solid #a8d3e9;border-radius:20px;background:linear-gradient(120deg,#eef8ff,#fff 66%);color:#315c78}
+.motor-sim h3{margin:0 0 7px;color:#185d8a;font-size:1.4rem}
+.motor-sim>.sim-lead{margin:0 0 15px;line-height:1.56}
+.sim-layout{display:grid;grid-template-columns:minmax(245px,.9fr) minmax(270px,1.1fr);gap:17px;align-items:stretch}
+.sim-machine{background:#f5faff;border:1px solid #b9d9eb;border-radius:15px;padding:8px;min-width:0}
+.sim-machine svg{display:block;width:100%;max-height:365px}
+.sim-info{display:flex;flex-direction:column;gap:12px;justify-content:center}
+.sim-phase{border-radius:15px;background:#fff;padding:17px;border:1.5px solid #cbdfea;min-height:165px}
+.sim-phase .sim-kicker{display:inline-block;font-weight:900;color:#4484a8;letter-spacing:.04em;font-size:.81rem;text-transform:uppercase}
+.sim-phase h4{font-size:1.4rem;margin:5px 0 8px;color:#195d88}
+.sim-phase p{margin:0;line-height:1.6}
+.sim-counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sim-counter{border-radius:11px;background:#dcedf9;padding:12px 13px}
+.sim-counter strong{font-size:1.33rem;display:block;color:#1c608a;font-variant-numeric:tabular-nums}
+.sim-counter span{font-size:.79rem;font-weight:750;color:#527489}
+.sim-controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:15px}
+.sim-controls button,.sim-stages button{border:1.5px solid #9fc8df;background:#fff;color:#1b628f;font-weight:850;border-radius:10px;padding:10px 14px;cursor:pointer;font:inherit;font-weight:800}
+.sim-controls button.primary{background:#216b9a;color:white;border-color:#216b9a;min-width:143px}
+.sim-controls button:focus-visible,.sim-stages button:focus-visible{outline:3px solid #ffae45;outline-offset:2px}
+.sim-controls button:hover,.sim-stages button:hover{filter:brightness(.95)}
+.sim-controls label{font-weight:800;color:#3b6f90;margin-left:auto}
+.sim-controls select{border:1.5px solid #9fc8df;background:#fff;color:#1b628f;border-radius:9px;padding:9px 11px;font:inherit}
+.sim-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}
+.sim-stages button{padding:12px 7px;font-size:.9rem;line-height:1.35}
+.sim-stages button small{display:block;font-size:.76rem;margin-top:3px;font-weight:650;opacity:.82}
+.sim-stages button[aria-pressed="true"]{background:#d9eeff;border-color:#217aaa;box-shadow:inset 0 0 0 1px #217aaa;color:#15577f}
+.sim-reminder{margin:14px 0 0;background:#e4f4ff;border-left:5px solid #2683b9;padding:11px 14px;border-radius:9px;font-weight:850;line-height:1.5}
+.sim-machine{background:linear-gradient(155deg,#dbe9f2,#f6fbfe);border:1px solid #9fbfcf;box-shadow:inset 0 2px 18px #527d9517,0 9px 23px #235e7b1a}
+.sim-machine svg{filter:drop-shadow(0 6px 12px #294d6a22);border-radius:12px}
+#sim-spark{filter:drop-shadow(0 0 5px #ffc52c)}
+#sim-intake-arrow,#sim-exhaust-arrow{stroke-dasharray:9 6;animation:simFlow 1.4s linear infinite}
+.sim-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:15px 0 18px}
+.sim-mode{appearance:none;display:flex;align-items:flex-start;flex-direction:column;gap:4px;text-align:left;min-width:0;border:2px solid #c9dfec;border-radius:15px;background:linear-gradient(135deg,#fff,#f1f8fc);padding:15px 16px;color:#315c79;cursor:pointer;transition:box-shadow .18s,transform .18s,border-color .18s}
+.sim-mode:hover{transform:translateY(-2px);box-shadow:0 6px 16px #296c9517}
+.sim-mode:focus-visible{outline:3px solid #ffba63;outline-offset:3px}
+.sim-mode[aria-selected="true"]{border-color:#2176a7;background:linear-gradient(145deg,#e2f3ff,#fff);box-shadow:inset 0 0 0 1px #2176a7,0 7px 20px #297ba31b}
+.sim-mode[data-engine-mode="petrol2"][aria-selected="true"]{border-color:#966bc1;box-shadow:inset 0 0 0 1px #966bc1}
+.sim-mode[data-engine-mode="diesel4"][aria-selected="true"]{border-color:#c48743;box-shadow:inset 0 0 0 1px #c48743}
+.sim-mode-icon{display:inline-grid;place-items:center;min-width:39px;height:30px;border-radius:9px;background:#ddeef7;color:#216184;font-size:.85rem;font-weight:950}
+.sim-mode[data-engine-mode="petrol2"] .sim-mode-icon{background:#f0e3fa;color:#8051ae}
+.sim-mode[data-engine-mode="diesel4"] .sim-mode-icon{background:#fff0d8;color:#9b682b}
+.sim-mode strong{font-size:1.01rem;color:#215b80;line-height:1.35}
+.sim-mode small{font-size:.84rem;color:#55748a;line-height:1.48}
+.sim-ignition-note{margin:15px 0 0;padding:14px 17px;border-left:5px solid #2c83b8;background:#e4f3fd;border-radius:11px;line-height:1.6;color:#315c78}
+.motor-sim[data-engine="petrol2"] .sim-ignition-note{border-color:#996fc0;background:#f2ecfa}
+.motor-sim[data-engine="diesel4"] .sim-ignition-note{border-color:#d29c49;background:#fff5e8}
+.sim-two-stroke-steps{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:-4px 0 17px}
+#simulador-motor[data-engine="petrol2"] .sim-two-stroke-steps{display:grid}
+.sim-two-stroke-steps button{display:flex;flex-direction:column;gap:4px;text-align:left;border:2px solid #dfc8ef;background:linear-gradient(130deg,#f8efff,#fff);color:#68468a;border-radius:14px;padding:14px 17px;cursor:pointer;min-width:0;font:inherit;transition:background .15s,border-color .15s,box-shadow .15s}
+.sim-two-stroke-steps button:hover{border-color:#a578c7}
+.sim-two-stroke-steps button[aria-pressed="true"]{border-color:#8f5ab9;background:linear-gradient(135deg,#e8d5f8,#fff);box-shadow:inset 0 0 0 1px #ae81ce,0 5px 15px #7e4aa51c}
+.sim-two-stroke-steps button:focus-visible{outline:3px solid #f7ae46;outline-offset:3px}
+.sim-two-stroke-steps .sim-step-number{font-size:.78rem;font-weight:900;letter-spacing:.025em;color:#75509a}
+.sim-two-stroke-steps strong{font-size:1.06rem;color:#58377e}
+.sim-two-stroke-steps small{font-size:.83rem;line-height:1.48;color:#58718a}
+#sim-two-stroke-indicator{display:none}
+#simulador-motor[data-engine="petrol2"] #sim-two-stroke-indicator{display:block}
+#simulador-motor[data-engine="petrol2"] .sim-stages{display:none}
+#sim-two-crankcase,#sim-two-ducts,.sim-two-flow-key{display:none}
+#simulador-motor[data-engine="petrol2"] #sim-two-ducts{display:block}
+#simulador-motor[data-engine="petrol2"] .sim-two-flow-key{display:grid}
+.sim-two-flow-key{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.sim-two-flow-key span{display:grid;grid-template-columns:13px 1fr;column-gap:9px;align-content:start;border:1px solid #d2dfe8;border-radius:12px;padding:11px;background:#f5f8fb;color:#476177;opacity:.68;transition:background .16s,border-color .16s,opacity .16s}
+.sim-two-flow-key span[data-active="true"]{opacity:1;background:#e1f6ff;border-color:#53aad0;box-shadow:inset 0 0 0 1px #a4d6e9}
+.sim-two-flow-key [data-two-flow="exhaust"][data-active="true"]{background:#fff0e8;border-color:#cf9075;box-shadow:none}
+.sim-two-flow-key strong{font-size:.87rem;line-height:1.3}
+.sim-two-flow-key small{grid-column:2;font-size:.78rem;line-height:1.38;margin-top:3px}
+.sim-two-flow-key .dot{width:11px;height:11px;border-radius:100%;margin-top:3px;background:#168ec2}
+.sim-two-flow-key [data-two-flow="exhaust"] .dot{background:#be644c}
+#sim-two-transfer-flow,#sim-two-exhaust-flow,#sim-two-intake-flow{animation:simFlow 1.3s linear infinite}
+#simulador-motor[data-engine="petrol2"] .sim-machine{background:linear-gradient(145deg,#e6f0f9,#f8fcff)}
+#sim-two-port,#sim-injector{display:none}
+#simulador-motor[data-engine="petrol2"] #sim-two-port{display:block}
+#simulador-motor[data-engine="petrol2"] #sim-four-head{display:none}
+#simulador-motor[data-engine="diesel4"] #sim-plug{display:none}
+#simulador-motor[data-engine="diesel4"] #sim-injector{display:block}
+#simulador-motor[data-engine="petrol2"] .sim-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.sim-layout{grid-template-columns:1fr}
+.sim-machine svg{max-height:315px}
+.sim-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sim-controls label{margin-left:0}}
+@media(max-width:620px){.sim-two-stroke-steps{grid-template-columns:1fr}
+.sim-two-stroke-steps button{padding:11px 14px}}
+@media(max-width:670px){.sim-two-flow-key{grid-template-columns:1fr}
+.sim-two-flow-key span{padding:9px 12px}}
+@media(max-width:850px){.sim-modes{grid-template-columns:1fr}
+.sim-mode{display:grid;grid-template-columns:46px 1fr;column-gap:12px}
+.sim-mode .sim-mode-icon{grid-row:span 2}
+.sim-mode strong,.sim-mode small{grid-column:2}
+.sim-mode small br{display:none}}
+@media(max-width:520px){.sim-mode{padding:12px}
+.sim-mode strong{font-size:.94rem}
+.sim-stages button{font-size:.79rem!important}}
+@keyframes simFlow{to{stroke-dashoffset:-30}}
+#simulador-motor[data-engine="petrol2"] #sim-two-crankcase{display:block}
+#simulador-motor[data-running="false"] svg [id^="sim-"]{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.motor-sim svg [id^="sim-"]{animation:none}}
+@media(max-width:520px){.topic,.motor-sim,.practice-inline{padding:12px}
+.sim-counters{gap:6px}
+.sim-counter{padding:8px}}
+@media print{.unit-index,.sim-controls,.sim-modes,.sim-stages,.sim-two-stroke-steps{display:none}}
+</style>
+<script src="motors-comparats-1r.js?v=20261106a" defer></script>
 </head><body><header class="top"><div class="wrap bar"><a class="brand" href="index.html">TECNOLOGIA</a><nav aria-label="Navegació principal"><a href="batxillerat.html#segon">2n Batxillerat</a><a href="energies.html">UD2 · Energies</a><a href="batxillerat.html#pau">PAU</a></nav></div></header><div class="hero-u"><div class="container-u"><div>Tecnologia i Enginyeria II · 2n de Batxillerat</div><h1>UD3 · Màquines tèrmiques i motors</h1><p>Des del balanç energètic fins als motors de combustió, la cilindrada, Carnot, les màquines frigorífiques i les bombes de calor. Cada fórmula inclou el seu origen, exemples resolts i exercicis per comprovar els resultats.</p><div class="tags"><span>Fórmules amb unitats</span><span>Exercicis intercalats · pràctica i tipus PAU</span><span>Resultats desplegables</span></div></div></div><main class="container-u"><nav class="jump" aria-label="Apartats"><a href="#balanc">1. Balanç energètic i rendiment</a><a href="#motors">2. Motors de combustió: gasolina, dièsel, 2T i 4T</a><a href="#cilindrada">3. Cilindrada: origen de la fórmula i relació de compressió</a><a href="#carnot">4. Rendiment màxim de Carnot</a><a href="#fred">5. Màquines frigorífiques i bombes de calor</a><a href="#potencia">6. Parell i potència</a><a href="#consum">7. Consum i rendiment</a><a href="#transmissions">8. Transmissions</a><a href="#maquines-simples">9. Màquines simples</a><a href="#combustible">Ampliació de 2n: combustible i potència</a><a href="#practica">Començar els exercicis intercalats ↓</a><a href="#pau-oficials">PAU oficials ↓</a><a href="#problemes-pau">12 extres ↓</a></nav><div class="note"><strong>Abans de començar:</strong> ja hem treballat energia, calor, treball i rendiment a la UD2; aquí els apliquem a motors, frigorífics i bombes de calor. Escriu les dades, les unitats, la fórmula, la substitució i una frase final. En Carnot i COP ideals, les temperatures van en <strong>kelvin</strong>. El COP no s'expressa en percentatge.</div><section class="topic" id="balanc"><div class="kicker">TEORIA · APARTAT 1</div><h2>1. Balanç energètic: què passa dins d'una màquina tèrmica?</h2><p class="deep-lead">Una màquina tèrmica funciona de manera cíclica: rep calor d'un focus calent, transforma una part en treball mecànic i allibera la resta cap a un focus fred. Com que en completar un cicle l'energia interna torna al valor inicial, la conservació d'energia obliga que l'energia entrant sigui igual a la que surt. En aquesta unitat utilitzem Qc, Qf i W com a quantitats positives segons el seu sentit en el balanç.</p>
       <figure class="energy-flow balance-figure">
 <svg class="balance-diagram" viewBox="0 0 1000 420" role="img" aria-label="La calor Qc passa del focus calent a la màquina tèrmica. La màquina lliura treball W i cedeix la calor Qf al focus fred.">
@@ -235,7 +339,121 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>D = √(4A/π) = 0,09772 m = 97,72 mm.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Si la diferència de pressió és de 200.000 Pa i l'àrea és de 0,005 m², F = 200.000·0,005 = <strong>1.000 N</strong>.</p></div></section><section class="topic" id="tipus"><h2>2. Motors de 2 temps i de 4 temps</h2><p class="deep-lead">Un «temps» és una carrera del pistó entre el PMS i el PMI. En un motor de quatre temps calen dues voltes del cigonyal per completar admissió, compressió, combustió-expansió i escapament. En el motor de dos temps, les fases se solapen i el cicle es completa en una sola volta. En motors d'encesa provocada hi ha bugia; en un dièsel convencional, el gasoil injectat s'autoencén gràcies a l'aire comprimit i calent.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>4T: admissió (entra aire o barreja), compressió, combustió-expansió (temps motor) i escapament.</li><li>2T: fa un cicle complet amb dues carreres; habitualment té ports d'admissió o transferència i escapament.</li><li>La cilindrada no determina per si sola la potència: també influeixen les rpm, el rendiment, el disseny i la combustió.</li></ul></div><div class="derive"><h3>Cicles del motor 4T</h3><p><strong>1. Base física o matemàtica:</strong> Cada cicle necessita exactament 2 voltes de cigonyal.</p><p class="mathline">n = voltes/min</p><p><strong>2. Desenvolupament:</strong> Per calcular els cicles/min dividim les voltes per les voltes que necessita cada cicle: n/2.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>cicles/min (4T, per cilindre) = n/2</div></div>
+</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Si la diferència de pressió és de 200.000 Pa i l'àrea és de 0,005 m², F = 200.000·0,005 = <strong>1.000 N</strong>.</p></div></section><section class="topic" id="tipus"><h2>2. Motors de 2 temps i de 4 temps</h2><p class="deep-lead">Un «temps» és una carrera del pistó entre el PMS i el PMI. En un motor de quatre temps calen dues voltes del cigonyal per completar admissió, compressió, combustió-expansió i escapament. En el motor de dos temps, les fases se solapen i el cicle es completa en una sola volta. En motors d'encesa provocada hi ha bugia; en un dièsel convencional, el gasoil injectat s'autoencén gràcies a l'aire comprimit i calent.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>4T: admissió (entra aire o barreja), compressió, combustió-expansió (temps motor) i escapament.</li><li>2T: fa un cicle complet amb dues carreres; habitualment té ports d'admissió o transferència i escapament.</li><li>La cilindrada no determina per si sola la potència: també influeixen les rpm, el rendiment, el disseny i la combustió.</li></ul></div>
+<div class="motor-sim" id="simulador-motor" data-engine="petrol4" aria-labelledby="sim-title">
+        <h3 id="sim-title">🎬 Tres motors per dins: tria'n un</h3>
+        <p class="sim-lead">Compara què passa a l'interior d'un motor de <strong>2 temps de gasolina</strong>, un de <strong>4 temps de gasolina</strong> i un de <strong>4 temps dièsel</strong>. Fixa't en la <strong>bugia</strong>, l'<strong>injector</strong>, les <strong>vàlvules</strong> i les <strong>llueres</strong>; pots aturar l'animació en qualsevol fase.</p>
+        <div class="sim-modes" role="tablist" aria-label="Tria el tipus de motor">
+          <button class="sim-mode" type="button" role="tab" data-engine-mode="petrol2" aria-selected="false" aria-controls="sim-engine-panel"><span class="sim-mode-icon">2T</span><strong>Gasolina · 2 temps</strong><small>Bugia + llueres<br>1 volta per cicle</small></button>
+          <button class="sim-mode" type="button" role="tab" data-engine-mode="petrol4" aria-selected="true" aria-controls="sim-engine-panel"><span class="sim-mode-icon">4T</span><strong>Gasolina · 4 temps</strong><small>Bugia + vàlvules<br>2 voltes per cicle</small></button>
+          <button class="sim-mode" type="button" role="tab" data-engine-mode="diesel4" aria-selected="false" aria-controls="sim-engine-panel"><span class="sim-mode-icon">4T</span><strong>4T · Dièsel</strong><small>Injector, sense espurna<br>2 voltes per cicle</small></button>
+        </div>
+<div class="sim-two-stroke-steps" role="group" aria-label="Observa els dos temps del motor de gasolina 2T">
+          <button type="button" data-two-step="0" aria-pressed="true"><span class="sim-step-number">TEMPS 1 · 0°–180°</span><strong>BAIXADA DEL PISTÓ ↓</strong><small>Combustió, expansió, escapament i transferència.</small></button>
+          <button type="button" data-two-step="1" aria-pressed="false"><span class="sim-step-number">TEMPS 2 · 180°–360°</span><strong>PUJADA DEL PISTÓ ↑</strong><small>Compressió al cilindre i admissió al càrter.</small></button>
+        </div>
+        <div class="sim-layout">
+          <div class="sim-machine">
+            <svg id="motor-svg" viewBox="0 0 460 440" role="img" aria-labelledby="motor-svg-title motor-svg-desc">
+              <title id="motor-svg-title">Funcionament del pistó, les vàlvules, la biela i el cigonyal</title>
+              <desc id="motor-svg-desc">Tall esquemàtic animat d'un cilindre. El cigonyal fa dues voltes i el pistó puja i baixa quatre vegades al llarg dels temps d'admissió, compressió, expansió i escapament.</desc><defs><marker id="sim-blue-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2" markerHeight="2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#139acb"/></marker><marker id="sim-rust-tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="2" markerHeight="2" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#be644c"/></marker><linearGradient id="sim-backdrop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fb"/><stop offset="1" stop-color="#d5e3ed"/></linearGradient><linearGradient id="sim-block-metal" x1="0" y1="0" x2="1" y2=".15"><stop offset="0" stop-color="#617b8c"/><stop offset=".18" stop-color="#c9d8e2"/><stop offset=".46" stop-color="#eef3f5"/><stop offset=".78" stop-color="#93afc0"/><stop offset="1" stop-color="#506a7c"/></linearGradient><linearGradient id="sim-liner" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#314d5f"/><stop offset=".12" stop-color="#668394"/><stop offset=".22" stop-color="#193548"/><stop offset=".83" stop-color="#1b3849"/><stop offset=".93" stop-color="#7191a2"/><stop offset="1" stop-color="#304b5a"/></linearGradient><linearGradient id="sim-piston-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#667e91"/><stop offset=".18" stop-color="#dbe8ef"/><stop offset=".45" stop-color="#f9fdff"/><stop offset=".7" stop-color="#a1b7c5"/><stop offset="1" stop-color="#5c7587"/></linearGradient><linearGradient id="sim-rod-metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#425867"/><stop offset=".37" stop-color="#d8e6ed"/><stop offset=".7" stop-color="#90abba"/><stop offset="1" stop-color="#4e6877"/></linearGradient><radialGradient id="sim-flywheel-metal"><stop offset="0" stop-color="#cfdae1"/><stop offset=".45" stop-color="#6d8b9e"/><stop offset=".73" stop-color="#d4e2e9"/><stop offset=".9" stop-color="#506c7e"/><stop offset="1" stop-color="#274251"/></radialGradient><linearGradient id="sim-gas-air" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc7ee"/><stop offset="1" stop-color="#126a9f"/></linearGradient><linearGradient id="sim-gas-compress" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f4ff"/><stop offset="1" stop-color="#80b7da"/></linearGradient><linearGradient id="sim-gas-power" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdf75"/><stop offset=".45" stop-color="#fc9039"/><stop offset="1" stop-color="#df3f23"/></linearGradient><linearGradient id="sim-gas-exhaust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b0a9"/><stop offset="1" stop-color="#93777d"/></linearGradient><filter id="sim-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#21465b" flood-opacity=".2"/></filter></defs><rect x="0" y="0" width="460" height="440" rx="18" fill="url(#sim-backdrop)"/><path d="M9 402 H449" stroke="#bad0de" stroke-width="2"/><g opacity=".16" stroke="#a0bdcb" stroke-width="1"><path d="M20 80 H440 M20 160 H440 M20 240 H440 M20 320 H440 M85 20 V410 M375 20 V410"/></g>
+              <rect x="126" y="53" width="208" height="270" rx="17" fill="url(#sim-block-metal)" stroke="#728a99" stroke-width="7" filter="url(#sim-shadow)"/><rect x="136" y="63" width="188" height="27" rx="7" fill="#e5eef3" opacity=".62"/><path d="M139 92 H320 M139 277 H320" stroke="#8baab9" stroke-width="3"/><g fill="#546d7c" stroke="#edf5f7" stroke-width="1.5"><circle cx="143" cy="72" r="6"/><circle cx="316" cy="72" r="6"/><circle cx="143" cy="305" r="6"/><circle cx="316" cy="305" r="6"/></g>
+              <rect x="164" y="85" width="132" height="222" rx="3" fill="url(#sim-liner)" stroke="#6e8797" stroke-width="5"/><path d="M171 90 V301 M289 90 V301" stroke="#d1e5ed" stroke-opacity=".55" stroke-width="2"/>
+              <rect id="sim-gas" x="170" y="106" width="120" height="58" fill="url(#sim-gas-air)" opacity=".65"/><path d="M171 107 H289" stroke="#f4fbfe" stroke-width="3" opacity=".65"/>
+              <g id="sim-two-crankcase">
+                <path d="M146 290 C114 302 98 336 103 375 C108 417 153 431 229 431 C304 431 350 418 358 378 C365 341 346 306 314 290 Z" fill="url(#sim-block-metal)" stroke="#526d80" stroke-width="7" filter="url(#sim-shadow)"/>
+                <path d="M155 308 C132 322 122 342 125 372 C130 403 164 413 229 414 C293 413 326 402 335 372 C342 343 326 323 307 308 Z" fill="url(#sim-liner)" stroke="#cee2ec" stroke-width="3"/>
+                <path id="sim-crankcase-charge" d="M155 308 C132 322 122 342 125 372 C130 403 164 413 229 414 C293 413 326 402 335 372 C342 343 326 323 307 308 Z" fill="url(#sim-gas-air)" opacity=".48"/>
+                <g fill="#77dcfa" opacity=".58"><circle cx="151" cy="374" r="5"/><circle cx="175" cy="398" r="4"/><circle cx="306" cy="376" r="5"/><circle cx="319" cy="354" r="3.5"/></g>
+                <text x="15" y="401" font-size="14" font-weight="900" fill="#286f93">CÀRTER</text>
+                <path d="M82 396 L131 384" stroke="#4489a9" stroke-width="2" fill="none"/>
+              </g>
+              <g id="sim-four-head"><path d="M175 75 L175 103 L203 103" fill="none" stroke="#7c99aa" stroke-width="10" stroke-linejoin="round"/>
+              <path d="M285 103 L314 103 L314 75" fill="none" stroke="#7c99aa" stroke-width="10" stroke-linejoin="round"/>
+              <line x1="191" y1="62" x2="191" y2="120" stroke="#526c7b" stroke-width="6"/>
+              <line x1="270" y1="62" x2="270" y2="120" stroke="#526c7b" stroke-width="6"/>
+              <g id="sim-inlet-valve"><rect x="174" y="116" width="34" height="7" rx="3" fill="#2983b9"/><rect x="188" y="89" width="6" height="29" rx="2" fill="#2983b9"/></g>
+              <g id="sim-outlet-valve"><rect x="253" y="116" width="34" height="7" rx="3" fill="#bc684b"/><rect x="267" y="89" width="6" height="29" rx="2" fill="#bc684b"/></g>
+              <text x="142" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#2876a4">Admissió</text>
+              <text x="325" y="41" text-anchor="middle" font-size="14" font-weight="800" fill="#af6349">Escapament</text>
+              <path id="sim-intake-arrow" d="M110 111 H166" stroke="#1687bf" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <path id="sim-exhaust-arrow" d="M296 111 H353" stroke="#d06c43" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <path id="sim-intake-tip" d="M157 103 L169 111 L157 119" fill="none" stroke="#1687bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="sim-exhaust-tip" d="M342 103 L355 111 L342 119" fill="none" stroke="#d06c43" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g id="sim-two-ducts">
+                <path d="M163 349 H99 V247 H174" fill="none" stroke="#5c798d" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M163 349 H99 V247 H174" fill="none" stroke="#aedee9" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M291 228 H421" fill="none" stroke="#5c798d" stroke-width="27" stroke-linecap="round"/>
+                <path d="M291 228 H421" fill="none" stroke="#d3a995" stroke-width="15" stroke-linecap="round"/>
+                <path d="M320 356 H424" fill="none" stroke="#5c798d" stroke-width="29" stroke-linecap="round"/>
+                <path d="M320 356 H424" fill="none" stroke="#a4d9ef" stroke-width="17" stroke-linecap="round"/>
+                <path id="sim-reed" d="M336 343 V369" stroke="#e9c46b" stroke-width="6" stroke-linecap="round" transform="rotate(0 336 356)"/>
+                <path id="sim-two-transfer-flow" d="M160 349 H99 V247 H166" fill="none" stroke="#139acb" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 8" marker-end="url(#sim-blue-tip)" opacity="0"/>
+                <path id="sim-two-exhaust-flow" d="M296 228 H407" fill="none" stroke="#be644c" stroke-width="7" stroke-linecap="round" stroke-dasharray="12 8" marker-end="url(#sim-rust-tip)" opacity="0"/>
+                <path id="sim-two-intake-flow" d="M414 356 H344" fill="none" stroke="#149acc" stroke-width="7" stroke-linecap="round" stroke-dasharray="12 8" marker-end="url(#sim-blue-tip)" opacity="0"/>
+                <text x="344" y="196" font-size="13" font-weight="900" fill="#ac604a">Escapament</text>
+                <text x="356" y="332" font-size="12" font-weight="900" fill="#287ba1">Entrada</text>
+                <text x="359" y="345" font-size="11" fill="#467d9a">de mescla</text>
+              </g>
+              <g id="sim-two-port">
+                <path d="M161 234 H177 V262 H161 Z" fill="#76b8d8" stroke="#badcea" stroke-width="3"/>
+                <path d="M286 214 H302 V242 H286 Z" fill="#bc7d65" stroke="#e7bcaa" stroke-width="3"/>
+                <path id="sim-transfer-arrow" d="M150 248 H172" stroke="#1ca7d8" stroke-width="6" fill="none" stroke-linecap="round" opacity="0"/>
+                <path id="sim-port-exhaust-arrow" d="M291 228 H314" stroke="#d87555" stroke-width="6" fill="none" stroke-linecap="round" opacity="0"/>
+                <text x="15" y="216" font-size="13" font-weight="900" fill="#247ba4">Trànsfer</text>
+                <text x="15" y="233" font-size="11" fill="#5688a3">del càrter</text>
+              </g>
+              <g id="sim-plug">
+                <rect x="221" y="49" width="18" height="38" rx="4" fill="#edf5f8" stroke="#748b97" stroke-width="3"/>
+                <path d="M224 60 H236 M224 66 H236 M224 73 H236" stroke="#6e8490" stroke-width="2"/>
+                <path d="M228 87 V97 H235" stroke="#e6b440" stroke-width="4" fill="none" stroke-linejoin="round"/>
+                <text x="245" y="59" font-size="12" font-weight="850" fill="#446c83">Bugia</text>
+              </g>
+              <g id="sim-injector">
+                <rect x="221" y="49" width="18" height="40" rx="4" fill="#e7f1f5" stroke="#607d8c" stroke-width="3"/>
+                <rect x="226" y="87" width="8" height="15" rx="2" fill="#c9964b" stroke="#845d2c" stroke-width="2"/>
+                <path id="sim-injection-spray" d="M230 103 L212 134 M230 103 V139 M230 103 L249 134 M230 103 L199 124 M230 103 L260 124" stroke="#e9ba54" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 6" opacity="0"/>
+                <text x="246" y="59" font-size="12" font-weight="850" fill="#90632d">Injector</text>
+              </g>
+              <g id="sim-flame" opacity="0"><path d="M229 111 Q212 95 222 83 Q232 94 234 78 Q254 93 243 111 Q236 121 229 111" fill="#ffe47b" stroke="#f28e28" stroke-width="3"/></g>
+              <text id="sim-mode-visual" x="15" y="20" font-size="14" font-weight="950" fill="#426d86">4T GASOLINA</text>
+              <g id="sim-two-stroke-indicator">
+                <rect x="12" y="31" width="111" height="60" rx="10" fill="#f1e5fa" stroke="#9c6fc2" stroke-width="2"/>
+                <text id="sim-two-stroke-title" x="22" y="52" font-size="14" font-weight="950" fill="#75469e">TEMPS 1</text>
+                <text id="sim-two-stroke-subtitle" x="22" y="72" font-size="13" font-weight="850" fill="#4d6b81">BAIXADA ↓</text>
+              </g>
+              <g id="sim-spark" opacity="0"><path d="M229 80 l-13 23 h15 l-8 22 24-31 h-16 l8-14" fill="#f4ba22" stroke="#d47c0a" stroke-width="2"/></g>
+              <circle cx="230" cy="361" r="65" fill="url(#sim-flywheel-metal)" stroke="#455e70" stroke-width="8" filter="url(#sim-shadow)"/><circle cx="230" cy="361" r="50" fill="none" stroke="#9fb8c8" stroke-width="3"/><circle cx="230" cy="361" r="22" fill="#d7e4ec" stroke="#4e6c7d" stroke-width="5"/><g fill="#4b697a" stroke="#dce8ec" stroke-width="1.5"><circle cx="230" cy="315" r="5"/><circle cx="276" cy="361" r="5"/><circle cx="230" cy="407" r="5"/><circle cx="184" cy="361" r="5"/></g>
+              <circle cx="230" cy="361" r="11" fill="#477a9e"/>
+              <line id="sim-crank" x1="230" y1="361" x2="230" y2="315" stroke="#afc4d0" stroke-width="20" stroke-linecap="round" filter="url(#sim-shadow)"/>
+              <line id="sim-rod" x1="230" y1="315" x2="230" y2="183" stroke="url(#sim-rod-metal)" stroke-width="19" stroke-linecap="round" filter="url(#sim-shadow)"/>
+              <g id="sim-piston" filter="url(#sim-shadow)"><rect x="173" y="161" width="114" height="46" rx="7" fill="url(#sim-piston-metal)" stroke="#48687a" stroke-width="3"/><path d="M178 169 H282 M178 175 H282 M178 181 H282" stroke="#496779" stroke-width="2.5"/><path d="M182 191 H278" stroke="#f7fcff" stroke-opacity=".6" stroke-width="3"/><circle cx="230" cy="183" r="11" fill="#a4c3d5" stroke="#386886" stroke-width="4"/><circle cx="230" cy="183" r="4" fill="#f5fbff"/></g>
+              <circle id="sim-crank-pin" cx="230" cy="315" r="9" fill="#ffe2ae" stroke="#a85f1f" stroke-width="4"/>
+              <text id="sim-label-piston-text" x="336" y="210" font-size="15" font-weight="800" fill="#426d87">Pistó</text><path id="sim-label-piston-line" d="M329 213 H292" stroke="#7599ac" stroke-width="2"/>
+              <text id="sim-label-rod-text" x="339" y="314" font-size="15" font-weight="800" fill="#426d87">Biela</text><path id="sim-label-rod-line" d="M329 314 L274 280" stroke="#7599ac" stroke-width="2"/>
+              <text x="325" y="404" font-size="15" font-weight="800" fill="#b56f2c">Cigonyal</text><path d="M314 400 L270 379" stroke="#d09c63" stroke-width="2"/>
+              <path d="M146 347 a96 96 0 0 1 0 45" fill="none" stroke="#6a9fbd" stroke-width="4" stroke-linecap="round"/>
+              <path d="M136 379 l10 14 6-16" fill="none" stroke="#6a9fbd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="sim-info" id="sim-engine-panel" role="tabpanel">
+            <div class="sim-phase" aria-live="polite" aria-atomic="true"><span class="sim-kicker" id="sim-kicker">TEMPS 1 DE 4</span><h4 id="sim-phase-name">Admissió ↓</h4><p id="sim-phase-desc">La vàlvula d'admissió s'obre i el pistó baixa. Entra aire i combustible al cilindre.</p></div>
+            <div class="sim-counters"><div class="sim-counter"><strong id="sim-degrees">0° / 720°</strong><span>Gir acumulat del cigonyal</span></div><div class="sim-counter"><strong id="sim-turns">0 / 2</strong><span>Voltes del cigonyal</span></div></div>
+            <div class="sim-counter"><strong id="sim-stroke">Baixada ↓</strong><span>Moviment del pistó en aquesta fase</span></div>
+          </div>
+        </div>
+<div class="sim-two-flow-key" aria-label="Recorreguts de gasos d'un motor de dos temps">
+          <span data-two-flow="intake"><i class="dot"></i><strong>Entrada al càrter</strong><small>El pistó puja i aspira mescla nova.</small></span>
+          <span data-two-flow="transfer"><i class="dot"></i><strong>Trànsfer</strong><small>La mescla passa del càrter al cilindre.</small></span>
+          <span data-two-flow="exhaust"><i class="dot"></i><strong>Escapament</strong><small>Surten els gasos cremats.</small></span>
+        </div>
+        <p class="sim-ignition-note" id="sim-ignition-note" aria-live="polite"><strong>Gasolina 4T:</strong> la bugia encén la mescla d'aire i gasolina. El pistó completa un cicle cada dues voltes del cigonyal.</p>
+        <div class="sim-controls"><button type="button" class="primary" id="sim-toggle" aria-pressed="true">⏸ Pausa</button><button type="button" id="sim-restart">↺ Torna a començar</button><label for="sim-speed">Velocitat</label><select id="sim-speed"><option value="0.5">Lenta · 0,5×</option><option value="1" selected>Normal · 1×</option><option value="2">Ràpida · 2×</option></select></div>
+        <div class="sim-stages" role="group" aria-label="Tria una fase del motor"><button type="button" data-phase="0" aria-pressed="true">1 · Admissió<small>0°–180°</small></button><button type="button" data-phase="1" aria-pressed="false">2 · Compressió<small>180°–360°</small></button><button type="button" data-phase="2" aria-pressed="false">3 · Expansió<small>360°–540°</small></button><button type="button" data-phase="3" aria-pressed="false">4 · Escapament<small>540°–720°</small></button></div>
+        <p class="sim-reminder">Fixa't-hi: quan el pistó ha fet els quatre temps, el cigonyal ha girat <strong>720° (2 voltes)</strong>. Per això, a 3.000 rpm, cada cilindre fa 1.500 cicles complets per minut.</p>
+      </div>
+<div class="derive"><h3>Cicles del motor 4T</h3><p><strong>1. Base física o matemàtica:</strong> Cada cicle necessita exactament 2 voltes de cigonyal.</p><p class="mathline">n = voltes/min</p><p><strong>2. Desenvolupament:</strong> Per calcular els cicles/min dividim les voltes per les voltes que necessita cada cicle: n/2.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>cicles/min (4T, per cilindre) = n/2</div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>n, règim de gir · min⁻¹ (rpm)</li><li>n/2, freqüència de cicle de cada cilindre · cicles/min.</li></ul></div>
 </div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex4"><div class="ex-no">EXERCICI 9</div><p class="statement">Un motor de quatre temps funciona a 2.400 rpm. Calcula els cicles per minut de cada cilindre.</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
