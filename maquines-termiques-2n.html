@@ -147,7 +147,24 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 @media print{.unit-index,.sim-controls,.sim-modes,.sim-stages,.sim-two-stroke-steps{display:none}}
 </style>
 <script src="motors-comparats-1r.js?v=20261106a" defer></script>
-</head><body><header class="top"><div class="wrap bar"><a class="brand" href="index.html">TECNOLOGIA</a><nav aria-label="Navegació principal"><a href="batxillerat.html#segon">2n Batxillerat</a><a href="energies.html">UD2 · Energies</a><a href="batxillerat.html#pau">PAU</a></nav></div></header><div class="hero-u"><div class="container-u"><div>Tecnologia i Enginyeria II · 2n de Batxillerat</div><h1>UD3 · Màquines tèrmiques i motors</h1><p>Des del balanç energètic fins als motors de combustió, la cilindrada, Carnot, les màquines frigorífiques i les bombes de calor. Cada fórmula inclou el seu origen, exemples resolts i exercicis per comprovar els resultats.</p><div class="tags"><span>Fórmules amb unitats</span><span>Exercicis intercalats · pràctica i tipus PAU</span><span>Resultats desplegables</span></div></div></div><main class="container-u"><nav class="jump" aria-label="Apartats"><a href="#balanc">1. Balanç energètic i rendiment</a><a href="#motors">2. Motors de combustió: gasolina, dièsel, 2T i 4T</a><a href="#cilindrada">3. Cilindrada: origen de la fórmula i relació de compressió</a><a href="#carnot">4. Rendiment màxim de Carnot</a><a href="#fred">5. Màquines frigorífiques i bombes de calor</a><a href="#potencia">6. Parell i potència</a><a href="#consum">7. Consum i rendiment</a><a href="#transmissions">8. Transmissions</a><a href="#maquines-simples">9. Màquines simples</a><a href="#combustible">Ampliació de 2n: combustible i potència</a><a href="#practica">Començar els exercicis intercalats ↓</a><a href="#pau-oficials">PAU oficials ↓</a><a href="#problemes-pau">12 extres ↓</a></nav><div class="note"><strong>Abans de començar:</strong> ja hem treballat energia, calor, treball i rendiment a la UD2; aquí els apliquem a motors, frigorífics i bombes de calor. Escriu les dades, les unitats, la fórmula, la substitució i una frase final. En Carnot i COP ideals, les temperatures van en <strong>kelvin</strong>. El COP no s'expressa en percentatge.</div><section class="topic" id="balanc"><div class="kicker">TEORIA · APARTAT 1</div><h2>1. Balanç energètic: què passa dins d'una màquina tèrmica?</h2><p class="deep-lead">Una màquina tèrmica funciona de manera cíclica: rep calor d'un focus calent, transforma una part en treball mecànic i allibera la resta cap a un focus fred. Com que en completar un cicle l'energia interna torna al valor inicial, la conservació d'energia obliga que l'energia entrant sigui igual a la que surt. En aquesta unitat utilitzem Qc, Qf i W com a quantitats positives segons el seu sentit en el balanç.</p>
+<style>
+.unit-subtopic{margin:26px 0 0;padding-top:22px;border-top:1px solid #c9e0ee}
+.unit-subtitle{color:#185b86;font-size:1.23rem;margin:0 0 10px}
+.ud3-optional{margin:24px 0;padding:18px 22px;background:#fff;border:1px solid #b1d2e7;border-radius:14px}
+.ud3-optional>summary{color:#155d87;font-size:1.12rem;font-weight:850;cursor:pointer}
+.ud3-optional[open]>summary{margin-bottom:12px}
+.ud3-optional .exercises{margin-bottom:0}
+@media(max-width:600px){.ud3-optional{padding:14px}}
+</style>
+</head><body><header class="top"><div class="wrap bar"><a class="brand" href="index.html">TECNOLOGIA</a><nav aria-label="Navegació principal"><a href="batxillerat.html#segon">2n Batxillerat</a><a href="energies.html">UD2 · Energies</a><a href="batxillerat.html#pau">PAU</a></nav></div></header><div class="hero-u"><div class="container-u"><div>Tecnologia i Enginyeria II · 2n de Batxillerat</div><h1>UD3 · Màquines tèrmiques i motors</h1><p>Segueix l’energia a través del motor, la nevera i la bomba de calor. A cada apartat trobaràs el model físic, les fórmules amb unitats i problemes resolts.</p></div></div><main class="container-u"><nav class="jump" aria-label="Apartats de la unitat">
+<a href="#balanc">1. Balanç i rendiment</a>
+<a href="#motors">2. Motors de combustió</a>
+<a href="#geometria-motor">3. Cilindrada, compressió i règim</a>
+<a href="#carnot">4. Límit de Carnot</a>
+<a href="#fred">5. Refrigeració i bombes de calor</a>
+<a href="#calculs-motor">6. Potència i consum</a>
+<a href="#pau-oficials">PAU oficials</a>
+</nav><section class="topic" id="balanc"><h2>1. Balanç energètic i rendiment</h2><p class="deep-lead">Una màquina tèrmica funciona de manera cíclica: rep calor d'un focus calent, transforma una part en treball mecànic i allibera la resta cap a un focus fred. Com que en completar un cicle l'energia interna torna al valor inicial, la conservació d'energia obliga que l'energia entrant sigui igual a la que surt. En aquesta unitat utilitzem Qc, Qf i W com a quantitats positives segons el seu sentit en el balanç.</p>
       <figure class="energy-flow balance-figure">
 <svg class="balance-diagram" viewBox="0 0 1000 420" role="img" aria-label="La calor Qc passa del focus calent a la màquina tèrmica. La màquina lliura treball W i cedeix la calor Qf al focus fred.">
           <defs>
@@ -308,7 +325,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>Queda per sota de 16 kW.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Una màquina rep 12 kJ i cedeix 7,2 kJ per cicle. W = 12 − 7,2 = 4,8 kJ. η = 4,8/12 = 0,40 → <strong>40 %</strong>. Això significa que produeix 4,8 kJ de treball per cicle.</p></div></section><div id="motors" class="motors-primer"><section class="topic" id="funcionament"><h2>1. Com transforma energia un motor?</h2><p class="deep-lead">Un motor de combustió interna crema combustible dins d'un o més cilindres. La combustió augmenta la temperatura i la pressió dels gasos, que exerceixen força sobre el pistó. El pistó es desplaça, la biela transmet la força i el cigonyal transforma el moviment alternatiu en rotació. No tota l'energia química acaba convertida en moviment: una part es perd amb els gasos d'escapament, la refrigeració i el fregament.</p><figure class="asset"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/4-Stroke-Engine-with-airflows.gif" alt="Animació tècnica d'un motor de quatre temps"><figcaption>Animació tècnica d'un motor de quatre temps. Imatge: <a href="https://commons.wikimedia.org/wiki/File:4-Stroke-Engine-with-airflows.gif" target="_blank" rel="noopener noreferrer">UtzOnBike; Cuddlyable3 i Jahobr</a> · CC BY-SA 3.0.</figcaption></figure><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>Pistó: peça mòbil que llisca dins del cilindre.</li><li>Biela: connecta el pistó i el cigonyal.</li><li>Cigonyal: converteix el moviment alternatiu en rotació.</li><li>PMS i PMI: posicions extremes superior i inferior del pistó. La distància entre elles és la cursa.</li></ul></div><div class="derive"><h3>Força sobre el pistó</h3><p><strong>1. Base física o matemàtica:</strong> La pressió és la força exercida per unitat de superfície.</p><p class="mathline">Δp = F/A</p><p><strong>2. Desenvolupament:</strong> Multipliquem pels dos costats per l'àrea: F = Δp·A.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>F = Δp·A</div></div>
+</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Una màquina rep 12 kJ i cedeix 7,2 kJ per cicle. W = 12 − 7,2 = 4,8 kJ. η = 4,8/12 = 0,40 → <strong>40 %</strong>. Això significa que produeix 4,8 kJ de treball per cicle.</p></div></section><section class="topic unit-core" id="motors"><h2>2. Motors de combustió</h2><p class="deep-lead">Compara com entra la càrrega, com s’encén el combustible i quantes voltes fa el cigonyal per completar un cicle.</p>
+<section class="unit-subtopic" id="funcionament"><h3 class="unit-subtitle">Del pistó al cigonyal</h3><p class="deep-lead">Un motor de combustió interna crema combustible dins d'un o més cilindres. La combustió augmenta la temperatura i la pressió dels gasos, que exerceixen força sobre el pistó. El pistó es desplaça, la biela transmet la força i el cigonyal transforma el moviment alternatiu en rotació. No tota l'energia química acaba convertida en moviment: una part es perd amb els gasos d'escapament, la refrigeració i el fregament.</p><figure class="asset"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/4-Stroke-Engine-with-airflows.gif" alt="Animació tècnica d'un motor de quatre temps"><figcaption>Animació tècnica d'un motor de quatre temps. Imatge: <a href="https://commons.wikimedia.org/wiki/File:4-Stroke-Engine-with-airflows.gif" target="_blank" rel="noopener noreferrer">UtzOnBike; Cuddlyable3 i Jahobr</a> · CC BY-SA 3.0.</figcaption></figure><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>Pistó: peça mòbil que llisca dins del cilindre.</li><li>Biela: connecta el pistó i el cigonyal.</li><li>Cigonyal: converteix el moviment alternatiu en rotació.</li><li>PMS i PMI: posicions extremes superior i inferior del pistó. La distància entre elles és la cursa.</li></ul></div><div class="derive"><h3>Força sobre el pistó</h3><p><strong>1. Base física o matemàtica:</strong> La pressió és la força exercida per unitat de superfície.</p><p class="mathline">Δp = F/A</p><p><strong>2. Desenvolupament:</strong> Multipliquem pels dos costats per l'àrea: F = Δp·A.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>F = Δp·A</div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>F, força neta sobre el pistó · N</li><li>Δp, diferència de pressió entre les dues cares · Pa</li><li>A, àrea del pistó · m².</li></ul></div>
 </div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex24"><div class="ex-no">EXERCICI 7</div><p class="statement">La diferència de pressió sobre un pistó és de 300 kPa i la seva àrea és de 0,004 m². Calcula la força.</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
@@ -339,7 +357,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>D = √(4A/π) = 0,09772 m = 97,72 mm.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Si la diferència de pressió és de 200.000 Pa i l'àrea és de 0,005 m², F = 200.000·0,005 = <strong>1.000 N</strong>.</p></div></section><section class="topic" id="tipus"><h2>2. Motors de 2 temps i de 4 temps</h2><p class="deep-lead">Un «temps» és una carrera del pistó entre el PMS i el PMI. En un motor de quatre temps calen dues voltes del cigonyal per completar admissió, compressió, combustió-expansió i escapament. En el motor de dos temps, les fases se solapen i el cicle es completa en una sola volta. En motors d'encesa provocada hi ha bugia; en un dièsel convencional, el gasoil injectat s'autoencén gràcies a l'aire comprimit i calent.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>4T: admissió (entra aire o barreja), compressió, combustió-expansió (temps motor) i escapament.</li><li>2T: fa un cicle complet amb dues carreres; habitualment té ports d'admissió o transferència i escapament.</li><li>La cilindrada no determina per si sola la potència: també influeixen les rpm, el rendiment, el disseny i la combustió.</li></ul></div>
+</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Si la diferència de pressió és de 200.000 Pa i l'àrea és de 0,005 m², F = 200.000·0,005 = <strong>1.000 N</strong>.</p></div></section>
+<section class="unit-subtopic" id="tipus"><h3 class="unit-subtitle">Gasolina i dièsel · 2 i 4 temps</h3><p class="deep-lead">Un «temps» és una carrera del pistó entre el PMS i el PMI. En un motor de quatre temps calen dues voltes del cigonyal per completar admissió, compressió, combustió-expansió i escapament. En el motor de dos temps, les fases se solapen i el cicle es completa en una sola volta. En motors d'encesa provocada hi ha bugia; en un dièsel convencional, el gasoil injectat s'autoencén gràcies a l'aire comprimit i calent.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>4T: admissió (entra aire o barreja), compressió, combustió-expansió (temps motor) i escapament.</li><li>2T: fa un cicle complet amb dues carreres; habitualment té ports d'admissió o transferència i escapament.</li><li>La cilindrada no determina per si sola la potència: també influeixen les rpm, el rendiment, el disseny i la combustió.</li></ul></div>
 <div class="motor-sim" id="simulador-motor" data-engine="petrol4" aria-labelledby="sim-title">
         <h3 id="sim-title">🎬 Tres motors per dins: tria'n un</h3>
         <p class="sim-lead">Compara què passa a l'interior d'un motor de <strong>2 temps de gasolina</strong>, un de <strong>4 temps de gasolina</strong> i un de <strong>4 temps dièsel</strong>. Fixa't en la <strong>bugia</strong>, l'<strong>injector</strong>, les <strong>vàlvules</strong> i les <strong>llueres</strong>; pots aturar l'animació en qualsevol fase.</p>
@@ -515,7 +534,9 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>n₄T = 2·60·37,50 = 4.500 min⁻¹.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>A 3.000 rpm, un cilindre 4T fa <strong>1.500 cicles/min</strong> i un cilindre 2T fa <strong>3.000 cicles/min</strong>.</p></div></section></div><div class="motors-primer"><section class="topic" id="cilindrada"><h2>3. Cilindrada: fórmula i demostració</h2><p class="deep-lead">La cilindrada és el volum que escombra el pistó entre el PMS i el PMI. La secció del cilindre és circular. Així podem deduir la fórmula a partir de la geometria que ja coneixem: volum = àrea de la base multiplicada per l'altura. La cilindrada total és la suma de les cilindrades de tots els cilindres.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>D és el diàmetre interior del cilindre; C és la cursa; N és el nombre de cilindres.</li><li>Converteix mm a cm abans de calcular: 10 mm = 1 cm.</li><li>No s'ha de confondre cilindrada amb volum de la cambra de combustió. Aquest darrer es manté al PMS.</li></ul></div><div class="derive"><h3>Cilindrada unitària</h3><p><strong>1. Base física o matemàtica:</strong> El volum d'un cilindre geomètric és V = A·h i l'àrea de la base és A = π·r².</p><p class="mathline">V = A·C; r = D/2</p><p><strong>2. Desenvolupament:</strong> V = π·r²·C = π·(D/2)²·C = π·D²·C/4.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>Vᵤ = (π·D²·C)/4</div></div>
+</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>A 3.000 rpm, un cilindre 4T fa <strong>1.500 cicles/min</strong> i un cilindre 2T fa <strong>3.000 cicles/min</strong>.</p></div></section>
+</section><section class="topic unit-core" id="geometria-motor"><h2>3. Cilindrada, compressió i règim</h2><p class="deep-lead">La cilindrada mesura el volum desplaçat pel pistó. La relació de compressió compara dos volums del cilindre. El règim de gir permet calcular quants cicles o combustions fa el motor per minut.</p>
+<section class="unit-subtopic" id="cilindrada"><h3 class="unit-subtitle">Volum desplaçat i cilindrada total</h3><p class="deep-lead">La cilindrada és el volum que escombra el pistó entre el PMS i el PMI. La secció del cilindre és circular. Així podem deduir la fórmula a partir de la geometria que ja coneixem: volum = àrea de la base multiplicada per l'altura. La cilindrada total és la suma de les cilindrades de tots els cilindres.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>D és el diàmetre interior del cilindre; C és la cursa; N és el nombre de cilindres.</li><li>Converteix mm a cm abans de calcular: 10 mm = 1 cm.</li><li>No s'ha de confondre cilindrada amb volum de la cambra de combustió. Aquest darrer es manté al PMS.</li></ul></div><div class="derive"><h3>Cilindrada unitària</h3><p><strong>1. Base física o matemàtica:</strong> El volum d'un cilindre geomètric és V = A·h i l'àrea de la base és A = π·r².</p><p class="mathline">V = A·C; r = D/2</p><p><strong>2. Desenvolupament:</strong> V = π·r²·C = π·(D/2)²·C = π·D²·C/4.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>Vᵤ = (π·D²·C)/4</div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>V o Vᵤ, volum desplaçat per un cilindre · cm³</li><li>D, diàmetre interior · cm</li><li>r, radi · cm</li><li>C (h en el cilindre geomètric), cursa · cm</li><li>A, àrea del pistó · cm².</li></ul></div>
 </div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex7"><div class="ex-no">EXERCICI 13</div><p class="statement">Un motor té un diàmetre de cilindre de 80 mm i una cursa de 100 mm. Calcula la cilindrada unitària.</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
@@ -582,7 +603,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>C = 525/(π·8²/4) = 10,44 cm.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>D = 8 cm, C = 9 cm i N = 4. Vᵤ = π·8²·9/4 = <strong>452,39 cm³</strong>. Vₜ = 4·452,39 = <strong>1.809,56 cm³ ≈ 1,81 L</strong>.</p></div></section><section class="topic" id="compressio"><h2>4. Volums i relació de compressió</h2><p class="deep-lead">En el PMS el pistó no omple completament el cilindre: queda el volum de cambra Vc. En el PMI el volum interior és més gran perquè conté aquest volum de cambra i el volum escombrat. La relació de compressió compara el volum màxim amb el mínim.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>Vᵤ = cilindrada unitària.</li><li>Vᶜ = volum de cambra quan el pistó és al PMS.</li><li>rᶜ = relació de compressió; no té unitats, s'escriu per exemple 10:1.</li></ul></div><div class="derive"><h3>Relació de compressió</h3><p><strong>1. Base física o matemàtica:</strong> Una relació entre volums és el quocient entre el volum màxim i el mínim.</p><p class="mathline">rᶜ = Vmax/Vmin</p><p><strong>2. Desenvolupament:</strong> Al PMI, Vmax = Vᵤ + Vᶜ; al PMS, Vmin = Vᶜ. Substituïm les dues expressions.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>rᶜ = (Vᵤ + Vᶜ)/Vᶜ</div></div>
+</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>D = 8 cm, C = 9 cm i N = 4. Vᵤ = π·8²·9/4 = <strong>452,39 cm³</strong>. Vₜ = 4·452,39 = <strong>1.809,56 cm³ ≈ 1,81 L</strong>.</p></div></section>
+<section class="unit-subtopic" id="compressio"><h3 class="unit-subtitle">Volum de cambra i relació de compressió</h3><p class="deep-lead">En el PMS el pistó no omple completament el cilindre: queda el volum de cambra Vc. En el PMI el volum interior és més gran perquè conté aquest volum de cambra i el volum escombrat. La relació de compressió compara el volum màxim amb el mínim.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>Vᵤ = cilindrada unitària.</li><li>Vᶜ = volum de cambra quan el pistó és al PMS.</li><li>rᶜ = relació de compressió; no té unitats, s'escriu per exemple 10:1.</li></ul></div><div class="derive"><h3>Relació de compressió</h3><p><strong>1. Base física o matemàtica:</strong> Una relació entre volums és el quocient entre el volum màxim i el mínim.</p><p class="mathline">rᶜ = Vmax/Vmin</p><p><strong>2. Desenvolupament:</strong> Al PMI, Vmax = Vᵤ + Vᶜ; al PMS, Vmin = Vᶜ. Substituïm les dues expressions.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>rᶜ = (Vᵤ + Vᶜ)/Vᶜ</div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>rᶜ, relació de compressió · sense unitats (es pot escriure, per exemple, 9:1)</li><li>Vᵤ, cilindrada unitària · cm³</li><li>Vᶜ, volum de cambra (V<sub>min</sub>, al PMS) · cm³</li><li>V<sub>max</sub>, volum al PMI · cm³.</li></ul></div>
 </div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex9"><div class="ex-no">EXERCICI 17</div><p class="statement">Un cilindre té 450 cm³ de cilindrada unitària i 50 cm³ de cambra. Calcula la relació de compressió.</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
@@ -644,7 +666,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>Vu = (10 − 1)·65 = 585,0 cm³.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Vᵤ = 450 cm³ i Vᶜ = 50 cm³. rᶜ = (450+50)/50 = <strong>10:1</strong>.</p></div></section><section class="topic" id="revolucions"><h2>5. Revolucions, cicles i combustions</h2><p class="deep-lead">Les rpm compten les voltes del cigonyal, no el nombre de combustions. Cal diferenciar cicles per cilindre i cicles totals del motor. En els exemples suposem que cada cilindre realitza una combustió per cicle.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>rpm significa revolucions per minut.</li><li>Per a un 4T, hi ha una combustió per cada dues voltes i cilindre.</li><li>Per a un 2T idealitzat, hi ha una combustió per volta i cilindre.</li></ul></div><div class="derive"><h3>Combustions totals de 4T</h3><p><strong>1. Base física o matemàtica:</strong> Primer calculem els cicles per cilindre amb n/2.</p><p class="mathline">cicles/min per cilindre = n/2</p><p><strong>2. Desenvolupament:</strong> Com que hi ha N cilindres i cadascun fa una combustió per cicle, multipliquem per N.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>combustions/min = (n/2)·N</div></div>
+</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Vᵤ = 450 cm³ i Vᶜ = 50 cm³. rᶜ = (450+50)/50 = <strong>10:1</strong>.</p></div></section>
+<section class="unit-subtopic" id="revolucions"><h3 class="unit-subtitle">De les rpm a les combustions</h3><p class="deep-lead">Les rpm compten les voltes del cigonyal, no el nombre de combustions. Cal diferenciar cicles per cilindre i cicles totals del motor. En els exemples suposem que cada cilindre realitza una combustió per cicle.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>rpm significa revolucions per minut.</li><li>Per a un 4T, hi ha una combustió per cada dues voltes i cilindre.</li><li>Per a un 2T idealitzat, hi ha una combustió per volta i cilindre.</li></ul></div><div class="derive"><h3>Combustions totals de 4T</h3><p><strong>1. Base física o matemàtica:</strong> Primer calculem els cicles per cilindre amb n/2.</p><p class="mathline">cicles/min per cilindre = n/2</p><p><strong>2. Desenvolupament:</strong> Com que hi ha N cilindres i cadascun fa una combustió per cicle, multipliquem per N.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>combustions/min = (n/2)·N</div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>n, règim de gir · min⁻¹ (rpm)</li><li>N, nombre de cilindres · sense unitats</li><li>el resultat és el recompte total · combustions/min, amb una combustió per cicle i cilindre.</li></ul></div>
 </div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex5"><div class="ex-no">EXERCICI 21</div><p class="statement">Un motor de quatre cilindres i quatre temps gira a 3.000 rpm. Calcula les combustions totals per minut.</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
@@ -704,9 +727,11 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>Calen 5 cilindres.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Un motor de 4 cilindres, 4T, a 2.400 rpm: (2.400/2)·4 = <strong>4.800 combustions/min</strong>.</p></div></section></div><section class="topic" id="carnot"><div class="kicker">TEORIA · APARTAT 4</div><h2>4. Límits de la conversió de calor en treball: Carnot</h2><p class="deep-lead">Encara que una màquina sigui molt ben construïda, no pot convertir en treball tota la calor rebuda mentre funcioni entre dos focus amb temperatures diferents. La segona llei de la termodinàmica estableix un límit que assoleix només una màquina reversible ideal. Les màquines reals tenen irreversibilitats, com fregament i transferències de calor amb diferència finita de temperatures.</p><figure class="asset"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Carnot_cycle_TS_diagram.svg" alt="Diagrama temperatura-entropia del cicle de Carnot"><figcaption>Diagrama temperatura-entropia del cicle de Carnot. Autor: <a href="https://commons.wikimedia.org/wiki/File:Carnot_cycle_TS_diagram.svg" rel="noopener noreferrer" target="_blank">Setreset</a> · CC BY-SA 4.0.</figcaption></figure><div class="concepts"><h3>Què hem de tenir clar?</h3><ul><li>El límit depèn de les temperatures dels dos focus, no de la massa del motor.</li><li>Tc és la temperatura absoluta del focus calent i Tf, la del fred.</li><li>T(K) = t(°C) + 273,15. Mai no substitueixis directament graus Celsius en Carnot.</li></ul></div><article class="derive"><h3>Rendiment màxim de Carnot</h3><p><strong>1. Base de la fórmula:</strong> Per un cicle reversible, la variació total d'entropia és zero: Qc/Tc − Qf/Tf = 0.</p><p><strong>2. Desenvolupament matemàtic:</strong> Dividim pels termes corresponents: Qf/Qc = Tf/Tc. En el rendiment del motor η = 1 − Qf/Qc, substituïm aquest quocient.</p><div class="equation-stack"><div class="eq-label">DESENVOLUPAMENT I FÓRMULES</div><div class="eq-row"><span class="frac"><span>Q<sub>c</sub></span><span>T<sub>c</sub></span></span> = <span class="frac"><span>Q<sub>f</sub></span><span>T<sub>f</sub></span></span></div><div class="eq-row"><span class="frac"><span>Q<sub>f</sub></span><span>Q<sub>c</sub></span></span> = <span class="frac"><span>T<sub>f</sub></span><span>T<sub>c</sub></span></span></div><div class="eq-row eq-key">η<sub>Carnot</sub> = 1 − <span class="frac"><span>T<sub>f</sub></span><span>T<sub>c</sub></span></span></div></div>
+</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Un motor de 4 cilindres, 4T, a 2.400 rpm: (2.400/2)·4 = <strong>4.800 combustions/min</strong>.</p></div></section>
+</section><section class="topic" id="carnot"><h2 class="unit-title">4. Límit de Carnot</h2><p class="deep-lead">Encara que una màquina sigui molt ben construïda, no pot convertir en treball tota la calor rebuda mentre funcioni entre dos focus amb temperatures diferents. La segona llei de la termodinàmica estableix un límit que assoleix només una màquina reversible ideal. Les màquines reals tenen irreversibilitats, com fregament i transferències de calor amb diferència finita de temperatures.</p><figure class="asset"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Carnot_cycle_TS_diagram.svg" alt="Diagrama temperatura-entropia del cicle de Carnot"><figcaption>Diagrama temperatura-entropia del cicle de Carnot. Autor: <a href="https://commons.wikimedia.org/wiki/File:Carnot_cycle_TS_diagram.svg" rel="noopener noreferrer" target="_blank">Setreset</a> · CC BY-SA 4.0.</figcaption></figure><div class="concepts"><h3>Què hem de tenir clar?</h3><ul><li>El límit depèn de les temperatures dels dos focus, no de la massa del motor.</li><li>Tc és la temperatura absoluta del focus calent i Tf, la del fred.</li><li>T(K) = t(°C) + 273,15. Mai no substitueixis directament graus Celsius en Carnot.</li></ul></div><article class="derive"><h3>Rendiment màxim de Carnot</h3><p><strong>1. Base de la fórmula:</strong> En un cicle ideal reversible, l’entropia que perd el focus calent és igual a la que guanya el focus fred. En una transferència reversible de calor Q a temperatura absoluta T, el canvi d’entropia és Q/T. Per això Qc/Tc = Qf/Tf.</p><p><strong>2. Desenvolupament matemàtic:</strong> Dividim pels termes corresponents: Qf/Qc = Tf/Tc. En el rendiment del motor η = 1 − Qf/Qc, substituïm aquest quocient.</p><div class="equation-stack"><div class="eq-label">DESENVOLUPAMENT I FÓRMULES</div><div class="eq-row"><span class="frac"><span>Q<sub>c</sub></span><span>T<sub>c</sub></span></span> = <span class="frac"><span>Q<sub>f</sub></span><span>T<sub>f</sub></span></span></div><div class="eq-row"><span class="frac"><span>Q<sub>f</sub></span><span>Q<sub>c</sub></span></span> = <span class="frac"><span>T<sub>f</sub></span><span>T<sub>c</sub></span></span></div><div class="eq-row eq-key">η<sub>Carnot</sub> = 1 − <span class="frac"><span>T<sub>f</sub></span><span>T<sub>c</sub></span></span></div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>η<sub>Carnot</sub>, rendiment màxim teòric · sense unitats (també en %)</li><li>T<sub>c</sub> i T<sub>f</sub>, temperatures absolutes dels focus calent i fred · K</li><li>Q<sub>c</sub> i Q<sub>f</sub>, calors absorbida i cedida · J.</li></ul></div>
-</article><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex11"><div class="ex-no">EXERCICI 25</div><p class="statement">Una màquina treballa entre 600 K i 300 K. Calcula el rendiment màxim.</p><details><summary>Veure la resolució pas a pas</summary>
+</article><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Amb Tc = 600 K i Tf = 300 K, ηCarnot = 1 − 300/600 = 0,5 = <strong>50 %</strong>. Un rendiment del 35 % és compatible amb aquest límit. Un del 60 % el supera i és impossible entre aquests dos focus.</p></div>
+<div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex11"><div class="ex-no">EXERCICI 25</div><p class="statement">Una màquina treballa entre 600 K i 300 K. Calcula el rendiment màxim.</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
 <li>Calcula el rendiment de Carnot amb les temperatures en kelvins i passa’l a percentatge.</li>
 <li>ηCarnot = (1 − 300/600)·100 = 50 %.</li>
@@ -766,7 +791,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>Tf,max = 800·(1 − 0,55) = 360 K.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Amb Tc = 600 K i Tf = 300 K, ηCarnot = 1 − 300/600 = 0,5 = <strong>50 %</strong>. Un motor real de rendiment 35 % és possible; un de 60 %, no.</p></div></section><section class="topic" id="fred"><div class="kicker">TEORIA · APARTAT 5</div><h2>5. Màquines frigorífiques i bombes de calor: d'on surt el COP?</h2><p class="deep-lead">Una màquina frigorífica necessita treball per extreure energia d'un espai fred i expulsar-la a un altre més calent. La bomba de calor utilitza un principi equivalent, però el servei que ens interessa és la calor que aporta a l'espai calent. Per això es calcula un coeficient d'eficiència o COP, que pot ser més gran que 1 sense vulnerar la conservació d'energia.</p><figure class="asset"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Heatpump.svg" alt="Elements principals d'una bomba de calor"><figcaption>Elements principals d'una bomba de calor. Autor: <a href="https://commons.wikimedia.org/wiki/File:Heatpump.svg" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a> · Domini públic.</figcaption></figure><div class="concepts"><h3>Què hem de tenir clar?</h3><ul><li>Qf és calor extreta del focus fred; Qc és calor aportada al calent.</li><li>W és el treball elèctric o mecànic subministrat.</li><li>El COP és adimensional i no s'ha d'escriure en percentatge.</li></ul></div><article class="derive"><h3>Balanç energètic</h3><p><strong>1. Base de la fórmula:</strong> La conservació de l'energia obliga a sumar la calor extreta i el treball subministrat.</p><p><strong>2. Desenvolupament matemàtic:</strong> Aïllem Qc a l'equació energètica.</p><div class="equation-stack"><div class="eq-label">DESENVOLUPAMENT I FÓRMULES</div><div class="eq-row">Q<sub>c</sub> − Q<sub>f</sub> − W = 0</div><div class="eq-row eq-key">Q<sub>c</sub> = Q<sub>f</sub> + W</div></div>
+</article></div></div></section><section class="topic" id="fred"><h2 class="unit-title">5. Refrigeració i bombes de calor</h2><p class="deep-lead">Una màquina frigorífica necessita treball per extreure energia d'un espai fred i expulsar-la a un altre més calent. La bomba de calor utilitza un principi equivalent, però el servei que ens interessa és la calor que aporta a l'espai calent. Per això es calcula un coeficient d'eficiència o COP, que pot ser més gran que 1 sense vulnerar la conservació d'energia.</p><figure class="asset"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Heatpump.svg" alt="Elements principals d'una bomba de calor"><figcaption>Elements principals d'una bomba de calor. Autor: <a href="https://commons.wikimedia.org/wiki/File:Heatpump.svg" rel="noopener noreferrer" target="_blank">Wikimedia Commons</a> · Domini públic.</figcaption></figure><p>El COP pot superar 1 perquè la màquina trasllada calor. Per exemple, un COP frigorífic de 3 vol dir que per cada joule de treball s’extreuen 3 J del focus fred; el mateix dispositiu lliura 4 J al focus calent.</p><div class="concepts"><h3>Què hem de tenir clar?</h3><ul><li>Qf és calor extreta del focus fred; Qc és calor aportada al calent.</li><li>W és el treball elèctric o mecànic subministrat.</li><li>El COP és adimensional i no s'ha d'escriure en percentatge.</li></ul></div><article class="derive"><h3>Balanç energètic</h3><p><strong>1. Base de la fórmula:</strong> Pren la màquina com a sistema. Hi entren la calor extreta del focus fred (Qf) i el treball del compressor (W). Al final d’un cicle, l’energia interna torna al valor inicial. Per això la calor que surt cap al focus calent (Qc) és la suma de les dues entrades.</p><p><strong>2. Desenvolupament matemàtic:</strong> Aïllem Qc a l'equació energètica.</p><div class="equation-stack"><div class="eq-label">DESENVOLUPAMENT I FÓRMULES</div><div class="eq-row">Q<sub>c</sub> − Q<sub>f</sub> − W = 0</div><div class="eq-row eq-key">Q<sub>c</sub> = Q<sub>f</sub> + W</div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>Q<sub>c</sub>, calor lliurada al focus calent · J</li><li>Q<sub>f</sub>, calor extreta del focus fred · J</li><li>W, treball que rep la màquina · J.</li></ul></div>
 </article><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex36"><div class="ex-no">EXERCICI 29</div><p class="statement">Una nevera extreu 900 J i consumeix 300 J de treball per cicle. Quina calor cedeix?</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
@@ -895,38 +920,9 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>Pf,max = 9·250 = 2.250 W = 2,250 kW.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Una nevera extreu 900 J i consumeix 300 J: Qc = 900 + 300 = 1.200 J. COPf = 900/300 = <strong>3</strong>; COPcalor = 1.200/300 = <strong>4</strong>.</p></div></section><div class="motors-primer"><section class="topic" id="potencia"><h2>6. Moment, velocitat angular i potència</h2><p class="deep-lead">Quan un eix gira, el motor exerceix un parell o moment de força. El parell indica la capacitat de fer-lo girar. La potència depèn tant del parell com de la rapidesa del gir. És la mateixa idea que treball dividit pel temps, aplicada a un moviment circular.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>M és el parell o moment en N·m.</li><li>ω és la velocitat angular en rad/s.</li><li>P és la potència en W; 1 kW = 1.000 W.</li></ul></div><div class="derive"><h3>Potència d'un eix</h3><p><strong>1. Base física o matemàtica:</strong> El treball de rotació és el moment multiplicat per l'angle girat.</p><p class="mathline">W = M·θ; P = W/t</p><p><strong>2. Desenvolupament:</strong> P = (M·θ)/t = M·(θ/t). Com que θ/t = ω, obtenim P = M·ω.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>P = M·ω</div></div>
-<div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>P, potència a l’eix · W</li><li>M, parell · N·m</li><li>ω, velocitat angular · rad/s</li><li>θ, angle girat · rad</li><li>W, treball · J</li><li>t, temps · s.</li></ul></div>
-</div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex41"><div class="ex-no">EXERCICI 37</div><p class="statement">Un eix transmet 80 N·m a 200 rad/s. Calcula la potència.</p><details><summary>Veure la resolució pas a pas</summary>
-<ol class="solution-steps">
-<li>Multiplica el parell en N·m per la velocitat angular en rad/s per obtenir watts.</li>
-<li>P = 80·200 = 16.000 W = 16 kW.</li>
-</ol>
-</details></article><article class="exercise pau-card" id="ex42">
-<div class="ex-no">EXERCICI 38 · TIPUS PAU</div>
-<p class="statement">En un banc d’assaig, un eix ha de lliurar 36 kW i gira a 300 rad/s. L’acoblament disponible admet un parell màxim de 110 N·m.</p>
-<ul class="pau-parts"><li><strong>a)</strong> Determineu el parell transmès al règim donat. <span class="pau-points">[0,5 punts]</span></li><li><strong>b)</strong> Comproveu si l’acoblament és adequat i calculeu la potència màxima que pot transmetre al règim indicat. <span class="pau-points">[1 punt]</span></li><li><strong>c)</strong> Determineu la velocitat angular mínima necessària per transmetre 36 kW sense superar el parell admès. <span class="pau-points">[1 punt]</span></li></ul>
-<p class="pau-total"><strong>Total: 2,5 punts</strong></p>
-<details><summary>Veure la resolució pas a pas</summary>
-<h4 class="solution-part">Apartat a</h4>
-<ol class="solution-steps">
-<li>Converteix la potència a watts i aïlla el parell de P = M·ω.</li>
-<li>M = 36.000/300 = 120 N·m.</li>
-</ol>
-<h4 class="solution-part">Apartat b</h4>
-<ol class="solution-steps">
-<li>Compara els parells i aplica P = M·ω amb el parell màxim admès.</li>
-<li>120 &gt.</li>
-<li>110 N·m.</li>
-<li>Pmax = 110·300 = 33,00 kW.</li>
-</ol>
-<h4 class="solution-part">Apartat c</h4>
-<ol class="solution-steps">
-<li>Aïlla la velocitat angular i usa el parell màxim, que dona el règim mínim per a aquesta potència.</li>
-<li>ωmin = 36.000/110 = 327,3 rad/s.</li>
-</ol>
-</details>
-</article></div></div><div class="derive"><h3>Passar de rpm a rad/s</h3><p><strong>1. Base física o matemàtica:</strong> Una volta equival a 2π radians; un minut equival a 60 segons.</p><p class="mathline">1 volta = 2π rad; 1 min = 60 s</p><p><strong>2. Desenvolupament:</strong> Multipliquem n voltes/min per 2π rad/volta i dividim entre 60 s/min.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>ω = 2π·n/60</div></div>
+</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Una nevera extreu 900 J i consumeix 300 J: Qc = 900 + 300 = 1.200 J. COPf = 900/300 = <strong>3</strong>; COPcalor = 1.200/300 = <strong>4</strong>.</p></div></section><section class="topic unit-core" id="calculs-motor"><h2>6. Potència i consum del motor</h2>
+<p class="deep-lead">La potència química prové del combustible. El rendiment indica quina part arriba a l’eix. A l’eix, el parell i la velocitat angular determinen la potència mecànica.</p>
+<section class="unit-subtopic" id="potencia"><h3 class="unit-subtitle">Potència a l’eix i parell</h3><p class="deep-lead">Quan un eix gira, el motor exerceix un parell o moment de força. El parell indica la capacitat de fer-lo girar. La potència depèn tant del parell com de la rapidesa del gir. És la mateixa idea que treball dividit pel temps, aplicada a un moviment circular.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>M és el parell o moment en N·m.</li><li>ω és la velocitat angular en rad/s.</li><li>P és la potència en W; 1 kW = 1.000 W.</li></ul></div><div class="derive"><h3>Passar de rpm a rad/s</h3><p><strong>1. Base física o matemàtica:</strong> Una volta equival a 2π radians; un minut equival a 60 segons.</p><p class="mathline">1 volta = 2π rad; 1 min = 60 s</p><p><strong>2. Desenvolupament:</strong> Multipliquem n voltes/min per 2π rad/volta i dividim entre 60 s/min.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>ω = 2π·n/60</div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>ω, velocitat angular · rad/s</li><li>n, règim de gir · min⁻¹ (rpm). Una volta equival a 2π rad i un minut a 60 s.</li></ul></div>
 </div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex43"><div class="ex-no">EXERCICI 39</div><p class="statement">Converteix 1.500 rpm a rad/s.</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
@@ -957,7 +953,40 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>W = P·90 = 1,060 MJ.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Un motor dóna 120 N·m a 3.000 rpm. ω = 2π·3.000/60 = 314,16 rad/s; P = 120·314,16 = <strong>37,70 kW</strong>.</p></div></section><section class="topic" id="consum"><h2>7. Combustible, energia útil i rendiment</h2><p class="deep-lead">Aquest és un repàs aplicat de la UD2: el combustible aporta energia química. El rendiment compara l'energia útil amb l'energia aportada. També podem calcular l'energia del combustible quan coneixem la seva massa i el poder calorífic.</p>
+</article></div></div>
+<div class="derive"><h3>Potència d'un eix</h3><p><strong>1. Base física o matemàtica:</strong> El treball de rotació és el moment multiplicat per l'angle girat.</p><p class="mathline">W = M·θ; P = W/t</p><p><strong>2. Desenvolupament:</strong> P = (M·θ)/t = M·(θ/t). Com que θ/t = ω, obtenim P = M·ω.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>P = M·ω</div></div>
+<div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>P, potència a l’eix · W</li><li>M, parell · N·m</li><li>ω, velocitat angular · rad/s</li><li>θ, angle girat · rad</li><li>W, treball · J</li><li>t, temps · s.</li></ul></div>
+</div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Un motor dóna 120 N·m a 3.000 rpm. ω = 2π·3.000/60 = 314,16 rad/s; P = 120·314,16 = <strong>37,70 kW</strong>.</p></div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex41"><div class="ex-no">EXERCICI 37</div><p class="statement">Un eix transmet 80 N·m a 200 rad/s. Calcula la potència.</p><details><summary>Veure la resolució pas a pas</summary>
+<ol class="solution-steps">
+<li>Multiplica el parell en N·m per la velocitat angular en rad/s per obtenir watts.</li>
+<li>P = 80·200 = 16.000 W = 16 kW.</li>
+</ol>
+</details></article><article class="exercise pau-card" id="ex42">
+<div class="ex-no">EXERCICI 38 · TIPUS PAU</div>
+<p class="statement">En un banc d’assaig, un eix ha de lliurar 36 kW i gira a 300 rad/s. L’acoblament disponible admet un parell màxim de 110 N·m.</p>
+<ul class="pau-parts"><li><strong>a)</strong> Determineu el parell transmès al règim donat. <span class="pau-points">[0,5 punts]</span></li><li><strong>b)</strong> Comproveu si l’acoblament és adequat i calculeu la potència màxima que pot transmetre al règim indicat. <span class="pau-points">[1 punt]</span></li><li><strong>c)</strong> Determineu la velocitat angular mínima necessària per transmetre 36 kW sense superar el parell admès. <span class="pau-points">[1 punt]</span></li></ul>
+<p class="pau-total"><strong>Total: 2,5 punts</strong></p>
+<details><summary>Veure la resolució pas a pas</summary>
+<h4 class="solution-part">Apartat a</h4>
+<ol class="solution-steps">
+<li>Converteix la potència a watts i aïlla el parell de P = M·ω.</li>
+<li>M = 36.000/300 = 120 N·m.</li>
+</ol>
+<h4 class="solution-part">Apartat b</h4>
+<ol class="solution-steps">
+<li>Compara els parells i aplica P = M·ω amb el parell màxim admès.</li>
+<li>120 &gt.</li>
+<li>110 N·m.</li>
+<li>Pmax = 110·300 = 33,00 kW.</li>
+</ol>
+<h4 class="solution-part">Apartat c</h4>
+<ol class="solution-steps">
+<li>Aïlla la velocitat angular i usa el parell màxim, que dona el règim mínim per a aquesta potència.</li>
+<li>ωmin = 36.000/110 = 327,3 rad/s.</li>
+</ol>
+</details>
+</article></div></div></section>
+<section class="unit-subtopic" id="consum"><h3 class="unit-subtitle">Del combustible a la potència útil</h3><p class="deep-lead">Aquest és un repàs aplicat de la UD2: el combustible aporta energia química. El rendiment compara l'energia útil amb l'energia aportada. També podem calcular l'energia del combustible quan coneixem la seva massa i el poder calorífic.</p>
       <figure class="energy-flow">
         <img src="imatges/formules-1r/rendiment-aplicat.webp" width="1000" height="563" loading="lazy" decoding="async" alt="Un motor rep energia per l’esquerra, fa girar una roda a la dreta i desprèn calor cap amunt.">
         <figcaption>
@@ -999,9 +1028,38 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>Emax = 5,5·0,75·45 = 185,6 MJ.</li>
 </ol>
 </details>
-</article></div></div><div class="derive"><h3>Rendiment i energia útil</h3><p><strong>1. Base física o matemàtica:</strong> Per definició, el rendiment compara l'energia útil amb l'aportada.</p><p class="mathline">η = Eᵤ/Eₐ</p><p><strong>2. Desenvolupament:</strong> Multipliquem pels dos costats per l'energia aportada.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>Eᵤ = η·Eₐ</div></div>
+</article></div></div><div class="practice-inline"><p><strong>Més pràctica · Energia del combustible</strong></p><div class="exercises"><article class="exercise" id="ex17"><div class="ex-no">EXERCICI 57</div><p class="statement">Un motor consumeix 5 kg de combustible amb poder calorífic de 42 MJ/kg. Calcula l'energia aportada.</p><details><summary>Veure la resolució pas a pas</summary>
+<ol class="solution-steps">
+<li>Multiplica la massa en kg pel poder calorífic en MJ/kg.</li>
+<li>E = m·PC = 5·42 = 210 MJ.</li>
+</ol>
+<p class="result"><strong>Resultat:</strong> 210 MJ</p></details></article><article class="exercise pau-card" id="ex61">
+<div class="ex-no">EXERCICI 58 · TIPUS PAU</div>
+<p class="statement">Un grup tèrmic industrial consumeix 8 kg de combustible de 41 MJ/kg en 40 min. Del combustible se’n vol aprofitar almenys 110 MJ de treball mecànic en aquest temps.</p>
+<ul class="pau-parts"><li><strong>a)</strong> Determineu l’energia química aportada. <span class="pau-points">[0,5 punts]</span></li><li><strong>b)</strong> Calculeu la potència química mitjana i el rendiment mínim exigit. <span class="pau-points">[1 punt]</span></li><li><strong>c)</strong> Si el rendiment del grup és del 32 %, determineu la massa de combustible necessària per arribar a l’objectiu. <span class="pau-points">[1 punt]</span></li></ul>
+<p class="pau-total"><strong>Total: 2,5 punts</strong></p>
+<details><summary>Veure la resolució pas a pas</summary>
+<h4 class="solution-part">Apartat a</h4>
+<ol class="solution-steps">
+<li>Multiplica la massa de combustible pel seu poder calorífic.</li>
+<li>Eap = 8·41 = 328 MJ.</li>
+</ol>
+<h4 class="solution-part">Apartat b</h4>
+<ol class="solution-steps">
+<li>Converteix a joules i divideix per la durada en segons. Per al rendiment mínim, divideix el treball exigit per l’energia aportada.</li>
+<li>Pap = 328·10⁶/2.400 = 136,7 kW.</li>
+<li>ηmin = 110/328 = 33,54 %.</li>
+</ol>
+<h4 class="solution-part">Apartat c</h4>
+<ol class="solution-steps">
+<li>Divideix el treball objectiu pel rendiment real per obtenir l’energia química necessària. Després divideix-la pel poder calorífic.</li>
+<li>m = 110/(0,32·41) = 8,384 kg.</li>
+</ol>
+</details>
+</article></div></div>
+<div class="derive"><h3>Rendiment i energia útil</h3><p><strong>1. Base física o matemàtica:</strong> Per definició, el rendiment compara l'energia útil amb l'aportada.</p><p class="mathline">η = Eᵤ/Eₐ</p><p><strong>2. Desenvolupament:</strong> Multipliquem pels dos costats per l'energia aportada.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>Eᵤ = η·Eₐ</div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>η, rendiment · sense unitats (per al càlcul, 30 % = 0,30)</li><li>Eᵤ, energia útil · J</li><li>Eₐ, energia aportada · J.</li></ul></div>
-</div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex47"><div class="ex-no">EXERCICI 43</div><p class="statement">Un motor rep 150 MJ i té un rendiment del 32 %. Calcula l'energia útil.</p><details><summary>Veure la resolució pas a pas</summary>
+</div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Amb 5 kg de combustible de 42 MJ/kg s'aporten 5·42 = <strong>210 MJ</strong>. Amb η = 30 %, s'obtenen <strong>63 MJ útils</strong>.</p></div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex47"><div class="ex-no">EXERCICI 43</div><p class="statement">Un motor rep 150 MJ i té un rendiment del 32 %. Calcula l'energia útil.</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
 <li>Passa el rendiment a decimal i multiplica’l per l’energia aportada.</li>
 <li>Eu = 0,32·150 = 48 MJ.</li>
@@ -1030,7 +1088,80 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>Pperd,2 = (90 − 36)·10⁶/1.800 = 30,00 kW.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Amb 5 kg de combustible de 42 MJ/kg s'aporten 5·42 = <strong>210 MJ</strong>. Amb η = 30 %, s'obtenen <strong>63 MJ útils</strong>.</p></div></section><section class="topic" id="transmissions"><h2>8. Transmissions: engranatges, politges i reductors</h2><p class="deep-lead">Un mecanisme pot fer girar més lentament l'eix de sortida però permetre disposar de més parell (si es manté aproximadament la potència). En dos engranatges exteriors, els sentits de gir són oposats. En politges sense lliscament, la corretja té la mateixa velocitat lineal a les dues rodes.</p><figure class="asset"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gears.svg" alt="Engranatges representats en una il·lustració professional"><figcaption>Engranatges representats en una il·lustració professional. Imatge: <a href="https://commons.wikimedia.org/wiki/File:Gears.svg" target="_blank" rel="noopener noreferrer">Nevit Dilmen</a> · Domini públic.</figcaption></figure><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>Z₁ i Z₂: dents de la roda motriu i conduïda.</li><li>n₁ i n₂: rpm d'entrada i sortida.</li><li>D₁ i D₂: diàmetres de les politges.</li><li>i = n₁/n₂: relació de reducció; quan i > 1, la sortida és més lenta.</li></ul></div><div class="derive"><h3>Engranatges</h3><p><strong>1. Base física o matemàtica:</strong> El nombre de dents que passen pel punt de contacte per minut és el mateix.</p><p class="mathline">n₁·Z₁ = n₂·Z₂</p><p><strong>2. Desenvolupament:</strong> Dividim els dos costats per Z₂.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>n₂ = n₁·Z₁/Z₂</div></div>
+</article></div></div><article class="derive" id="combustible"><h3>Potència útil</h3><p><strong>1. Base de la fórmula:</strong> Per definició η = Eu/Eap i P = E/t.</p><p><strong>2. Desenvolupament matemàtic:</strong> Si dividim l’energia útil i l’aportada pel mateix temps, obtenim les potències útil i aportada. El rendiment continua sent el mateix quocient.</p><div class="equation-stack"><div class="eq-label">DESENVOLUPAMENT I FÓRMULES</div><div class="eq-row">E<sub>u</sub> = η · E<sub>ap</sub></div><div class="eq-row">P<sub>u</sub> = <span class="frac"><span>E<sub>u</sub></span><span>t</span></span> = η · <span class="frac"><span>E<sub>ap</sub></span><span>t</span></span></div><div class="eq-row eq-key">P<sub>u</sub> = η · P<sub>ap</sub></div></div>
+<p><strong>Si el consum és en kg/h:</strong> multiplica’l pel poder calorífic en MJ/kg per obtenir MJ/h. Cada MJ equival a 10<sup>6</sup> J i cada hora a 3.600 s. Divideix el resultat en joules per 3.600 per obtenir watts. Aplica el rendiment en forma decimal a aquesta potència.</p><div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>P<sub>u</sub> i P<sub>ap</sub>, potència útil i aportada · W</li><li>E<sub>u</sub> i E<sub>ap</sub>, energia útil i aportada · J</li><li>t, temps · s</li><li>η, rendiment · sense unitats (en forma decimal per al càlcul).</li></ul></div>
+</article><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Un motor rep 150 kW del combustible i rendeix el 30 %: Pu = 0,30·150 = <strong>45 kW</strong>. Si gira a 3.000 rpm, ω = 314,16 rad/s i M = 45.000/314,16 = <strong>143,24 N·m</strong>.</p></div><div class="practice-inline"><p><strong>Ara practica · Potència útil i combustible</strong></p><div class="exercises"><article class="exercise" id="ex18"><div class="ex-no">EXERCICI 59</div><p class="statement">Un motor consumeix 3 kg de combustible en 30 min (PC = 40 MJ/kg) i té η = 30 %. Calcula la potència útil mitjana.</p><details><summary>Veure la resolució pas a pas</summary>
+<ol class="solution-steps">
+<li>Calcula l’energia del combustible. Aplica-hi el rendiment i divideix el treball útil pel temps en segons.</li>
+<li>Eap = 3·40 = 120 MJ.</li>
+<li>Eu = 0,30·120 = 36 MJ.</li>
+<li>t = 1.800 s.</li>
+<li>P = 36·10⁶/1.800 = 20.000 W.</li>
+</ol>
+<p class="result"><strong>Resultat:</strong> 20 kW</p></details></article><article class="exercise pau-card" id="ex62">
+<div class="ex-no">EXERCICI 60 · TIPUS PAU</div>
+<p class="statement">Un motor rep 180 MJ d’energia química en una hora i manté un rendiment del 40 %. Ha d’accionar una bomba que demana 18 kW a l’eix. Entre el motor i la bomba hi ha una transmissió amb un rendiment del 85 %.</p>
+<ul class="pau-parts"><li><strong>a)</strong> Determineu la potència química mitjana d’entrada. <span class="pau-points">[0,5 punts]</span></li><li><strong>b)</strong> Calculeu la potència a l’eix del motor i la que arriba a la bomba. Justifiqueu si es compleix el requisit. <span class="pau-points">[1 punt]</span></li><li><strong>c)</strong> Determineu quanta energia química s’hauria d’aportar en una hora per complir el requisit amb els mateixos rendiments. <span class="pau-points">[1 punt]</span></li></ul>
+<p class="pau-total"><strong>Total: 2,5 punts</strong></p>
+<details><summary>Veure la resolució pas a pas</summary>
+<h4 class="solution-part">Apartat a</h4>
+<ol class="solution-steps">
+<li>Converteix a joules l’energia química i divideix pels segons d’una hora.</li>
+<li>Pap = 180·10⁶/3.600 = 50,00 kW.</li>
+</ol>
+<h4 class="solution-part">Apartat b</h4>
+<ol class="solution-steps">
+<li>Aplica primer el rendiment del motor i després el de la transmissió. Compara la potència final amb la que demana la bomba.</li>
+<li>Pmotor = 0,40·50 = 20,00 kW.</li>
+<li>Pbomba = 0,85·20 = 17,00 kW.</li>
+<li>No s’arriba als 18 kW.</li>
+</ol>
+<h4 class="solution-part">Apartat c</h4>
+<ol class="solution-steps">
+<li>Recorre la cadena a l’inrevés: divideix la potència de la bomba pels dos rendiments. Multiplica pel temps.</li>
+<li>Pap = 18/(0,85·0,40) = 52,94 kW.</li>
+<li>Eap = 52,94·3.600/1.000 = 190,6 MJ.</li>
+</ol>
+</details>
+</article></div></div>
+</section>
+<div class="practice-inline"><p><strong>Pràctica de síntesi · Relaciona cilindrada, règim i potència</strong></p><div class="exercises"><article class="exercise" id="ex19"><div class="ex-no">EXERCICI 61</div><p class="statement">Un motor proporciona 100 N·m de parell a 3.000 rpm. Calcula la potència útil.</p><details><summary>Veure la resolució pas a pas</summary>
+<ol class="solution-steps">
+<li>Passa el règim a rad/s i multiplica’l pel parell.</li>
+<li>ω = 2π·3.000/60 = 314,16 rad/s.</li>
+<li>P = 100·314,16 = 31.416 W ≈ 31,42 kW.</li>
+</ol>
+<p class="result"><strong>Resultat:</strong> 31,42 kW</p></details></article><article class="exercise pau-card" id="ex20">
+<div class="ex-no">EXERCICI 62 · TIPUS PAU</div>
+<p class="statement">Un motor de quatre temps i quatre cilindres de 500 cm³ cadascun gira a 3.600 min⁻¹ i lliura 60 kW mecànics a partir de 200 kW químics. Suposeu una combustió per cicle i cilindre.</p>
+<ul class="pau-parts"><li><strong>a)</strong> Determineu la cilindrada total i el nombre de combustions per segon. <span class="pau-points">[0,5 punts]</span></li><li><strong>b)</strong> Determineu el rendiment global i el parell a l’eix. <span class="pau-points">[1 punt]</span></li><li><strong>c)</strong> Determineu l’energia química i el treball útil mitjans per combustió. <span class="pau-points">[1 punt]</span></li></ul>
+<p class="pau-total"><strong>Total: 2,5 punts</strong></p>
+<details><summary>Veure la resolució pas a pas</summary>
+<h4 class="solution-part">Apartat a</h4>
+<ol class="solution-steps">
+<li>Suma els volums dels quatre cilindres. Per a la freqüència total, converteix el règim a voltes per segon, divideix per dos i multiplica per quatre.</li>
+<li>Vt = 4·500 = 2.000 cm³ = 2,000 L.</li>
+<li>f = (3.600/(2·60))·4 = 120 combustions/s.</li>
+</ol>
+<h4 class="solution-part">Apartat b</h4>
+<ol class="solution-steps">
+<li>Divideix la potència útil per la química. Per al parell, converteix el règim a rad/s i aïlla M de P = M·ω.</li>
+<li>η = 60/200 = 30 %.</li>
+<li>M = 60.000/(2π·3.600/60) = 159,2 N·m.</li>
+</ol>
+<h4 class="solution-part">Apartat c</h4>
+<ol class="solution-steps">
+<li>Com que cada watt representa un joule per segon, divideix cadascuna de les potències en watts per les combustions per segon.</li>
+<li>Eap = 200.000/120 = 1.667 J.</li>
+<li>W = 60.000/120 = 500,0 J.</li>
+</ol>
+</details>
+</article></div></div>
+</section>
+<details class="ud3-optional" id="repas-mecanica">
+<summary>Repàs de mecànica · Transmissions i palanques</summary>
+<p>Consulta aquest repàs si un problema combina el motor amb un reductor, una transmissió o una palanca.</p>
+<section class="unit-subtopic" id="transmissions"><h3 class="unit-subtitle">Transmissions: engranatges, politges i reductors</h3><p class="deep-lead">Un mecanisme pot fer girar més lentament l'eix de sortida però permetre disposar de més parell (si es manté aproximadament la potència). En dos engranatges exteriors, els sentits de gir són oposats. En politges sense lliscament, la corretja té la mateixa velocitat lineal a les dues rodes.</p><figure class="asset"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gears.svg" alt="Engranatges representats en una il·lustració professional"><figcaption>Engranatges representats en una il·lustració professional. Imatge: <a href="https://commons.wikimedia.org/wiki/File:Gears.svg" target="_blank" rel="noopener noreferrer">Nevit Dilmen</a> · Domini públic.</figcaption></figure><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>Z₁ i Z₂: dents de la roda motriu i conduïda.</li><li>n₁ i n₂: rpm d'entrada i sortida.</li><li>D₁ i D₂: diàmetres de les politges.</li><li>i = n₁/n₂: relació de reducció; quan i > 1, la sortida és més lenta.</li></ul></div><div class="derive"><h3>Engranatges</h3><p><strong>1. Base física o matemàtica:</strong> El nombre de dents que passen pel punt de contacte per minut és el mateix.</p><p class="mathline">n₁·Z₁ = n₂·Z₂</p><p><strong>2. Desenvolupament:</strong> Dividim els dos costats per Z₂.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>n₂ = n₁·Z₁/Z₂</div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>n₁ i n₂, velocitats de les rodes motriu i conduïda · min⁻¹ (rpm)</li><li>Z₁ i Z₂, nombre de dents de cada roda · sense unitats.</li></ul></div>
 </div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex49"><div class="ex-no">EXERCICI 45</div><p class="statement">Una roda motriu de 20 dents gira a 900 rpm i engrana amb una roda de 60 dents. Calcula la velocitat de sortida.</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
@@ -1124,7 +1255,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>nmax = 30·60·1,80/(π·0,40) = 2.578 min⁻¹ aproximadament.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Motor a 1.200 rpm amb engranatge de 20 dents que mou un de 60: n₂ = 1.200·20/60 = <strong>400 rpm</strong>. La reducció és <strong>3:1</strong>.</p></div></section><section class="topic" id="maquines-simples"><h2>9. Principis de les màquines i palanques</h2><p class="deep-lead">Una palanca permet equilibrar una càrrega aplicant una força més petita a una distància més gran del suport. No crea energia: en el cas ideal el treball d'entrada i el de sortida són iguals. El moment de força quantifica l'efecte de gir d'una força.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>El braç d'una força és la distància perpendicular fins a l'eix.</li><li>Perquè hi hagi equilibri, la suma de moments al voltant de l'eix ha de ser zero.</li><li>L'avantatge mecànic és el quocient entre la força resistent i la força aplicada.</li></ul></div><div class="derive"><h3>Moment d'una força</h3><p><strong>1. Base física o matemàtica:</strong> És el producte de la força i el braç perpendicular.</p><p class="mathline">Moment = força × braç</p><p><strong>2. Desenvolupament:</strong> Per una força perpendicular: el braç coincideix amb la distància des de l'eix.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>M = F·d</div></div>
+</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Motor a 1.200 rpm amb engranatge de 20 dents que mou un de 60: n₂ = 1.200·20/60 = <strong>400 rpm</strong>. La reducció és <strong>3:1</strong>.</p></div></section>
+<section class="unit-subtopic" id="maquines-simples"><h3 class="unit-subtitle">Màquines simples i palanques</h3><p class="deep-lead">Una palanca permet equilibrar una càrrega aplicant una força més petita a una distància més gran del suport. No crea energia: en el cas ideal el treball d'entrada i el de sortida són iguals. El moment de força quantifica l'efecte de gir d'una força.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>El braç d'una força és la distància perpendicular fins a l'eix.</li><li>Perquè hi hagi equilibri, la suma de moments al voltant de l'eix ha de ser zero.</li><li>L'avantatge mecànic és el quocient entre la força resistent i la força aplicada.</li></ul></div><div class="derive"><h3>Moment d'una força</h3><p><strong>1. Base física o matemàtica:</strong> És el producte de la força i el braç perpendicular.</p><p class="mathline">Moment = força × braç</p><p><strong>2. Desenvolupament:</strong> Per una força perpendicular: el braç coincideix amb la distància des de l'eix.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>M = F·d</div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>M, moment · N·m</li><li>F, força · N</li><li>d, braç perpendicular de la força · m. Si es coneix la distància L al punt d’aplicació i l’angle α entre L i F, d = L·sin α (L en m</li><li>α en graus o radians segons la calculadora).</li></ul></div>
 </div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex55"><div class="ex-no">EXERCICI 51</div><p class="statement">Una força perpendicular de 50 N actua a 0,4 m de l'eix. Calcula el moment.</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
@@ -1213,105 +1345,9 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>dᵣ,max = 150·0,88/750 = 0,176 m.</li>
 </ol>
 </details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Una càrrega de 120 N és a 0,5 m del suport. A 1,5 m, F·1,5 = 120·0,5 → <strong>F = 40 N</strong>; avantatge mecànic = <strong>3</strong>.</p></div></section></div><section class="topic" id="combustible"><div class="kicker">TEORIA · APARTAT 6</div><h2>6. Potència, combustible, par motor i consum</h2><p class="deep-lead">Aquest bloc aplica les definicions d'energia i rendiment estudiades a la UD2 a problemes de motors reals. Una dada molt habitual és el consum de combustible per hora, que cal convertir en energia per segon per obtenir la potència en watts. El parell motor, en canvi, descriu l'efecte de gir del cigonyal.</p><div class="concepts"><h3>Què hem de tenir clar?</h3><ul><li>PC: poder calorífic en MJ/kg o J/kg.</li><li>η: rendiment en forma decimal; per exemple, 28 % = 0,28.</li><li>M: parell motor (N·m); ω: velocitat angular (rad/s); n: rpm.</li><li>1 MJ = 10⁶ J; 1 h = 3.600 s.</li></ul></div><article class="derive"><h3>Energia del combustible</h3><p><strong>1. Base de la fórmula:</strong> El poder calorífic es defineix com l'energia disponible per cada unitat de massa.</p><p><strong>2. Desenvolupament matemàtic:</strong> Multipliquem pels dos costats per m.</p><div class="equation-stack"><div class="eq-label">DESENVOLUPAMENT I FÓRMULES</div><div class="eq-row">PC = <span class="frac"><span>E</span><span>m</span></span></div><div class="eq-row eq-key">E = m · PC</div></div>
-<div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>E, energia química · MJ</li><li>m, massa de combustible · kg</li><li>PC, poder calorífic · MJ/kg.</li></ul></div>
-</article><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex17"><div class="ex-no">EXERCICI 57</div><p class="statement">Un motor consumeix 5 kg de combustible amb poder calorífic de 42 MJ/kg. Calcula l'energia aportada.</p><details><summary>Veure la resolució pas a pas</summary>
-<ol class="solution-steps">
-<li>Multiplica la massa en kg pel poder calorífic en MJ/kg.</li>
-<li>E = m·PC = 5·42 = 210 MJ.</li>
-</ol>
-<p class="result"><strong>Resultat:</strong> 210 MJ</p></details></article><article class="exercise pau-card" id="ex61">
-<div class="ex-no">EXERCICI 58 · TIPUS PAU</div>
-<p class="statement">Un grup tèrmic industrial consumeix 8 kg de combustible de 41 MJ/kg en 40 min. Del combustible se’n vol aprofitar almenys 110 MJ de treball mecànic en aquest temps.</p>
-<ul class="pau-parts"><li><strong>a)</strong> Determineu l’energia química aportada. <span class="pau-points">[0,5 punts]</span></li><li><strong>b)</strong> Calculeu la potència química mitjana i el rendiment mínim exigit. <span class="pau-points">[1 punt]</span></li><li><strong>c)</strong> Si el rendiment del grup és del 32 %, determineu la massa de combustible necessària per arribar a l’objectiu. <span class="pau-points">[1 punt]</span></li></ul>
-<p class="pau-total"><strong>Total: 2,5 punts</strong></p>
-<details><summary>Veure la resolució pas a pas</summary>
-<h4 class="solution-part">Apartat a</h4>
-<ol class="solution-steps">
-<li>Multiplica la massa de combustible pel seu poder calorífic.</li>
-<li>Eap = 8·41 = 328 MJ.</li>
-</ol>
-<h4 class="solution-part">Apartat b</h4>
-<ol class="solution-steps">
-<li>Converteix a joules i divideix per la durada en segons. Per al rendiment mínim, divideix el treball exigit per l’energia aportada.</li>
-<li>Pap = 328·10⁶/2.400 = 136,7 kW.</li>
-<li>ηmin = 110/328 = 33,54 %.</li>
-</ol>
-<h4 class="solution-part">Apartat c</h4>
-<ol class="solution-steps">
-<li>Divideix el treball objectiu pel rendiment real per obtenir l’energia química necessària. Després divideix-la pel poder calorífic.</li>
-<li>m = 110/(0,32·41) = 8,384 kg.</li>
-</ol>
+</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Una càrrega de 120 N és a 0,5 m del suport. A 1,5 m, F·1,5 = 120·0,5 → <strong>F = 40 N</strong>; avantatge mecànic = <strong>3</strong>.</p></div></section>
 </details>
-</article></div></div><article class="derive"><h3>Potència útil</h3><p><strong>1. Base de la fórmula:</strong> Per definició η = Eu/Eap i P = E/t.</p><p><strong>2. Desenvolupament matemàtic:</strong> Dividim Eu pel mateix temps: Pu = Eu/t = η·Eap/t = η·Pap.</p><div class="equation-stack"><div class="eq-label">DESENVOLUPAMENT I FÓRMULES</div><div class="eq-row">E<sub>u</sub> = η · E<sub>ap</sub></div><div class="eq-row">P<sub>u</sub> = <span class="frac"><span>E<sub>u</sub></span><span>t</span></span> = η · <span class="frac"><span>E<sub>ap</sub></span><span>t</span></span></div><div class="eq-row eq-key">P<sub>u</sub> = η · P<sub>ap</sub></div></div>
-<div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>P<sub>u</sub> i P<sub>ap</sub>, potència útil i aportada · W</li><li>E<sub>u</sub> i E<sub>ap</sub>, energia útil i aportada · J</li><li>t, temps · s</li><li>η, rendiment · sense unitats (en forma decimal per al càlcul).</li></ul></div>
-</article><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex18"><div class="ex-no">EXERCICI 59</div><p class="statement">Un motor consumeix 3 kg de combustible en 30 min (PC = 40 MJ/kg) i té η = 30 %. Calcula la potència útil mitjana.</p><details><summary>Veure la resolució pas a pas</summary>
-<ol class="solution-steps">
-<li>Calcula l’energia del combustible. Aplica-hi el rendiment i divideix el treball útil pel temps en segons.</li>
-<li>Eap = 3·40 = 120 MJ.</li>
-<li>Eu = 0,30·120 = 36 MJ.</li>
-<li>t = 1.800 s.</li>
-<li>P = 36·10⁶/1.800 = 20.000 W.</li>
-</ol>
-<p class="result"><strong>Resultat:</strong> 20 kW</p></details></article><article class="exercise pau-card" id="ex62">
-<div class="ex-no">EXERCICI 60 · TIPUS PAU</div>
-<p class="statement">Un motor rep 180 MJ d’energia química en una hora i manté un rendiment del 40 %. Ha d’accionar una bomba que demana 18 kW a l’eix. Entre el motor i la bomba hi ha una transmissió amb un rendiment del 85 %.</p>
-<ul class="pau-parts"><li><strong>a)</strong> Determineu la potència química mitjana d’entrada. <span class="pau-points">[0,5 punts]</span></li><li><strong>b)</strong> Calculeu la potència a l’eix del motor i la que arriba a la bomba. Justifiqueu si es compleix el requisit. <span class="pau-points">[1 punt]</span></li><li><strong>c)</strong> Determineu quanta energia química s’hauria d’aportar en una hora per complir el requisit amb els mateixos rendiments. <span class="pau-points">[1 punt]</span></li></ul>
-<p class="pau-total"><strong>Total: 2,5 punts</strong></p>
-<details><summary>Veure la resolució pas a pas</summary>
-<h4 class="solution-part">Apartat a</h4>
-<ol class="solution-steps">
-<li>Converteix a joules l’energia química i divideix pels segons d’una hora.</li>
-<li>Pap = 180·10⁶/3.600 = 50,00 kW.</li>
-</ol>
-<h4 class="solution-part">Apartat b</h4>
-<ol class="solution-steps">
-<li>Aplica primer el rendiment del motor i després el de la transmissió. Compara la potència final amb la que demana la bomba.</li>
-<li>Pmotor = 0,40·50 = 20,00 kW.</li>
-<li>Pbomba = 0,85·20 = 17,00 kW.</li>
-<li>No s’arriba als 18 kW.</li>
-</ol>
-<h4 class="solution-part">Apartat c</h4>
-<ol class="solution-steps">
-<li>Recorre la cadena a l’inrevés: divideix la potència de la bomba pels dos rendiments. Multiplica pel temps.</li>
-<li>Pap = 18/(0,85·0,40) = 52,94 kW.</li>
-<li>Eap = 52,94·3.600/1.000 = 190,6 MJ.</li>
-</ol>
-</details>
-</article></div></div><article class="derive"><h3>Potència d'un eix</h3><p><strong>1. Base de la fórmula:</strong> El treball d'un moment constant és W = M·θ.</p><p><strong>2. Desenvolupament matemàtic:</strong> P = M·θ/t = M·ω. Com que cada volta són 2π radians, ω = 2π·n/60.</p><div class="equation-stack"><div class="eq-label">DESENVOLUPAMENT I FÓRMULES</div><div class="eq-row">P = <span class="frac"><span>W</span><span>t</span></span></div><div class="eq-row">W = M · θ</div><div class="eq-row">ω = <span class="frac"><span>2π · n</span><span>60</span></span></div><div class="eq-row">P = M · ω</div><div class="eq-row eq-key">P = <span class="frac"><span>M · 2π · n</span><span>60</span></span></div></div>
-<div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>P, potència a l’eix · W</li><li>M, parell · N·m</li><li>n, règim de gir · min⁻¹ (rpm)</li><li>ω, velocitat angular · rad/s</li><li>θ, angle girat · rad</li><li>W, treball · J</li><li>t, temps · s.</li></ul></div>
-</article><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex19"><div class="ex-no">EXERCICI 61</div><p class="statement">Un motor proporciona 100 N·m de parell a 3.000 rpm. Calcula la potència útil.</p><details><summary>Veure la resolució pas a pas</summary>
-<ol class="solution-steps">
-<li>Passa el règim a rad/s i multiplica’l pel parell.</li>
-<li>ω = 2π·3.000/60 = 314,16 rad/s.</li>
-<li>P = 100·314,16 = 31.416 W ≈ 31,42 kW.</li>
-</ol>
-<p class="result"><strong>Resultat:</strong> 31,42 kW</p></details></article><article class="exercise pau-card" id="ex20">
-<div class="ex-no">EXERCICI 62 · TIPUS PAU</div>
-<p class="statement">Un motor de quatre temps i quatre cilindres de 500 cm³ cadascun gira a 3.600 min⁻¹ i lliura 60 kW mecànics a partir de 200 kW químics. Suposeu una combustió per cicle i cilindre.</p>
-<ul class="pau-parts"><li><strong>a)</strong> Determineu la cilindrada total i el nombre de combustions per segon. <span class="pau-points">[0,5 punts]</span></li><li><strong>b)</strong> Determineu el rendiment global i el parell a l’eix. <span class="pau-points">[1 punt]</span></li><li><strong>c)</strong> Determineu l’energia química i el treball útil mitjans per combustió. <span class="pau-points">[1 punt]</span></li></ul>
-<p class="pau-total"><strong>Total: 2,5 punts</strong></p>
-<details><summary>Veure la resolució pas a pas</summary>
-<h4 class="solution-part">Apartat a</h4>
-<ol class="solution-steps">
-<li>Suma els volums dels quatre cilindres. Per a la freqüència total, converteix el règim a voltes per segon, divideix per dos i multiplica per quatre.</li>
-<li>Vt = 4·500 = 2.000 cm³ = 2,000 L.</li>
-<li>f = (3.600/(2·60))·4 = 120 combustions/s.</li>
-</ol>
-<h4 class="solution-part">Apartat b</h4>
-<ol class="solution-steps">
-<li>Divideix la potència útil per la química. Per al parell, converteix el règim a rad/s i aïlla M de P = M·ω.</li>
-<li>η = 60/200 = 30 %.</li>
-<li>M = 60.000/(2π·3.600/60) = 159,2 N·m.</li>
-</ol>
-<h4 class="solution-part">Apartat c</h4>
-<ol class="solution-steps">
-<li>Com que cada watt representa un joule per segon, divideix cadascuna de les potències en watts per les combustions per segon.</li>
-<li>Eap = 200.000/120 = 1.667 J.</li>
-<li>W = 60.000/120 = 500,0 J.</li>
-</ol>
-</details>
-</article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>Un motor rep 150 kW del combustible i rendeix el 30 %: Pu = 0,30·150 = <strong>45 kW</strong>. Si gira a 3.000 rpm, ω = 314,16 rad/s i M = 45.000/314,16 = <strong>143,24 N·m</strong>.</p></div></section><section class="official-pau" id="pau-oficials"><h2>PAU oficials · enunciats originals</h2><p>Consulteu els enunciats i les figures als PDF de la Generalitat. Les referències indiquen la convocatòria i la numeració de cada prova.</p><article class="pau-source"><div class="pau-tag">PAU 2026 · ORDINÀRIA · SÈRIE 1 · EXERCICI 1 · QÜESTIÓ 2</div><h3>Màquina frigorífica ideal: COP</h3><p>Qüestió tipus test sobre un refrigerador ideal entre 7 °C i 35 °C.</p><p><a href="https://universitats.gencat.cat/web/.content/06_pau/examens-correccions/2026/tecnologia-enginyeria/ord/pau_tecn26jl.pdf#page=2" target="_blank" rel="noopener noreferrer">Veure l'enunciat oficial en el PDF original</a></p><details><summary>Veure la resolució pas a pas</summary>
+<section class="official-pau" id="pau-oficials"><h2>PAU oficials · enunciats originals</h2><p>Consulteu els enunciats i les figures als PDF de la Generalitat. Les referències indiquen la convocatòria i la numeració de cada prova.</p><article class="pau-source"><div class="pau-tag">PAU 2026 · ORDINÀRIA · SÈRIE 1 · EXERCICI 1 · QÜESTIÓ 2</div><h3>Màquina frigorífica ideal: COP</h3><p>Qüestió tipus test sobre un refrigerador ideal entre 7 °C i 35 °C.</p><p><a href="https://universitats.gencat.cat/web/.content/06_pau/examens-correccions/2026/tecnologia-enginyeria/ord/pau_tecn26jl.pdf#page=2" target="_blank" rel="noopener noreferrer">Veure l'enunciat oficial en el PDF original</a></p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
 <li>Converteix les temperatures a kelvins: T<sub>f</sub> = 7 + 273,15 = 280,15 K i T<sub>c</sub> = 35 + 273,15 = 308,15 K.</li>
 <li>Aplica el COP frigorífic reversible: COP<sub>f</sub> = T<sub>f</sub>/(T<sub>c</sub> − T<sub>f</sub>).</li>
@@ -1339,7 +1375,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>Multiplica la potència elèctrica pel temps: E<sub>el</sub> = 4,96 kW·7,884 h ≈ 39,10 kWh.</li>
 <li>Converteix amb 1 kWh = 3.600 kJ: E<sub>el</sub> ≈ 140.800 kJ.</li>
 </ol>
-</details></article><p>Consulteu <a href="https://universitats.gencat.cat/ca/pau/models-examen-anys-anteriors/tecnologia-industrial/" target="_blank" rel="noopener noreferrer">l'arxiu oficial de totes les convocatòries</a> per trobar més exàmens.</p></section><h2 class="exercise-head" id="problemes-pau">12 problemes extra d'entrenament · estil PAU</h2><p>Problemes originals de 2,5 punts per practicar la resolució d’apartats encadenats. Justifiqueu els càlculs i indiqueu les unitats dels resultats.</p><div class="exercises"><article class="exercise pau-card"><div class="ex-no">EXTRA 01 · ESTIL PAU</div><h3>Motor de quatre temps i combustible</h3><p class="statement">Un motor de benzina de quatre temps i quatre cilindres gira a 3.600 min⁻¹ i consumeix 9 L/h. La densitat de la benzina és 0,75 kg/L i el poder calorífic és 43 MJ/kg. El rendiment global del motor és del 28 %.</p><p class="statement"><strong>a)</strong> Determineu el nombre total de combustions per minut. <span class="pau-points">[0,5 punts]</span></p><p class="statement"><strong>b)</strong> Calculeu la potència química aportada pel combustible i la potència mecànica útil. <span class="pau-points">[1 punt]</span></p><p class="statement"><strong>c)</strong> Calculeu la massa de combustible que es consumeix per combustió. <span class="pau-points">[1 punt]</span></p><p class="pau-total"><strong>Total: 2,5 punts</strong></p>
+</details></article><p>Consulteu <a href="https://universitats.gencat.cat/ca/pau/models-examen-anys-anteriors/tecnologia-industrial/" target="_blank" rel="noopener noreferrer">l'arxiu oficial de totes les convocatòries</a> per trobar més exàmens.</p></section><details class="ud3-optional" id="problemes-pau"><summary>12 problemes extra · Estil PAU</summary><p>Problemes originals de 2,5 punts per practicar la resolució d’apartats encadenats. Justifiqueu els càlculs i indiqueu les unitats dels resultats.</p><div class="exercises"><article class="exercise pau-card"><div class="ex-no">EXTRA 01 · ESTIL PAU</div><h3>Motor de quatre temps i combustible</h3><p class="statement">Un motor de benzina de quatre temps i quatre cilindres gira a 3.600 min⁻¹ i consumeix 9 L/h. La densitat de la benzina és 0,75 kg/L i el poder calorífic és 43 MJ/kg. El rendiment global del motor és del 28 %.</p><p class="statement"><strong>a)</strong> Determineu el nombre total de combustions per minut. <span class="pau-points">[0,5 punts]</span></p><p class="statement"><strong>b)</strong> Calculeu la potència química aportada pel combustible i la potència mecànica útil. <span class="pau-points">[1 punt]</span></p><p class="statement"><strong>c)</strong> Calculeu la massa de combustible que es consumeix per combustió. <span class="pau-points">[1 punt]</span></p><p class="pau-total"><strong>Total: 2,5 punts</strong></p>
 <details><summary>Veure la resolució pas a pas</summary>
 <h4 class="solution-part">Apartat a</h4>
 <ol class="solution-steps">
@@ -1575,7 +1611,7 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>(1,0164−0,4066)/0,4066·100 ≈ 150 %.</li>
 <li>El salt tèrmic més gran exigeix més treball.</li>
 </ol>
-</details></article></div><div class="note"><strong>Per preparar les PAU:</strong> els resultats han de tenir unitats quan correspongui i s'ha de justificar com s'han obtingut. Els COP són adimensionals. Practica també preguntes de resposta curta i problemes que combinen diversos apartats. <a href="https://universitats.gencat.cat/ca/pau/materies-pau/tecnologia-enginyeria/" target="_blank" rel="noopener noreferrer">Criteris oficials de les PAU</a>.</div><div class="course-links"><a href="batxillerat.html#segon">← Tornar a 2n de Batxillerat</a> · <a href="energies.html">Repassar UD2 · Energies</a></div></main><script>
+</details></article></div></details><div class="note"><strong>Per preparar les PAU:</strong> els resultats han de tenir unitats quan correspongui i s'ha de justificar com s'han obtingut. Els COP són adimensionals. Practica també preguntes de resposta curta i problemes que combinen diversos apartats. <a href="https://universitats.gencat.cat/ca/pau/materies-pau/tecnologia-enginyeria/" target="_blank" rel="noopener noreferrer">Criteris oficials de les PAU</a>.</div><div class="course-links"><a href="batxillerat.html#segon">← Tornar a 2n de Batxillerat</a> · <a href="energies.html">Repassar UD2 · Energies</a></div></main><script>
 (() => {
   const lab = document.getElementById('rendiment-interactiu');
   const heat = document.getElementById('lab-calor');
@@ -1600,5 +1636,19 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
   efficiency.addEventListener('input', update);
   update();
 })();
+</script>
+<script>
+function revealPracticeLink() {
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  const optional = target?.closest('details.ud3-optional');
+  if (optional && !optional.open) {
+    optional.open = true;
+    target.scrollIntoView();
+  }
+}
+window.addEventListener('hashchange', revealPracticeLink);
+revealPracticeLink();
 </script>
 </body></html>
