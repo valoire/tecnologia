@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="340" viewBox="0 0 620 340" role="img" aria-labelledby="title description">
+  <title id="title">Placa micro:bit vista de davant</title>
+  <desc id="description">Botons A i B, pantalla LED de 5 per 5 i connectors P0, P1, P2, 3V i GND.</desc>
+  <rect width="620" height="340" rx="25" fill="#edf7f2"/>
+  <rect x="92" y="39" width="436" height="261" rx="24" fill="#272a30" stroke="#191b20" stroke-width="4"/>
+  <path d="M290 40v-10h38v10" fill="#aeafb5" stroke="#56585e" stroke-width="3" stroke-linejoin="round"/>
+  <g font-family="system-ui,sans-serif" font-weight="750" font-size="19">
+    <text x="310" y="91" font-size="27" fill="#f3f5f8" text-anchor="middle">micro:bit</text>
+    <g text-anchor="middle" fill="#f3f5f8">
+      <circle cx="161" cy="172" r="29" fill="#606671" stroke="#aeb5c0" stroke-width="2"/>
+      <circle cx="459" cy="172" r="29" fill="#606671" stroke="#aeb5c0" stroke-width="2"/>
+      <text x="161" y="179">A</text><text x="459" y="179">B</text>
+    </g>
+    <g><rect x="252" y="133" width="13" height="13" rx="3" fill="#e7aa9d"/>
+      <rect x="274" y="133" width="13" height="13" rx="3" fill="#e7aa9d"/>
+      <rect x="296" y="133" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="318" y="133" width="13" height="13" rx="3" fill="#e7aa9d"/>
+      <rect x="340" y="133" width="13" height="13" rx="3" fill="#e7aa9d"/>
+      <rect x="252" y="155" width="13" height="13" rx="3" fill="#e7aa9d"/>
+      <rect x="274" y="155" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="296" y="155" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="318" y="155" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="340" y="155" width="13" height="13" rx="3" fill="#e7aa9d"/>
+      <rect x="252" y="177" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="274" y="177" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="296" y="177" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="318" y="177" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="340" y="177" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="252" y="199" width="13" height="13" rx="3" fill="#e7aa9d"/>
+      <rect x="274" y="199" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="296" y="199" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="318" y="199" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="340" y="199" width="13" height="13" rx="3" fill="#e7aa9d"/>
+      <rect x="252" y="221" width="13" height="13" rx="3" fill="#e7aa9d"/>
+      <rect x="274" y="221" width="13" height="13" rx="3" fill="#e7aa9d"/>
+      <rect x="296" y="221" width="13" height="13" rx="3" fill="#f56570"/>
+      <rect x="318" y="221" width="13" height="13" rx="3" fill="#e7aa9d"/>
+      <rect x="340" y="221" width="13" height="13" rx="3" fill="#e7aa9d"/></g>
+    <g><g transform="translate(133 277)"><circle r="21" fill="#e4b862"/><circle r="12" fill="#fbf7ee" stroke="#ae7e38" stroke-width="2"/><text y="-34" fill="#fff3d0" text-anchor="middle">P0</text></g>
+      <g transform="translate(224 277)"><circle r="21" fill="#e4b862"/><circle r="12" fill="#fbf7ee" stroke="#ae7e38" stroke-width="2"/><text y="-34" fill="#fff3d0" text-anchor="middle">P1</text></g>
+      <g transform="translate(306 277)"><circle r="21" fill="#e4b862"/><circle r="12" fill="#fbf7ee" stroke="#ae7e38" stroke-width="2"/><text y="-34" fill="#fff3d0" text-anchor="middle">P2</text></g>
+      <g transform="translate(393 277)"><circle r="21" fill="#e4b862"/><circle r="12" fill="#fbf7ee" stroke="#ae7e38" stroke-width="2"/><text y="-34" fill="#fff3d0" text-anchor="middle">3V</text></g>
+      <g transform="translate(483 277)"><circle r="21" fill="#e4b862"/><circle r="12" fill="#fbf7ee" stroke="#ae7e38" stroke-width="2"/><text y="-34" fill="#fff3d0" text-anchor="middle">GND</text></g></g>
+  </g>
+</svg>
