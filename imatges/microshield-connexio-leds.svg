@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="745" viewBox="0 0 880 745" role="img" aria-labelledby="title desc">
   <title id="title">Connexions dels LED a la Micro:shield</title>
-  <desc id="desc">A dalt, exemple de senyal P0, resistència, un LED i GND. A baix, prova d’alimentació al connector P12: V, resistència, pota llarga del primer LED, pota curta del primer unida amb la llarga del segon i retorn de la curta del segon a GND.</desc>
+  <desc id="desc">A dalt, exemple de senyal P0, un LED i GND. A baix, prova d’alimentació al connector P12: V, pota llarga del primer LED, pota curta del primer unida amb la llarga del segon i retorn de la curta del segon a GND.</desc>
   <style>
     text{font-family:system-ui,sans-serif;fill:#173932}
     .title{font-size:35px;font-weight:800}
@@ -19,9 +19,8 @@
   <rect x="43" y="211" width="153" height="79" rx="14" fill="#d5eddf" stroke="#609b82" stroke-width="2"/>
   <text x="119" y="239" text-anchor="middle" class="small">Exemple P0</text>
   <text x="119" y="267" text-anchor="middle" class="small">S · Senyal</text>
-  <path class="wire" d="M196 257h46m76 0h55v76h109v-51" stroke="#985420"/>
+  <path class="wire" d="M196 257h177v76h109v-51" stroke="#985420"/>
   <path class="wire" d="M528 252v14h168" stroke="#243b37"/>
-  <g transform="translate(280 257)"><rect x="-38" y="-10" width="76" height="20" rx="5" fill="#f7deb0" stroke="#825123" stroke-width="2"/><path d="M-21-9V9m13-18V9m13-18V9m18-18V9" stroke="#825123" stroke-width="3"/><text y="-19" text-anchor="middle" class="small">Resistència</text></g>
   <g transform="translate(505 200)">
     <path class="legs" d="M-23 0v82M23 0v52"/>
     <path d="M-39 0v-26a39 39 0 0 1 78 0V0Z" fill="#88d2ed" stroke="#274841" stroke-width="3"/>
@@ -41,10 +40,9 @@
   <rect x="43" y="558" width="153" height="79" rx="14" fill="#d9edf7" stroke="#6ca0bb" stroke-width="2"/>
   <text x="119" y="586" text-anchor="middle" class="small">Exemple P12</text>
   <text x="119" y="614" text-anchor="middle" class="small">V · Alimentació</text>
-  <path class="wire" d="M196 603h32m76 0h26v83h48v-41" stroke="#985420"/>
+  <path class="wire" d="M196 603h134v83h48v-41" stroke="#985420"/>
   <path class="wire" d="M424 615v50h178v-20" stroke="#156751"/>
   <path class="wire" d="M648 615v19h97" stroke="#243b37"/>
-  <g transform="translate(266 603)"><rect x="-38" y="-10" width="76" height="20" rx="5" fill="#f7deb0" stroke="#825123" stroke-width="2"/><path d="M-21-9V9m13-18V9m13-18V9m18-18V9" stroke="#825123" stroke-width="3"/><text y="-19" text-anchor="middle" class="small">Resistència</text></g>
   <g transform="translate(401 563)">
     <path class="legs" d="M-23 0v82M23 0v52"/>
     <path d="M-39 0v-26a39 39 0 0 1 78 0V0Z" fill="#f7a3a0" stroke="#274841" stroke-width="3"/>
