@@ -101,40 +101,80 @@ function makeSession(item,i){
  return pane;
 }
 function programmingInstructionsForGroup(isGroupE){
- const microshieldBoard="<section><h2>2.1. Coneix la micro:bit i la micro:shield</h2><figure style=\"margin:18px 0\"><img loading=\"lazy\" width=\"1536\" height=\"1024\" src=\"imatges/microshield-ports.svg\" alt=\"Guia visual original de la micro:shield amb els ports i les connexions\" style=\"display:block;width:100%;height:auto;border-radius:10px\"><figcaption>Micro:shield · guia visual dels ports. Nota: el selector 3V/5V correspon al grup de pins blaus; no connectis motors directament als pins de senyal.</figcaption></figure><p><b>micro:bit:</b> és el cervell que executa el programa. <b>micro:shield:</b> és la placa d'expansió que facilita la connexió dels components. Amb l'alimentació desconnectada, insereix la micro:bit al connector de la shield en l'orientació indicada per la professora, sense forçar-la.</p><table><tr><th>Ports</th><th>Ús</th></tr><tr><td>P0, P1, P2</td><td>LEDs: recomanats per començar.</td></tr><tr><td>P3, P4, P6, P7, P8</td><td>Altres sortides; alguns comparteixen funcions amb la pantalla LED de la micro:bit. No hi ha P5 en aquest grup.</td></tr><tr><td>P12, P13, P14, P15, P19, P20</td><td>Connectors blaus amb alimentació V seleccionable de 3 V o 5 V.</td></tr><tr><td>S0–S7</td><td>Servomotors; no són necessaris per al fanalet.</td></tr><tr><td>M1–M4</td><td>Motors DC; no són necessaris.</td></tr></table></section>";
- const prepareCables="<section><h2 id=\"preparar-cables\">2.2. Preparem els cables i connectem un LED</h2>\n<h3>Pela només les puntes que connectaràs</h3>\n<figure style=\"margin:16px 0\">\n  <img src=\"imatges/fanalet-cable-pelat.webp\" width=\"960\" height=\"540\" loading=\"lazy\" alt=\"Cable blau amb la punta pelada. Només es veu coure al tram curt de l’extrem.\" style=\"display:block;width:100%;max-width:620px;height:auto;margin:auto;border-radius:12px\">\n  <figcaption style=\"max-width:620px;margin:8px auto 0\"><strong>Blau: aïllament.</strong> <strong>Color coure: punta pelada.</strong> El coure ha de fer contacte dins del connector.</figcaption>\n</figure>\n<ol>\n  <li><strong>Desconnecta l’alimentació.</strong> Desconnecta l’USB, les piles i qualsevol font externa abans de manipular el muntatge.</li>\n  <li><strong>Pela els extrems que faràs servir.</strong> Amb el pelacables, retira només el tros d’aïllament que entrarà al connector. Si connectes tots dos extrems del cable, pela tots dos extrems. La resta queda coberta.</li>\n  <li><strong>Fixa i aïlla les unions.</strong> Un cop connectat, el coure ha de quedar dins del connector o cobert amb un aïllant. Comprova que no sobresurt cap filament i que les unions veïnes no es toquen.</li>\n</ol>\n<svg viewBox=\"0 0 620 330\" role=\"img\" aria-label=\"Esquema del cable i del LED. Només els extrems del cable tenen coure al descobert. Al LED nou, la pota llarga és l’ànode positiu i la curta és el càtode negatiu.\" style=\"display:block;width:100%;max-width:620px;margin:16px auto 4px;font-family:system-ui,sans-serif\">\n  <rect x=\"1\" y=\"1\" width=\"618\" height=\"328\" rx=\"18\" fill=\"#f3f8fb\" stroke=\"#bdd4e0\"/>\n  <g font-size=\"23\" fill=\"#183c4c\" font-weight=\"700\">\n    <text x=\"30\" y=\"40\">El cable</text>\n    <text x=\"30\" y=\"195\">El LED</text>\n  </g>\n  <path d=\"M32 164H588\" stroke=\"#bdd4e0\"/>\n  <g stroke-linecap=\"round\">\n    <path d=\"M120 77H500\" stroke=\"#a34f23\" stroke-width=\"10\"/>\n    <path d=\"M120 75H500\" stroke=\"#f3b575\" stroke-width=\"3\"/>\n    <path d=\"M165 77H455\" stroke=\"#205b83\" stroke-width=\"21\"/>\n    <path d=\"M165 73H455\" stroke=\"#519cce\" stroke-width=\"4\"/>\n    <path d=\"M140 86V116M310 90V116M480 86V116\" stroke=\"#637d86\" stroke-width=\"2\"/>\n  </g>\n  <g font-size=\"19\" fill=\"#183c4c\" font-weight=\"650\" text-anchor=\"middle\">\n    <text x=\"140\" y=\"139\">Extrem pelat</text>\n    <text x=\"310\" y=\"139\">Aïllament</text>\n    <text x=\"480\" y=\"139\">Extrem pelat</text>\n  </g>\n  <path d=\"M293 239v64M327 239v38\" fill=\"none\" stroke=\"#647c86\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <path d=\"M278 238v-10a32 32 0 0 1 64 0v10z\" fill=\"#cdeef7\" stroke=\"#27647e\" stroke-width=\"3\"/>\n  <path d=\"M285 240h50\" stroke=\"#27647e\" stroke-width=\"4\"/>\n  <path d=\"M208 284h61l18 12M333 274l17-17h62\" fill=\"none\" stroke=\"#637d86\" stroke-width=\"2\"/>\n  <g fill=\"#183c4c\" font-size=\"21\" font-weight=\"700\">\n    <text x=\"50\" y=\"273\">Pota llarga (+)</text>\n    <text x=\"50\" y=\"299\" font-size=\"18\" font-weight=\"500\">Ànode</text>\n    <text x=\"420\" y=\"251\">Pota curta (−)</text>\n    <text x=\"420\" y=\"277\" font-size=\"18\" font-weight=\"500\">Càtode</text>\n  </g>\n</svg>\n<h3>Identifica les dues potes del LED</h3>\n<p>En un LED nou, la pota llarga és l’ànode (+) i la curta és el càtode (−). Comença amb un LED i comprova la polaritat amb la professora abans d’alimentar el muntatge.</p></section>";
- const microbitBoard="<section><h2>2.1. Coneix la placa micro:bit</h2>\n<figure style=\"margin:16px 0\">\n  <img src=\"imatges/microbit-vista-frontal.svg\" width=\"620\" height=\"340\" loading=\"lazy\" alt=\"Vista frontal de la micro:bit amb els botons A i B, la pantalla LED i els connectors P0, P1, P2, 3V i GND.\" style=\"display:block;width:100%;max-width:620px;height:auto;margin:auto;border-radius:12px\">\n  <figcaption style=\"margin:8px auto 0;max-width:620px\">Els connectors grans P0, P1 i P2 són pins de senyal. GND és el retorn comú.</figcaption>\n</figure>\n<p>La micro:bit executa el programa de MakeCode i mostra el motiu de Nadal a la seva pantalla LED.</p>\n</section>";
- const microbitWiring="<section id=\"connexio-leds\"><h2>2.3. Connecta els LED a la micro:bit</h2>\n<p>Prepara <strong>un màxim de 4 LED</strong> i fes servir <strong>almenys 3 colors diferents</strong>. Comença amb un LED per pin als connectors grans P0, P1 i P2. Si vols afegir un quart LED, confirma amb la professora quin pin i connector teniu disponibles amb la pantalla i el so en funcionament.</p>\n<p>La pota llarga (+) queda al costat del pin de senyal i la curta (−), al costat de GND. Per al muntatge, utilitza LED o mòduls amb limitació de corrent integrada o el material que t’indiqui la professora.</p>\n</section>";
- const wiringDiagram="<section id=\"connexio-leds\"><h2>2.3. Esquema de connexió dels LED</h2>\n<figure style=\"margin:16px 0\">\n  <a href=\"imatges/microshield-connexio-leds.svg?v=20261130-potes\">\n    <img src=\"imatges/microshield-connexio-leds.svg?v=20261130-potes\" width=\"880\" height=\"745\" loading=\"lazy\" alt=\"Dos muntatges a la Micro:shield. A dalt, la polaritat d’un LED entre P0 i GND. A baix, del contacte V del connector P12 surten dos LED en sèrie: la pota curta del primer s’uneix a la llarga del segon i la curta del segon retorna a GND.\" style=\"display:block;width:100%;max-width:880px;height:auto;margin:auto;border-radius:12px\">\n  </a>\n  <figcaption style=\"margin-top:8px\">Prem l’esquema per ampliar-lo. <strong>Pota llarga (+)</strong> = ànode. <strong>Pota curta (−)</strong> = càtode. L’última pota curta torna a <strong>G · GND</strong>.</figcaption>\n</figure>\n<p>El dibuix mostra la polaritat i l’ordre de les connexions. Per al muntatge, utilitzeu LED o mòduls amb limitació de corrent integrada o el material que us indiqui la professora.</p>\n<h3>P0–P8 · Un LED per pin disponible</h3>\n<p>La pota llarga (+) queda al costat del senyal <strong>S</strong> i la curta (−), al costat de <strong>G · GND</strong>. Programa el pin que has connectat. Si necessites la pantalla LED o el brunzidor, revisa al taller quins pins pots fer servir alhora.</p>\n<h3>P12–P20 · Fins a dos LED en sèrie</h3>\n<p>En una branca en sèrie, la <strong>pota llarga del primer LED</strong> queda al costat de l’alimentació <strong>V</strong>. Uneix la <strong>pota curta del primer</strong> amb la <strong>pota llarga del segon</strong> i porta la <strong>pota curta del segon a G · GND</strong>. Abans d’alimentar la branca, la professora confirmarà quina parella de LED i quina tensió podeu fer servir.</p>\n<p>Als connectors blaus la selecció de 3 V o 5 V afecta l’alimentació <strong>V</strong>. Per encendre i apagar la parella amb MakeCode cal un muntatge de commutació compatible amb el senyal <strong>S</strong>. Si utilitzeu I²C, reserveu P19 i P20.</p>\n<p><a href=\"https://projectes.xtec.cat/digital/wp-content/uploads/usu2317/2024/02/Manual-d_us-micro_shield.pdf\">Manual tècnic de la Micro:shield</a></p>\n</section>";
+ const microshieldBoard="<section><h2>3.1. Coneix la micro:bit i la micro:shield</h2><figure style=\"margin:18px 0\"><img loading=\"lazy\" width=\"1536\" height=\"1024\" src=\"imatges/microshield-ports.svg\" alt=\"Guia visual original de la micro:shield amb els ports i les connexions\" style=\"display:block;width:100%;height:auto;border-radius:10px\"><figcaption>Micro:shield · guia visual dels ports. Nota: el selector 3V/5V correspon al grup de pins blaus; no connectis motors directament als pins de senyal.</figcaption></figure><p><b>micro:bit:</b> és el cervell que executa el programa. <b>micro:shield:</b> és la placa d'expansió que facilita la connexió dels components. Amb l'alimentació desconnectada, insereix la micro:bit al connector de la shield en l'orientació indicada per la professora, sense forçar-la.</p><table><tr><th>Ports</th><th>Ús</th></tr><tr><td>P0, P1, P2</td><td>LEDs: recomanats per començar.</td></tr><tr><td>P3, P4, P6, P7, P8</td><td>Altres sortides; alguns comparteixen funcions amb la pantalla LED de la micro:bit. No hi ha P5 en aquest grup.</td></tr><tr><td>P12, P13, P14, P15, P19, P20</td><td>Connectors blaus amb alimentació V seleccionable de 3 V o 5 V.</td></tr><tr><td>S0–S7</td><td>Servomotors; no són necessaris per al fanalet.</td></tr><tr><td>M1–M4</td><td>Motors DC; no són necessaris.</td></tr></table></section>";
+ const prepareCables="<section><h2 id=\"preparar-cables\">3.2. Preparem els cables i connectem un LED</h2>\n<h3>Pela només les puntes que connectaràs</h3>\n<figure style=\"margin:16px 0\">\n  <img src=\"imatges/fanalet-cable-pelat.webp\" width=\"960\" height=\"540\" loading=\"lazy\" alt=\"Cable blau amb la punta pelada. Només es veu coure al tram curt de l’extrem.\" style=\"display:block;width:100%;max-width:620px;height:auto;margin:auto;border-radius:12px\">\n  <figcaption style=\"max-width:620px;margin:8px auto 0\"><strong>Blau: aïllament.</strong> <strong>Color coure: punta pelada.</strong> El coure ha de fer contacte dins del connector.</figcaption>\n</figure>\n<ol>\n  <li><strong>Desconnecta l’alimentació.</strong> Desconnecta l’USB, les piles i qualsevol font externa abans de manipular el muntatge.</li>\n  <li><strong>Pela els extrems que faràs servir.</strong> Amb el pelacables, retira només el tros d’aïllament que entrarà al connector. Si connectes tots dos extrems del cable, pela tots dos extrems. La resta queda coberta.</li>\n  <li><strong>Fixa i aïlla les unions.</strong> Un cop connectat, el coure ha de quedar dins del connector o cobert amb un aïllant. Comprova que no sobresurt cap filament i que les unions veïnes no es toquen.</li>\n</ol>\n<svg viewBox=\"0 0 620 330\" role=\"img\" aria-label=\"Esquema del cable i del LED. Només els extrems del cable tenen coure al descobert. Al LED nou, la pota llarga és l’ànode positiu i la curta és el càtode negatiu.\" style=\"display:block;width:100%;max-width:620px;margin:16px auto 4px;font-family:system-ui,sans-serif\">\n  <rect x=\"1\" y=\"1\" width=\"618\" height=\"328\" rx=\"18\" fill=\"#f3f8fb\" stroke=\"#bdd4e0\"/>\n  <g font-size=\"23\" fill=\"#183c4c\" font-weight=\"700\">\n    <text x=\"30\" y=\"40\">El cable</text>\n    <text x=\"30\" y=\"195\">El LED</text>\n  </g>\n  <path d=\"M32 164H588\" stroke=\"#bdd4e0\"/>\n  <g stroke-linecap=\"round\">\n    <path d=\"M120 77H500\" stroke=\"#a34f23\" stroke-width=\"10\"/>\n    <path d=\"M120 75H500\" stroke=\"#f3b575\" stroke-width=\"3\"/>\n    <path d=\"M165 77H455\" stroke=\"#205b83\" stroke-width=\"21\"/>\n    <path d=\"M165 73H455\" stroke=\"#519cce\" stroke-width=\"4\"/>\n    <path d=\"M140 86V116M310 90V116M480 86V116\" stroke=\"#637d86\" stroke-width=\"2\"/>\n  </g>\n  <g font-size=\"19\" fill=\"#183c4c\" font-weight=\"650\" text-anchor=\"middle\">\n    <text x=\"140\" y=\"139\">Extrem pelat</text>\n    <text x=\"310\" y=\"139\">Aïllament</text>\n    <text x=\"480\" y=\"139\">Extrem pelat</text>\n  </g>\n  <path d=\"M293 239v64M327 239v38\" fill=\"none\" stroke=\"#647c86\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  <path d=\"M278 238v-10a32 32 0 0 1 64 0v10z\" fill=\"#cdeef7\" stroke=\"#27647e\" stroke-width=\"3\"/>\n  <path d=\"M285 240h50\" stroke=\"#27647e\" stroke-width=\"4\"/>\n  <path d=\"M208 284h61l18 12M333 274l17-17h62\" fill=\"none\" stroke=\"#637d86\" stroke-width=\"2\"/>\n  <g fill=\"#183c4c\" font-size=\"21\" font-weight=\"700\">\n    <text x=\"50\" y=\"273\">Pota llarga (+)</text>\n    <text x=\"50\" y=\"299\" font-size=\"18\" font-weight=\"500\">Ànode</text>\n    <text x=\"420\" y=\"251\">Pota curta (−)</text>\n    <text x=\"420\" y=\"277\" font-size=\"18\" font-weight=\"500\">Càtode</text>\n  </g>\n</svg>\n<h3>Identifica les dues potes del LED</h3>\n<p>En un LED nou, la pota llarga és l’ànode (+) i la curta és el càtode (−). Comença amb un LED i comprova la polaritat amb la professora abans d’alimentar el muntatge.</p></section>";
+ const microbitBoard="<section><h2>3.1. Coneix la placa micro:bit</h2>\n<figure style=\"margin:16px 0\">\n  <img src=\"imatges/microbit-vista-frontal.svg\" width=\"620\" height=\"340\" loading=\"lazy\" alt=\"Vista frontal de la micro:bit amb els botons A i B, la pantalla LED i els connectors P0, P1, P2, 3V i GND.\" style=\"display:block;width:100%;max-width:620px;height:auto;margin:auto;border-radius:12px\">\n  <figcaption style=\"margin:8px auto 0;max-width:620px\">Els connectors grans P0, P1 i P2 són pins de senyal. GND és el retorn comú.</figcaption>\n</figure>\n<p>La micro:bit executa el programa de MakeCode i mostra el motiu de Nadal a la seva pantalla LED.</p>\n</section>";
+ const microbitWiring="<section id=\"connexio-leds\"><h2>3.3. Connecta els LED a la micro:bit</h2>\n<p>Prepara <strong>un màxim de 4 LED</strong> i fes servir <strong>almenys 3 colors diferents</strong>. Comença amb un LED per pin als connectors grans P0, P1 i P2. Si vols afegir un quart LED, confirma amb la professora quin pin i connector teniu disponibles amb la pantalla i el so en funcionament.</p>\n<p>La pota llarga (+) queda al costat del pin de senyal i la curta (−), al costat de GND. Per al muntatge, utilitza LED o mòduls amb limitació de corrent integrada o el material que t’indiqui la professora.</p>\n</section>";
+ const wiringDiagram="<section id=\"connexio-leds\"><h2>3.3. Esquema de connexió dels LED</h2>\n<figure style=\"margin:16px 0\">\n  <a href=\"imatges/microshield-connexio-leds.svg?v=20261130-potes\">\n    <img src=\"imatges/microshield-connexio-leds.svg?v=20261130-potes\" width=\"880\" height=\"745\" loading=\"lazy\" alt=\"Dos muntatges a la Micro:shield. A dalt, la polaritat d’un LED entre P0 i GND. A baix, del contacte V del connector P12 surten dos LED en sèrie: la pota curta del primer s’uneix a la llarga del segon i la curta del segon retorna a GND.\" style=\"display:block;width:100%;max-width:880px;height:auto;margin:auto;border-radius:12px\">\n  </a>\n  <figcaption style=\"margin-top:8px\">Prem l’esquema per ampliar-lo. <strong>Pota llarga (+)</strong> = ànode. <strong>Pota curta (−)</strong> = càtode. L’última pota curta torna a <strong>G · GND</strong>.</figcaption>\n</figure>\n<p>El dibuix mostra la polaritat i l’ordre de les connexions. Per al muntatge, utilitzeu LED o mòduls amb limitació de corrent integrada o el material que us indiqui la professora.</p>\n<h3>P0–P8 · Un LED per pin disponible</h3>\n<p>La pota llarga (+) queda al costat del senyal <strong>S</strong> i la curta (−), al costat de <strong>G · GND</strong>. Programa el pin que has connectat. Si necessites la pantalla LED o el brunzidor, revisa al taller quins pins pots fer servir alhora.</p>\n<h3>P12–P20 · Fins a dos LED en sèrie</h3>\n<p>En una branca en sèrie, la <strong>pota llarga del primer LED</strong> queda al costat de l’alimentació <strong>V</strong>. Uneix la <strong>pota curta del primer</strong> amb la <strong>pota llarga del segon</strong> i porta la <strong>pota curta del segon a G · GND</strong>. Abans d’alimentar la branca, la professora confirmarà quina parella de LED i quina tensió podeu fer servir.</p>\n<p>Als connectors blaus la selecció de 3 V o 5 V afecta l’alimentació <strong>V</strong>. Per encendre i apagar la parella amb MakeCode cal un muntatge de commutació compatible amb el senyal <strong>S</strong>. Si utilitzeu I²C, reserveu P19 i P20.</p>\n<p><a href=\"https://projectes.xtec.cat/digital/wp-content/uploads/usu2317/2024/02/Manual-d_us-micro_shield.pdf\">Manual tècnic de la Micro:shield</a></p>\n</section>";
  const maxLeds=isGroupE?4:6;
- const material=isGroupE
-  ? 'La micro:bit, els LED externs i els pins que faràs servir. Comença amb P0, P1 i P2 i, si hi afegeixes un quart LED, indica el pin que hagis confirmat amb la professora.'
-  : 'La micro:bit amb micro:shield, els LED externs i els pins de control validats per la professora. Indica quants LED hi ha a cada branca.';
- const promptInstructions=`<section id="programacio">
-  <h2>2. Programa la micro:bit amb MakeCode</h2>
-  <div class="rule">
-   <h3>Primer pas · Redacta el teu prompt per a la IA</h3>
-   <p>Escriu amb les teves paraules què vols que faci el fanalet i envia el prompt a la IA autoritzada pel centre. Inclou-hi aquestes especificacions:</p>
-   <ul>
-    <li><strong>Material i pins.</strong> ${material}</li>
-    <li><strong>Llums del fanalet.</strong> Un màxim de ${maxLeds} LED externs i almenys 3 colors diferents. Indica quin color va a cada pin, en quin ordre s’encén i quant de temps queda encès.</li>
-    <li><strong>Melodia de Nadal.</strong> Tria quina vols fer sonar i indica quan s’ha de reproduir.</li>
-    <li><strong>Pantalla LED 5 × 5 de la micro:bit.</strong> És obligatori mostrar-hi un dibuix o una animació de Nadal. Explica quin motiu vols (un arbre, una estrella o un floc de neu) i quan ha d’aparèixer. Si l’animes, descriu els fotogrames i quant de temps es veu cadascun.</li>
-    <li><strong>Codi.</strong> Demana JavaScript compatible amb MakeCode per a micro:bit, amb un comentari en català a cada línia executable que n’expliqui la funció.</li>
-   </ul>
-   <p>Desa el prompt. Abans d’obrir MakeCode, llegeix la resposta i comprova que fa servir els pins que has indicat i que inclou totes les funcions que has demanat.</p>
-   <p><a href="https://gemini.google.com/">Obrir Gemini (si està habilitat)</a></p>
+ const group=isGroupE?'ExperiMENTA':'Optativa';
+ const boardName=isGroupE?'micro:bit':'micro:bit amb micro:shield';
+ const pinNotes=isGroupE
+  ? 'Comença amb P0, P1 i P2 si estan lliures. Acorda amb la professora el pin del quart LED, si en fas servir quatre.'
+  : 'Anota els pins de control i quants LED hi ha a cada branca. Revisa l’esquema abans de confirmar els pins.';
+ const promptInstructions=`<section id="programacio" class="fanalet-step fanalet-prompt">
+  <header class="fanalet-intro">
+   <p class="fanalet-group">4t d’ESO · ${group} · Fanalet de Nadal</p>
+   <h2>1. Redacta el teu prompt per a la IA</h2>
+   <p>Decideix què ha de fer el fanalet i explica-ho a la IA autoritzada pel centre. Completa la plantilla amb les dades del teu muntatge abans d’obrir MakeCode.</p>
+  </header>
+  <div class="fanalet-specs">
+   <div><h3>💡 Llums del fanalet</h3><p>Màxim ${maxLeds} LED externs i almenys 3 colors. Indica el color de cada LED, el pin, l’ordre i el temps d’encesa.</p></div>
+   <div><h3>♫ Melodia de Nadal</h3><p>Tria una melodia i indica quan comença, quan acaba i si es repeteix.</p></div>
+   <div><h3>✦ Pantalla LED 5 × 5</h3><p>Mostra-hi un dibuix o una animació de Nadal. Indica quin motiu vols, quan apareix i quant dura cada fotograma si l’animes.</p></div>
+   <div><h3>⌘ Codi per a MakeCode</h3><p>Demana JavaScript de MakeCode amb un comentari en català a cada línia executable que n’expliqui la funció.</p></div>
+  </div>
+  <div class="fanalet-prompt-box">
+   <label for="fanalet-prompt-text">Plantilla del prompt · substitueix els claudàtors</label>
+   <p id="fanalet-pin-note"><strong>Pins del teu grup.</strong> ${pinNotes} Si P0 porta l’àudio, reserva’l per al so.</p>
+   <details>
+    <summary>Exemple d’una especificació concreta</summary>
+    <p>«Quan premi A, mostra un arbre de Nadal. Alterna l’arbre amb l’arbre coronat per una estrella cada 400 ms. Repeteix-ho tres vegades i deixa l’arbre encès al final.»</p>
+   </details>
+   <textarea id="fanalet-prompt-text" aria-describedby="fanalet-pin-note" rows="11" spellcheck="false">Crea un programa en JavaScript de MakeCode per al meu fanalet amb ${boardName}.
+• Connexions: [pin → color i nombre de LED de cada branca]. Faré servir [nombre] LED externs (màxim ${maxLeds}, amb almenys 3 colors).
+• Llums: quan [acció que inicia el programa], encén [colors i ordre]. Mantén cada llum encesa [temps] i [indica si es repeteix].
+• So: fes sonar [melodia de Nadal] quan [moment o acció]. [Indica si sona una vegada o es repeteix.]
+• Pantalla 5 × 5: mostra [dibuix o animació de Nadal] quan [moment o acció]. [Si és animat, descriu els fotogrames i la durada de cadascun.]
+• Afegeix un comentari en català a cada línia executable i explica’m com comprovar les llums, el so i la pantalla al simulador. Fes servir només els pins indicats.</textarea>
+   <div class="fanalet-actions">
+    <button type="button" class="fanalet-primary" data-copy-prompt>Copia el prompt</button>
+    <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Obre Gemini si està habilitat</a>
+   </div>
+   <p role="status" class="fanalet-status" data-prompt-status></p>
   </div>
  </section>`;
- const programmingSteps=`<section>
-  <h2>2.4. Revisa i prova el programa amb MakeCode</h2>
+ const displayPreview=`<section class="fanalet-step">
+  <h2>2. Tria el motiu de Nadal per a la pantalla</h2>
+  <p>El dibuix o l’animació ha de sortir a la pantalla de la micro:bit. Prova aquests exemples i descriu el teu al prompt.</p>
+  <div class="fanalet-display-layout">
+   <div class="fanalet-display">
+    <div class="fanalet-matrix" role="img" aria-label="Estrella a la matriu de 5 per 5 LED"></div>
+   </div>
+   <div class="fanalet-display-controls">
+    <label for="fanalet-motif">Motiu d’exemple</label>
+    <select id="fanalet-motif"><option value="star">Estrella</option><option value="tree">Arbre</option><option value="snow">Floc de neu</option></select>
+    <button type="button" class="fanalet-primary" data-play-motif>Reprodueix l’animació</button>
+    <p data-motif-description></p>
+   </div>
+  </div>
+  <div class="fanalet-tip"><strong>A MakeCode.</strong> Per a un dibuix, encén els punts amb el bloc «mostra LEDs». Per a una animació, alterna dos dibuixos amb una pausa entre ells. 400 ms són 0,4 segons.</div>
+ </section>`;
+ const programmingSteps=`<section class="fanalet-step">
+  <h2>4. Revisa el codi i prova’l a MakeCode</h2>
   <ol>
-   <li>Obre <a href="https://makecode.microbit.org/">MakeCode</a>, crea un projecte i enganxa el codi a la pestanya JavaScript.</li>
+   <li><strong>Revisa la resposta de la IA.</strong> Compara els pins amb el teu esquema. Confirma que el codi inclou la seqüència de llums, la melodia i el motiu a la pantalla.</li>
+   <li><strong>Importa el codi.</strong> Obre <a href="https://makecode.microbit.org/" target="_blank" rel="noopener noreferrer">MakeCode</a>, crea un projecte, obre la pestanya JavaScript i enganxa-hi el codi.</li>
    <li>Revisa els comentaris i els temps. Si una línia no s’entén, demana a la IA que te l’expliqui i modifica el codi si cal.</li>
    <li>Prova la seqüència i la durada de les llums, la melodia i el dibuix o l’animació a la pantalla del simulador.</li>
    ${isGroupE?'':'<li>Modifica un temps o l’ordre de la seqüència i explica què canvia.</li>'}
   </ol>
   <p>Comprova al taller que els pins triats es poden fer servir amb la pantalla i el so actius. Si P0 s’utilitza per a la sortida de so, reserva’l per a aquest ús.</p>
+  <div class="fanalet-specs fanalet-debug">
+   <div><h3>La pantalla queda en blanc</h3><p>Busca la instrucció que mostra el dibuix. Si encara falla a la placa, comprova els pins compartits amb la pantalla.</p></div>
+   <div><h3>La melodia no sona</h3><p>Comprova el so del simulador i el moment en què la melodia s’ha de reproduir. Si la sortida usa P0, revisa que el codi no el faci servir també per a llums.</p></div>
+   <div><h3>Un LED extern no s’encén</h3><p>Contrasta el pin del codi amb el pin físic, i revisa la polaritat i el retorn a GND amb l’alimentació desconnectada.</p></div>
+  </div>
   ${isGroupE?'':`<details>
    <summary>Exemple de codi d’un LED intermitent</summary>
    <p>En aquest exemple P0 controla un LED. Adapta el pin i els temps al teu muntatge.</p>
@@ -146,15 +186,17 @@ function programmingInstructionsForGroup(isGroupE){
 }) // Final del bloc de repetició.</pre>
   </details>`}
  </section>`;
- const submission=`<section>
-  <h2>2.5. Prova i lliurament</h2>
+ const submission=`<section class="fanalet-step fanalet-submission">
+  <h2>5. Comprova el fanalet i prepara el lliurament</h2>
   <p>Descarrega el fitxer .hex i transfereix-lo a la micro:bit per USB. Comprova el muntatge, el so i la pantalla al taller amb la professora.</p>
+  <fieldset class="fanalet-checklist"><legend>Abans de lliurar</legend>
   <label><input type="checkbox"> Màxim de ${maxLeds} LED externs, almenys 3 colors diferents i pins identificats.</label>
   <label><input type="checkbox"> Circuit revisat per la professora.</label>
   <label><input type="checkbox"> Seqüència de llums i melodia de Nadal comprovades.</label>
   <label><input type="checkbox"> Dibuix o animació de Nadal visible a la pantalla LED de la micro:bit.</label>
   <label><input type="checkbox"> Puc explicar el codi i els comentaris en català.</label>
-  <div class="rule">
+  </fieldset>
+  <div class="fanalet-tip">
    <h3>Què has de presentar a Classroom · Lliurament 2</h3>
    <ul>
     <li>El fitxer <code>.hex</code> descarregat de MakeCode.</li>
@@ -167,7 +209,79 @@ function programmingInstructionsForGroup(isGroupE){
  </section>`;
  const board=isGroupE?microbitBoard:microshieldBoard;
  const wiring=isGroupE?microbitWiring:wiringDiagram;
- return promptInstructions+board+prepareCables+wiring+programmingSteps+submission;
+ const connections=`<section class="fanalet-step fanalet-connections">
+  <h2>3. Prepara la placa i connecta els LED externs</h2>
+  <p>Segueix les imatges del teu grup i contrasta cada connexió amb els pins del prompt.</p>
+  ${board}${prepareCables}${wiring}
+ </section>`;
+ return promptInstructions+displayPreview+connections+programmingSteps+submission;
+}
+function setupProgrammingControls(panel){
+ const prompt=panel.querySelector('#fanalet-prompt-text');
+ if(!prompt)return;
+ const promptStatus=panel.querySelector('[data-prompt-status]');
+ panel.querySelector('[data-copy-prompt]').addEventListener('click',async()=>{
+  try{
+   await navigator.clipboard.writeText(prompt.value);
+   promptStatus.textContent='Prompt copiat.';
+  }catch{
+   prompt.focus();
+   prompt.select();
+   promptStatus.textContent='El text està seleccionat. Copia’l amb Ctrl+C o ⌘C.';
+  }
+ });
+
+ const motifs={
+  star:{
+   name:'Estrella',
+   description:'Alterna un punt central i una estrella de quatre puntes.',
+   frames:[['00100','01110','11111','01110','00100'],['00000','00000','00100','00000','00000']]
+  },
+  tree:{
+   name:'Arbre de Nadal',
+   description:'Afegeix i treu l’estrella de la punta de l’arbre.',
+   frames:[['00100','00100','01110','11111','00100'],['00000','00100','01110','11111','00100']]
+  },
+  snow:{
+   name:'Floc de neu',
+   description:'Alterna el centre encès i el floc de neu complet.',
+   frames:[['10101','01110','11011','01110','10101'],['00000','00100','01110','00100','00000']]
+  }
+ };
+ const select=panel.querySelector('#fanalet-motif');
+ const matrix=panel.querySelector('.fanalet-matrix');
+ const description=panel.querySelector('[data-motif-description]');
+ const play=panel.querySelector('[data-play-motif]');
+ const pixels=Array.from({length:25},()=>document.createElement('span'));
+ matrix.replaceChildren(...pixels);
+ let timer;
+ function renderFrame(index){
+  const {name,frames}=motifs[select.value];
+  const frame=frames[index].join('');
+  pixels.forEach((pixel,position)=>pixel.classList.toggle('is-lit',frame[position]==='1'));
+  matrix.setAttribute('aria-label',name+' a la matriu de 5 per 5 LED. Fotograma '+(index+1)+' de 2.');
+ }
+ function showMotif(){
+  clearInterval(timer);
+  play.disabled=false;
+  description.textContent=motifs[select.value].description+' Cada fotograma dura 400 ms.';
+  renderFrame(0);
+ }
+ select.addEventListener('change',showMotif);
+ play.addEventListener('click',()=>{
+  let frame=0;
+  renderFrame(frame);
+  play.disabled=true;
+  timer=setInterval(()=>{
+   frame++;
+   renderFrame(frame%2);
+   if(frame===6){
+    clearInterval(timer);
+    play.disabled=false;
+   }
+  },400);
+ });
+ showMotif();
 }
 function showProject(deliveries, header){
  const isGroupE=new URLSearchParams(location.search).get('grup')==='e';
@@ -211,6 +325,7 @@ function showProject(deliveries, header){
   const back=A(panel,'button','fanalet-project-back','Tornar al projecte');
   back.type='button';
   panel.insertAdjacentHTML('beforeend',activity.instructions);
+  setupProgrammingControls(panel);
   const heading=panel.querySelector('h2');
   heading.tabIndex=-1;
   button.addEventListener('click',()=>{
@@ -325,6 +440,7 @@ const guideProgramming=document.getElementById('fanalet-guia-programacio');
 if(guideProgramming){
  const isGroupE=new URLSearchParams(location.search).get('grup')==='e';
  guideProgramming.innerHTML=programmingInstructionsForGroup(isGroupE);
+ setupProgrammingControls(guideProgramming);
  const targetId=location.hash.slice(1);
  if(targetId)requestAnimationFrame(()=>document.getElementById(targetId)?.scrollIntoView());
 }

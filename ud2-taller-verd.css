@@ -459,3 +459,149 @@
 .fanalet-project-back{cursor:pointer}
 .fanalet-project-view h2:focus{outline:none}
 @media(max-width:650px){.fanalet-project-cards{grid-template-columns:1fr}}
+
+/* Guia de programació, compartida pel taller i la pàgina del projecte. */
+.fanalet-native section.fanalet-step,
+#fanalet-guia-programacio section.fanalet-step {
+ border:1px solid #c0d8cc;
+ border-radius:20px;
+ padding:clamp(16px,4vw,36px);
+ margin:20px 0;
+ background:#fff;
+ color:#18372d;
+}
+.fanalet-step h2 {margin-top:0;font-size:clamp(1.45rem,3vw,2.1rem);line-height:1.2}
+.fanalet-step h3 {margin:0 0 .45rem;font-size:1.05rem}
+.fanalet-step p {margin:.5rem 0 1rem}
+.fanalet-step li + li {margin-top:.55rem}
+.fanalet-step summary {cursor:pointer;font-weight:650}
+.fanalet-intro,
+#fanalet-guia-programacio .fanalet-intro {
+ margin:0;
+ padding:clamp(18px,4vw,32px);
+ border:0;
+ border-radius:14px;
+ background:#143e32;
+ color:#fff;
+}
+.fanalet-step .fanalet-intro h2,
+.fanalet-native .fanalet-step .fanalet-intro h2 {color:#fff;margin:.25rem 0 .8rem}
+.fanalet-intro p:last-child {margin-bottom:0}
+.fanalet-step .fanalet-group {margin:0;color:#d9ecdd;font-weight:700;font-size:.9rem}
+.fanalet-specs {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+ margin:18px 0;
+}
+.fanalet-specs > div {
+ padding:14px 16px;
+ border:1px solid #d5e7db;
+ border-radius:12px;
+ background:#eff7f0;
+}
+.fanalet-specs > div:nth-child(even) {background:#fff8e9;border-color:#efdfbb}
+.fanalet-specs p {margin:0;font-size:.95rem}
+.fanalet-prompt-box {
+ padding:clamp(14px,3vw,23px);
+ border:1px solid #bccfc3;
+ border-radius:14px;
+ background:#f7faf7;
+}
+.fanalet-step label[for] {font-weight:750}
+.fanalet-prompt-box details {margin-bottom:12px}
+.fanalet-prompt-box textarea {
+ box-sizing:border-box;
+ display:block;
+ width:100%;
+ min-height:14rem;
+ resize:vertical;
+ padding:12px;
+ border:1px solid #729785;
+ border-radius:9px;
+ background:#fff;
+ color:#18372d;
+ font:inherit;
+ font-size:1rem;
+ line-height:1.55;
+}
+.fanalet-actions {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:12px}
+.fanalet-step .fanalet-primary {
+ padding:10px 15px;
+ border:1px solid transparent;
+ border-radius:8px;
+ background:#14553e;
+ color:#fff;
+ font:inherit;
+ font-weight:700;
+ cursor:pointer;
+}
+.fanalet-step .fanalet-primary:hover:not(:disabled) {background:#103e30}
+.fanalet-step .fanalet-primary:disabled {opacity:.72;cursor:default}
+.fanalet-step :is(button,select,textarea,summary):focus-visible {outline:3px solid #2d7a59;outline-offset:3px}
+.fanalet-step .fanalet-status {margin:.5rem 0 0;font-weight:650}
+.fanalet-step .fanalet-status:empty {display:none}
+.fanalet-display-layout {
+ display:grid;
+ grid-template-columns:minmax(0,230px) minmax(0,1fr);
+ align-items:center;
+ gap:clamp(14px,4vw,32px);
+ margin:16px 0;
+}
+.fanalet-display {
+ padding:18px;
+ border:4px solid #294c42;
+ border-radius:20px;
+ background:#162b27;
+ box-shadow:inset 0 0 0 1px #526f64;
+}
+.fanalet-matrix {
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:7px;
+ max-width:175px;
+ margin:auto;
+}
+.fanalet-matrix span {
+ aspect-ratio:1;
+ border:2px solid #62766b;
+ border-radius:6px;
+ background:#30433a;
+}
+.fanalet-matrix .is-lit {border-color:#ffe6a3;background:#ffbc63;box-shadow:0 0 10px #ffae5366}
+.fanalet-display-controls label {display:block}
+.fanalet-display-controls select {
+ display:block;
+ max-width:100%;
+ margin:4px 0 12px;
+ padding:8px;
+ border:1px solid #729785;
+ border-radius:8px;
+ background:#fff;
+ color:inherit;
+ font:inherit;
+}
+.fanalet-tip,.fanalet-checklist {
+ margin:16px 0;
+ padding:12px 16px;
+ border:1px solid #ccded3;
+ border-radius:10px;
+ background:#eff7f0;
+}
+.fanalet-tip ul {margin-bottom:0}
+.fanalet-checklist {min-inline-size:0}
+.fanalet-checklist legend {font-weight:750}
+.fanalet-checklist input {accent-color:#14553e}
+.fanalet-step.fanalet-connections section {
+ padding:14px 0;
+ margin:0;
+ border:0;
+ border-top:1px solid #d5e7db;
+ border-radius:0;
+}
+.fanalet-connections section h2 {font-size:clamp(1.16rem,2.5vw,1.42rem)}
+.fanalet-debug {grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+@media (max-width:620px) {
+ .fanalet-specs,.fanalet-display-layout {grid-template-columns:1fr}
+ .fanalet-display {width:min(100%,215px);box-sizing:border-box;justify-self:center}
+}
