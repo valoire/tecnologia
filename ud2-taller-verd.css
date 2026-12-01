@@ -502,30 +502,7 @@
 }
 .fanalet-specs > div:nth-child(even) {background:#fff8e9;border-color:#efdfbb}
 .fanalet-specs p {margin:0;font-size:.95rem}
-.fanalet-prompt-box {
- padding:clamp(14px,3vw,23px);
- border:1px solid #bccfc3;
- border-radius:14px;
- background:#f7faf7;
-}
 .fanalet-step label[for] {font-weight:750}
-.fanalet-prompt-box details {margin-bottom:12px}
-.fanalet-prompt-box textarea {
- box-sizing:border-box;
- display:block;
- width:100%;
- min-height:14rem;
- resize:vertical;
- padding:12px;
- border:1px solid #729785;
- border-radius:9px;
- background:#fff;
- color:#18372d;
- font:inherit;
- font-size:1rem;
- line-height:1.55;
-}
-.fanalet-actions {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:12px}
 .fanalet-step .fanalet-primary {
  padding:10px 15px;
  border:1px solid transparent;
@@ -538,9 +515,7 @@
 }
 .fanalet-step .fanalet-primary:hover:not(:disabled) {background:#103e30}
 .fanalet-step .fanalet-primary:disabled {opacity:.72;cursor:default}
-.fanalet-step :is(button,select,textarea,summary):focus-visible {outline:3px solid #2d7a59;outline-offset:3px}
-.fanalet-step .fanalet-status {margin:.5rem 0 0;font-weight:650}
-.fanalet-step .fanalet-status:empty {display:none}
+.fanalet-step :is(button,select,summary):focus-visible {outline:3px solid #2d7a59;outline-offset:3px}
 .fanalet-display-layout {
  display:grid;
  grid-template-columns:minmax(0,230px) minmax(0,1fr);

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="745" viewBox="0 0 880 745" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="402" viewBox="0 0 880 402" role="img" aria-labelledby="title desc">
   <title id="title">Connexions dels LED a la Micro:shield</title>
-  <desc id="desc">A dalt, exemple de senyal P0, un LED i GND. A baix, prova d’alimentació al connector P12: V, pota llarga del primer LED, pota curta del primer unida amb la llarga del segon i retorn de la curta del segon a GND.</desc>
+  <desc id="desc">Un pin de senyal controla un sol LED amb limitació de corrent i retorn a GND.</desc>
   <style>
     text{font-family:system-ui,sans-serif;fill:#173932}
     .title{font-size:35px;font-weight:800}
@@ -11,15 +11,17 @@
     .wire,.legs{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
     .legs{stroke:#667d75}
   </style>
-  <rect width="880" height="745" rx="24" fill="#eaf4ef"/>
+  <rect width="880" height="402" rx="24" fill="#eaf4ef"/>
   <text x="28" y="54" class="title">Connexions dels LED a la Micro:shield</text>
   <rect x="21" y="77" width="838" height="301" rx="21" fill="#f8fcfa" stroke="#b4d5c6" stroke-width="2"/>
-  <text x="42" y="121" class="heading">P0–P8 · Un LED per pin disponible</text>
-  <text x="42" y="150" class="detail">P0, P1, P2, P3, P4, P6, P7 i P8</text>
+  <text x="42" y="121" class="heading">Un LED per pin de senyal</text>
+  <text x="42" y="150" class="detail">Un pin diferent per a cada LED · Retorn comú a GND</text>
   <rect x="43" y="211" width="153" height="79" rx="14" fill="#d5eddf" stroke="#609b82" stroke-width="2"/>
   <text x="119" y="239" text-anchor="middle" class="small">Exemple P0</text>
   <text x="119" y="267" text-anchor="middle" class="small">S · Senyal</text>
-  <path class="wire" d="M196 257h177v76h109v-51" stroke="#985420"/>
+  <path class="wire" d="M196 257h32m112 0h33v76h109v-51" stroke="#985420"/>
+  <rect x="228" y="245" width="112" height="24" rx="4" fill="#fff1d6" stroke="#985420" stroke-width="3"/>
+  <text x="284" y="303" text-anchor="middle" class="small">Limitació de corrent</text>
   <path class="wire" d="M528 252v14h168" stroke="#243b37"/>
   <g transform="translate(505 200)">
     <path class="legs" d="M-23 0v82M23 0v52"/>
@@ -33,35 +35,4 @@
   <circle cx="482" cy="282" r="5" fill="#985420"/><circle cx="528" cy="252" r="5" fill="#243b37"/>
   <rect x="696" y="242" width="123" height="47" rx="12" fill="#e0eae6" stroke="#769188" stroke-width="2"/>
   <text x="758" y="271" class="small" text-anchor="middle">G · GND</text>
-  <rect x="21" y="392" width="838" height="331" rx="21" fill="#f8fcfa" stroke="#a9ccdf" stroke-width="2"/>
-  <text x="42" y="435" class="heading">P12–P20 · Fins a dos LED en sèrie</text>
-  <text x="42" y="465" class="detail">Connectors blaus · P12, P13, P14, P15, P19 i P20</text>
-  <text x="42" y="492" class="small">Prova d’alimentació amb una parella de LED validada al taller</text>
-  <rect x="43" y="558" width="153" height="79" rx="14" fill="#d9edf7" stroke="#6ca0bb" stroke-width="2"/>
-  <text x="119" y="586" text-anchor="middle" class="small">Exemple P12</text>
-  <text x="119" y="614" text-anchor="middle" class="small">V · Alimentació</text>
-  <path class="wire" d="M196 603h134v83h48v-41" stroke="#985420"/>
-  <path class="wire" d="M424 615v50h178v-20" stroke="#156751"/>
-  <path class="wire" d="M648 615v19h97" stroke="#243b37"/>
-  <g transform="translate(401 563)">
-    <path class="legs" d="M-23 0v82M23 0v52"/>
-    <path d="M-39 0v-26a39 39 0 0 1 78 0V0Z" fill="#f7a3a0" stroke="#274841" stroke-width="3"/>
-    <path d="M-37 0h74" stroke="#274841" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-26-28q5-16 18-21" fill="none" stroke="white" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-22 82h-16M23 52h15" stroke="#566f67" stroke-width="2"/>
-    <text x="-42" y="87" class="polarity" text-anchor="end">Llarga +</text>
-    <text x="43" y="58" class="polarity">Curta −</text>
-  </g><g transform="translate(625 563)">
-    <path class="legs" d="M-23 0v82M23 0v52"/>
-    <path d="M-39 0v-26a39 39 0 0 1 78 0V0Z" fill="#f7a3a0" stroke="#274841" stroke-width="3"/>
-    <path d="M-37 0h74" stroke="#274841" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-26-28q5-16 18-21" fill="none" stroke="white" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-22 82h-16M23 52h15" stroke="#566f67" stroke-width="2"/>
-    <text x="-42" y="87" class="polarity" text-anchor="end">Llarga +</text>
-    <text x="43" y="58" class="polarity">Curta −</text>
-  </g>
-  <circle cx="378" cy="645" r="5" fill="#985420"/><circle cx="424" cy="615" r="5" fill="#156751"/><circle cx="602" cy="645" r="5" fill="#156751"/><circle cx="648" cy="615" r="5" fill="#243b37"/>
-  <text x="513" y="691" text-anchor="middle" class="small">Curta del primer → llarga del segon</text>
-  <rect x="745" y="610" width="90" height="47" rx="12" fill="#e0eae6" stroke="#769188" stroke-width="2"/>
-  <text x="790" y="639" class="small" text-anchor="middle">G · GND</text>
 </svg>
