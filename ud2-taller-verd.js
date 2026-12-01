@@ -111,7 +111,10 @@ function programmingInstructionsForGroup(isGroupE){
  const boardName=isGroupE?'micro:bit':'micro:bit amb micro:shield';
  const pinNotes=isGroupE
   ? 'Comença amb P0, P1 i P2 si estan lliures. Acorda amb la professora el pin del quart LED, si en fas servir quatre.'
-  : 'Anota els pins de control i quants LED hi ha a cada branca. Revisa l’esquema abans de confirmar els pins.';
+  : 'Per a cada branca, indica el pin de control validat per la professora i el nombre i el color dels LED connectats.';
+ const codeRequirement=isGroupE
+  ? 'Afegeix un comentari en català a cada línia executable.'
+  : 'Escriu codi senzill, amb una instrucció per línia. Al final de cada línia de codi, posa // i un comentari breu en català que expliqui què fa.';
  const promptInstructions=`<section id="programacio" class="fanalet-step fanalet-prompt">
   <header class="fanalet-intro">
    <p class="fanalet-group">4t d’ESO · ${group} · Fanalet de Nadal</p>
@@ -122,7 +125,9 @@ function programmingInstructionsForGroup(isGroupE){
    <div><h3>💡 Llums del fanalet</h3><p>Màxim ${maxLeds} LED externs i almenys 3 colors. Indica el color de cada LED, el pin, l’ordre i el temps d’encesa.</p></div>
    <div><h3>♫ Melodia de Nadal</h3><p>Tria una melodia i indica quan comença, quan acaba i si es repeteix.</p></div>
    <div><h3>✦ Pantalla LED 5 × 5</h3><p>Mostra-hi un dibuix o una animació de Nadal. Indica quin motiu vols, quan apareix i quant dura cada fotograma si l’animes.</p></div>
-   <div><h3>⌘ Codi per a MakeCode</h3><p>Demana JavaScript de MakeCode amb un comentari en català a cada línia executable que n’expliqui la funció.</p></div>
+   <div><h3>⌘ Codi per a MakeCode</h3><p>${isGroupE
+    ? 'Demana JavaScript de MakeCode amb un comentari en català a cada línia executable que n’expliqui la funció.'
+    : 'Demana a la IA codi senzill en JavaScript de MakeCode, amb una instrucció per línia. Escriu <strong>un comentari en català amb <code>//</code> al final de cada línia de codi</strong>. El comentari ha d’explicar l’acció, el pin o el temps que apareix a la línia.'}</p></div>
   </div>
   <div class="fanalet-prompt-box">
    <label for="fanalet-prompt-text">Plantilla del prompt · substitueix els claudàtors</label>
@@ -136,7 +141,7 @@ function programmingInstructionsForGroup(isGroupE){
 • Llums: quan [acció que inicia el programa], encén [colors i ordre]. Mantén cada llum encesa [temps] i [indica si es repeteix].
 • So: fes sonar [melodia de Nadal] quan [moment o acció]. [Indica si sona una vegada o es repeteix.]
 • Pantalla 5 × 5: mostra [dibuix o animació de Nadal] quan [moment o acció]. [Si és animat, descriu els fotogrames i la durada de cadascun.]
-• Afegeix un comentari en català a cada línia executable i explica’m com comprovar les llums, el so i la pantalla al simulador. Fes servir només els pins indicats.</textarea>
+• ${codeRequirement} Explica’m com comprovar les llums, el so i la pantalla al simulador. Fes servir només els pins indicats.</textarea>
    <div class="fanalet-actions">
     <button type="button" class="fanalet-primary" data-copy-prompt>Copia el prompt</button>
     <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Obre Gemini si està habilitat</a>
@@ -194,7 +199,7 @@ function programmingInstructionsForGroup(isGroupE){
   <label><input type="checkbox"> Circuit revisat per la professora.</label>
   <label><input type="checkbox"> Seqüència de llums i melodia de Nadal comprovades.</label>
   <label><input type="checkbox"> Dibuix o animació de Nadal visible a la pantalla LED de la micro:bit.</label>
-  <label><input type="checkbox"> Puc explicar el codi i els comentaris en català.</label>
+  <label><input type="checkbox"> ${isGroupE?'Puc explicar el codi i els comentaris en català.':'El codi és senzill, té un comentari <code>//</code> en català a cada línia i el puc explicar línia per línia.'}</label>
   </fieldset>
   <div class="fanalet-tip">
    <h3>Què has de presentar a Classroom · Lliurament 2</h3>
