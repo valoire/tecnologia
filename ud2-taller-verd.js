@@ -35,13 +35,13 @@ const S=[
    ['📤','ENVIA','Lliura el disseny, l’SVG i la captura segons les instruccions de la professora.']
   ],links:[['Obrir Tinkercad','https://www.tinkercad.com/'],['Obrir Classroom','https://classroom.google.com/']]},
  {icon:'🧩',short:'micro:bit I',title:'Programació de micro:bit · Part 1',
-  lead:'Utilitzarem la IA autoritzada del centre per crear un programa senzill de LEDs amb micro:bit i micro:shield. Cada línia del codi ha de tenir un comentari explicatiu en català. Consulteu la guia del projecte.',
+  lead:'Comenceu redactant un prompt per a la IA autoritzada del centre. Especifiqueu les llums del fanalet, la melodia i el dibuix o l’animació de Nadal que voleu veure a la pantalla de la micro:bit.',
   theory:'MakeCode permet programar la micro:bit amb blocs, esdeveniments, condicions i repeticions. Abans de crear cap bloc cal entendre què ens demana exactament la professora.',
   goal:'Projecte creat i primera versió del programa seguint les consignes explicades a classe.',
   tasks:[
-   ['📓','ESCRIU','Anota al quadern els requisits exactes que ha indicat la professora.'],
+   ['📓','REDACTA EL PROMPT','Fes servir la guia del teu grup per indicar el material, els pins validats i què ha de fer el programa. Demana codi de MakeCode amb comentaris en català.'],
    ['💻','OBRE MAKECODE','Crea un projecte anomenat «UD2 · Microbit Nadal».'],
-   ['🧩','PROGRAMA','Construeix els primers blocs del programa seguint l’ordre de les instruccions.'],
+   ['🧩','REVISA EL CODI','Llegeix el codi que t’ha proposat la IA i comprova que compleix els requisits del teu prompt.'],
    ['▶️','PROVA','Fes una prova al simulador, identifica els errors i desa el projecte.']
   ],links:[['Obrir Gemini (si està habilitat)','https://gemini.google.com/'],['Obrir MakeCode','https://makecode.microbit.org/']]},
  {icon:'✅',short:'micro:bit II',title:'Programació de micro:bit · Part 2',
@@ -50,7 +50,7 @@ const S=[
   goal:'Programa acabat, verificat i preparat per transferir-lo a la micro:bit.',
   tasks:[
    ['🧩','ACABA','Incorpora les funcions que faltaven segons les consignes de la professora.'],
-   ['▶️','SIMULA','Comprova cada resposta i cada acció que ha de realitzar.'],
+   ['▶️','SIMULA','Comprova la seqüència de llums, la melodia i el dibuix o l’animació de Nadal a la pantalla.'],
    ['🔌','PROVA','Transfereix el programa a la micro:bit i comprova que funciona amb el material del taller.'],
    ['💾','GUARDA','Conserva el projecte i el fitxer .hex per poder muntar-lo després.']
   ],links:[['Obrir Gemini (si està habilitat)','https://gemini.google.com/'],['Continuar a MakeCode','https://makecode.microbit.org/']]},
@@ -106,9 +106,68 @@ function programmingInstructionsForGroup(isGroupE){
  const microbitBoard="<section><h2>2.1. Coneix la placa micro:bit</h2>\n<figure style=\"margin:16px 0\">\n  <img src=\"imatges/microbit-vista-frontal.svg\" width=\"620\" height=\"340\" loading=\"lazy\" alt=\"Vista frontal de la micro:bit amb els botons A i B, la pantalla LED i els connectors P0, P1, P2, 3V i GND.\" style=\"display:block;width:100%;max-width:620px;height:auto;margin:auto;border-radius:12px\">\n  <figcaption style=\"margin:8px auto 0;max-width:620px\">Els connectors grans P0, P1 i P2 són pins de senyal. GND és el retorn comú.</figcaption>\n</figure>\n<p>La micro:bit executa el programa de MakeCode i mostra el motiu de Nadal a la seva pantalla LED.</p>\n</section>";
  const microbitWiring="<section id=\"connexio-leds\"><h2>2.3. Connecta els LED a la micro:bit</h2>\n<p>Prepara <strong>un màxim de 4 LED</strong> i fes servir <strong>almenys 3 colors diferents</strong>. Comença amb un LED per pin als connectors grans P0, P1 i P2. Si vols afegir un quart LED, confirma amb la professora quin pin i connector teniu disponibles amb la pantalla i el so en funcionament.</p>\n<p>La pota llarga (+) queda al costat del pin de senyal i la curta (−), al costat de GND. Per al muntatge, utilitza LED o mòduls amb limitació de corrent integrada o el material que t’indiqui la professora.</p>\n</section>";
  const wiringDiagram="<section id=\"connexio-leds\"><h2>2.3. Esquema de connexió dels LED</h2>\n<figure style=\"margin:16px 0\">\n  <a href=\"imatges/microshield-connexio-leds.svg?v=20261130-potes\">\n    <img src=\"imatges/microshield-connexio-leds.svg?v=20261130-potes\" width=\"880\" height=\"745\" loading=\"lazy\" alt=\"Dos muntatges a la Micro:shield. A dalt, la polaritat d’un LED entre P0 i GND. A baix, del contacte V del connector P12 surten dos LED en sèrie: la pota curta del primer s’uneix a la llarga del segon i la curta del segon retorna a GND.\" style=\"display:block;width:100%;max-width:880px;height:auto;margin:auto;border-radius:12px\">\n  </a>\n  <figcaption style=\"margin-top:8px\">Prem l’esquema per ampliar-lo. <strong>Pota llarga (+)</strong> = ànode. <strong>Pota curta (−)</strong> = càtode. L’última pota curta torna a <strong>G · GND</strong>.</figcaption>\n</figure>\n<p>El dibuix mostra la polaritat i l’ordre de les connexions. Per al muntatge, utilitzeu LED o mòduls amb limitació de corrent integrada o el material que us indiqui la professora.</p>\n<h3>P0–P8 · Un LED per pin disponible</h3>\n<p>La pota llarga (+) queda al costat del senyal <strong>S</strong> i la curta (−), al costat de <strong>G · GND</strong>. Programa el pin que has connectat. Si necessites la pantalla LED o el brunzidor, revisa al taller quins pins pots fer servir alhora.</p>\n<h3>P12–P20 · Fins a dos LED en sèrie</h3>\n<p>En una branca en sèrie, la <strong>pota llarga del primer LED</strong> queda al costat de l’alimentació <strong>V</strong>. Uneix la <strong>pota curta del primer</strong> amb la <strong>pota llarga del segon</strong> i porta la <strong>pota curta del segon a G · GND</strong>. Abans d’alimentar la branca, la professora confirmarà quina parella de LED i quina tensió podeu fer servir.</p>\n<p>Als connectors blaus la selecció de 3 V o 5 V afecta l’alimentació <strong>V</strong>. Per encendre i apagar la parella amb MakeCode cal un muntatge de commutació compatible amb el senyal <strong>S</strong>. Si utilitzeu I²C, reserveu P19 i P20.</p>\n<p><a href=\"https://projectes.xtec.cat/digital/wp-content/uploads/usu2317/2024/02/Manual-d_us-micro_shield.pdf\">Manual tècnic de la Micro:shield</a></p>\n</section>";
- return isGroupE
-  ? "<section id=\"programacio\"><h2>2. Programa la micro:bit amb MakeCode</h2><p>Quan tinguis el disseny de les parets, crea el programa a <a href=\"https://makecode.microbit.org/\">MakeCode</a>. La micro:bit controlarà els LEDs i la melodia nadalenca del fanalet. Mostra també un motiu nadalenc a la pantalla LED de la placa, com ara una estrella, un arbre o un floc de neu. Prova el programa al simulador i, després, comprova’l al fanalet.</p><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px\"><div style=\"padding:16px;border:1px solid #d2e4da;border-radius:12px;text-align:center\"><strong style=\"font-size:28px\">4</strong><div>LEDs com a màxim</div></div><div style=\"padding:16px;border:1px solid #d2e4da;border-radius:12px;text-align:center\"><strong style=\"font-size:28px\">🔴 🟢 🟡 🔵 ⚪</strong><div>3 colors diferents com a mínim</div></div><div style=\"padding:16px;border:1px solid #d2e4da;border-radius:12px;text-align:center\"><strong style=\"font-size:28px\">♫</strong><div>Melodia nadalenca</div></div><div style=\"padding:16px;border:2px solid #6f9f83;border-radius:12px;text-align:center;background:#edf8f0\"><strong style=\"display:block;font-size:1.05rem;color:#14553e\">Dibuix de Nadal a la pantalla LED</strong><div style=\"margin-top:5px\">Mostra una estrella, un arbre o un floc de neu a la pantalla de la micro:bit.</div></div></div></section>"+microbitBoard+prepareCables+microbitWiring+"<section><h2>2.4. Programació amb MakeCode</h2>\n<ol><li>Obre <a href=\"https://makecode.microbit.org/\">MakeCode</a> i crea un projecte.</li><li>Programa amb blocs la seqüència de llums dels pins que has triat i la melodia nadalenca.</li><li>Fes servir els blocs de pantalla de MakeCode per dibuixar un motiu nadalenc a la matriu LED de la micro:bit.</li><li>Prova al simulador l’ordre de les llums, la durada, el so i el dibuix de la pantalla.</li></ol>\n</section>\n<section><h2>2.5. Prova i lliurament</h2>\n<p>Descarrega el fitxer .hex i transfereix-lo a la micro:bit per USB. Comprova el muntatge i la melodia al taller amb la professora.</p>\n<label><input type=\"checkbox\"> 4 LEDs com a màxim i almenys 3 colors diferents.</label>\n<label><input type=\"checkbox\"> Circuit en paral·lel revisat per la professora.</label>\n<label><input type=\"checkbox\"> Melodia nadalenca i seqüència de llums comprovades.</label><label><input type=\"checkbox\"> Motiu nadalenc visible a la pantalla LED de la micro:bit.</label>\n<div class=\"rule\"><h3>Què has de presentar a Classroom · Lliurament 2</h3><ul><li>El fitxer <code>.hex</code> descarregat de MakeCode.</li><li>Un esquema de les connexions amb els pins utilitzats.</li><li>Un vídeo en què es vegi la llum del fanalet i el motiu de la pantalla LED, i se senti la melodia.</li></ul></div>\n<a href=\"https://classroom.google.com/\">Obrir Classroom</a></section>"
-  : "<section id=\"programacio\"><h2>2. Programa la micro:bit amb MakeCode</h2><p>Quan tinguis el disseny de les parets, crea el programa a <a href=\"https://makecode.microbit.org/\">MakeCode</a>. La micro:bit controlarà els LEDs i la melodia nadalenca del fanalet. Prova el programa al simulador i, després, comprova’l al fanalet.</p><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px\"><div style=\"padding:16px;border:1px solid #d2e4da;border-radius:12px;text-align:center\"><strong style=\"font-size:28px\">6</strong><div>LEDs en total</div></div><div style=\"padding:16px;border:1px solid #d2e4da;border-radius:12px;text-align:center\"><strong style=\"font-size:28px\">🔴 🟢 🟡 🔵 ⚪</strong><div>3 colors diferents com a mínim</div></div><div style=\"padding:16px;border:1px solid #d2e4da;border-radius:12px;text-align:center\"><strong style=\"font-size:28px\">♫</strong><div>Melodia nadalenca</div></div><div style=\"padding:16px;border:2px solid #6f9f83;border-radius:12px;text-align:center;background:#edf8f0\"><strong style=\"display:block;font-size:1.05rem;color:#14553e\">Utilització de la IA</strong><div style=\"margin-top:5px\">Fes servir la IA autoritzada pel centre per preparar el codi de MakeCode.</div></div><div style=\"padding:16px;border:1px solid #d2e4da;border-radius:12px;text-align:center\"><strong style=\"font-size:28px\">&lt;/></strong><div>Codi senzill</div></div><div style=\"padding:16px;border:1px solid #d2e4da;border-radius:12px;text-align:center\"><strong style=\"font-size:28px\">//</strong><div>Comentari a cada línia</div></div></div><p>Reparteix els LED en branques segons els pins i la tensió que hàgiu comprovat al taller. Cada alumne ha de saber explicar el programa complet.</p></section>"+microshieldBoard+prepareCables+wiringDiagram+"<section><h2>2.4. Programació amb IA</h2><p>Obre <a href=\"https://makecode.microbit.org/\">MakeCode</a> i crea un projecte. Utilitza la IA autoritzada pel centre per generar codi JavaScript de MakeCode, no JavaScript genèric.</p><div class=\"rule\"><b>Obligatori:</b> cada línia executable ha de tenir un comentari en català que expliqui què fa. No s'accepta un programa que no puguis explicar línia per línia.</div><h3>Elabora el teu propi prompt</h3><p>Redacta'l amb les teves paraules. No hi ha cap prompt model per copiar.</p><div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px\"><div style=\"padding:16px;border:1px solid #c8ded1;border-radius:12px;background:#f1f7f4\"><b>🎯 Objectiu</b><p>Què ha de fer el fanalet?</p></div><div style=\"padding:16px;border:1px solid #c8ded1;border-radius:12px;background:#f1f7f4\"><b>🔌 Material</b><p>Quins components i pins validats utilitzaràs?</p></div><div style=\"padding:16px;border:1px solid #c8ded1;border-radius:12px;background:#f1f7f4\"><b>💡 Llums</b><p>Quina seqüència, colors i durada vols?</p></div><div style=\"padding:16px;border:1px solid #c8ded1;border-radius:12px;background:#f1f7f4\"><b>♫ So</b><p>Quina melodia i quan ha de sonar?</p></div><div style=\"padding:16px;border:1px solid #c8ded1;border-radius:12px;background:#f1f7f4\"><b>💻 Codi</b><p>Quin entorn i llenguatge necessites?</p></div><div style=\"padding:16px;border:1px solid #c8ded1;border-radius:12px;background:#f1f7f4\"><b>✅ Revisió</b><p>Com demanaràs comentaris en català i verificaràs el resultat?</p></div></div><h3>Com treballarem amb la IA?</h3><ol><li>Decideix quina seqüència de llums i melodia vols fer.</li><li>Anota els pins de control validats per la professora i el material real.</li><li>Redacta el teu propi prompt i demana el codi a la IA. Conserva el prompt que has escrit.</li><li>Llegeix cada comentari: identifica el pin, l’acció i el temps. Si no entens una línia, demana una explicació més senzilla.</li><li>Enganxa el codi a JavaScript de MakeCode i prova’l. Comprova també la melodia; si utilitzes P0 per a àudio, no l’utilitzis simultàniament per a llums.</li><li>Modifica un temps o una seqüència i explica què canvia.</li></ol><h3>Exemple mínim: un LED intermitent</h3><pre>basic.forever(function () { // Repeteix les instruccions contínuament.\n    pins.digitalWritePin(DigitalPin.P0, 1) // Encén el LED del pin P0.\n    basic.pause(500) // Espera mig segon.\n    pins.digitalWritePin(DigitalPin.P0, 0) // Apaga el LED del pin P0.\n    basic.pause(500) // Espera mig segon.\n}) // Final del bloc de repetició.</pre><p>1 = encès; 0 = apagat (amb un LED connectat al pin de control). 500 ms = mig segon. Adapta l'exemple al teu disseny, no el copiïs sense entendre'l.</p><p><a href=\"https://gemini.google.com/\">Obrir Gemini (si està habilitat)</a> · <a href=\"https://makecode.microbit.org/\">Obrir MakeCode</a></p></section><section><h2>2.5. Prova i lliurament</h2><p>Enganxa el codi a la pestanya JavaScript de MakeCode, comprova que no hi ha errors i prova el comportament al simulador. Descarrega el fitxer .hex i transfereix-lo a la micro:bit per USB. Comprova els LEDs físics al taller amb la professora.</p><label><input type=\"checkbox\"> 6 LEDs en total i almenys 3 colors diferents.</label><label><input type=\"checkbox\"> Circuit en paral·lel revisat per la professora.</label><label><input type=\"checkbox\"> Melodia nadalenca comprovada.</label><label><input type=\"checkbox\"> Pins i connexions identificats.</label><label><input type=\"checkbox\"> Programa senzill amb comentaris a cada línia.</label><label><input type=\"checkbox\"> Puc explicar el codi i modificar els temps.</label><label><input type=\"checkbox\"> Fanalet muntat i LEDs comprovats.</label><div class=\"rule\"><h3>Què has de presentar a Classroom · Lliurament 2</h3><ul><li>El fitxer <code>.hex</code> descarregat de MakeCode.</li><li>El codi amb comentaris en català.</li><li>Un esquema de les connexions amb els pins utilitzats.</li><li>Un vídeo del fanalet on es vegi la llum i se senti la melodia.</li></ul></div><a href=\"https://classroom.google.com/\">Obrir Classroom</a></section>";
+ const maxLeds=isGroupE?4:6;
+ const material=isGroupE
+  ? 'La micro:bit, els LED externs i els pins que faràs servir. Comença amb P0, P1 i P2 i, si hi afegeixes un quart LED, indica el pin que hagis confirmat amb la professora.'
+  : 'La micro:bit amb micro:shield, els LED externs i els pins de control validats per la professora. Indica quants LED hi ha a cada branca.';
+ const promptInstructions=`<section id="programacio">
+  <h2>2. Programa la micro:bit amb MakeCode</h2>
+  <div class="rule">
+   <h3>Primer pas · Redacta el teu prompt per a la IA</h3>
+   <p>Escriu amb les teves paraules què vols que faci el fanalet i envia el prompt a la IA autoritzada pel centre. Inclou-hi aquestes especificacions:</p>
+   <ul>
+    <li><strong>Material i pins.</strong> ${material}</li>
+    <li><strong>Llums del fanalet.</strong> Un màxim de ${maxLeds} LED externs i almenys 3 colors diferents. Indica quin color va a cada pin, en quin ordre s’encén i quant de temps queda encès.</li>
+    <li><strong>Melodia de Nadal.</strong> Tria quina vols fer sonar i indica quan s’ha de reproduir.</li>
+    <li><strong>Pantalla LED 5 × 5 de la micro:bit.</strong> És obligatori mostrar-hi un dibuix o una animació de Nadal. Explica quin motiu vols (un arbre, una estrella o un floc de neu) i quan ha d’aparèixer. Si l’animes, descriu els fotogrames i quant de temps es veu cadascun.</li>
+    <li><strong>Codi.</strong> Demana JavaScript compatible amb MakeCode per a micro:bit, amb un comentari en català a cada línia executable que n’expliqui la funció.</li>
+   </ul>
+   <p>Desa el prompt. Abans d’obrir MakeCode, llegeix la resposta i comprova que fa servir els pins que has indicat i que inclou totes les funcions que has demanat.</p>
+   <p><a href="https://gemini.google.com/">Obrir Gemini (si està habilitat)</a></p>
+  </div>
+ </section>`;
+ const programmingSteps=`<section>
+  <h2>2.4. Revisa i prova el programa amb MakeCode</h2>
+  <ol>
+   <li>Obre <a href="https://makecode.microbit.org/">MakeCode</a>, crea un projecte i enganxa el codi a la pestanya JavaScript.</li>
+   <li>Revisa els comentaris i els temps. Si una línia no s’entén, demana a la IA que te l’expliqui i modifica el codi si cal.</li>
+   <li>Prova la seqüència i la durada de les llums, la melodia i el dibuix o l’animació a la pantalla del simulador.</li>
+   ${isGroupE?'':'<li>Modifica un temps o l’ordre de la seqüència i explica què canvia.</li>'}
+  </ol>
+  <p>Comprova al taller que els pins triats es poden fer servir amb la pantalla i el so actius. Si P0 s’utilitza per a la sortida de so, reserva’l per a aquest ús.</p>
+  ${isGroupE?'':`<details>
+   <summary>Exemple de codi d’un LED intermitent</summary>
+   <p>En aquest exemple P0 controla un LED. Adapta el pin i els temps al teu muntatge.</p>
+   <pre>basic.forever(function () { // Repeteix les instruccions contínuament.
+    pins.digitalWritePin(DigitalPin.P0, 1) // Encén el LED del pin P0.
+    basic.pause(500) // Espera mig segon.
+    pins.digitalWritePin(DigitalPin.P0, 0) // Apaga el LED del pin P0.
+    basic.pause(500) // Espera mig segon.
+}) // Final del bloc de repetició.</pre>
+  </details>`}
+ </section>`;
+ const submission=`<section>
+  <h2>2.5. Prova i lliurament</h2>
+  <p>Descarrega el fitxer .hex i transfereix-lo a la micro:bit per USB. Comprova el muntatge, el so i la pantalla al taller amb la professora.</p>
+  <label><input type="checkbox"> Màxim de ${maxLeds} LED externs, almenys 3 colors diferents i pins identificats.</label>
+  <label><input type="checkbox"> Circuit revisat per la professora.</label>
+  <label><input type="checkbox"> Seqüència de llums i melodia de Nadal comprovades.</label>
+  <label><input type="checkbox"> Dibuix o animació de Nadal visible a la pantalla LED de la micro:bit.</label>
+  <label><input type="checkbox"> Puc explicar el codi i els comentaris en català.</label>
+  <div class="rule">
+   <h3>Què has de presentar a Classroom · Lliurament 2</h3>
+   <ul>
+    <li>El fitxer <code>.hex</code> descarregat de MakeCode.</li>
+    ${isGroupE?'':'<li>El codi amb comentaris en català.</li>'}
+    <li>Un esquema de les connexions amb els pins utilitzats.</li>
+    <li>Un vídeo en què es vegin les llums del fanalet i el motiu de Nadal a la pantalla de la micro:bit, i se senti la melodia.</li>
+   </ul>
+  </div>
+  <a href="https://classroom.google.com/">Obrir Classroom</a>
+ </section>`;
+ const board=isGroupE?microbitBoard:microshieldBoard;
+ const wiring=isGroupE?microbitWiring:wiringDiagram;
+ return promptInstructions+board+prepareCables+wiring+programmingSteps+submission;
 }
 function showProject(deliveries, header){
  const isGroupE=new URLSearchParams(location.search).get('grup')==='e';
@@ -126,7 +185,7 @@ function showProject(deliveries, header){
   {
    id:'fanalet-makecode', title:'Programar la micro:bit',
    image:isGroupE?'imatges/microbit-vista-frontal.svg':'imatges/microshield-ports.svg',
-   description:isGroupE?'Programa una seqüència de llums amb un màxim de 4 LEDs i almenys 3 colors diferents, una melodia i un motiu nadalenc a la pantalla de la micro:bit.':'Programa amb MakeCode una seqüència de llums amb 6 LEDs i almenys 3 colors diferents i una melodia nadalenca.',
+   description:'Comença amb un prompt per a la IA i programa les llums del fanalet, una melodia i un dibuix o una animació de Nadal a la pantalla de la micro:bit.',
    submission:isGroupE?'Lliura el fitxer .hex, l’esquema de connexions i un vídeo de la prova.':'Lliura el fitxer .hex, el codi comentat, l’esquema de connexions i un vídeo de la prova.',
    instructions:programmingInstructionsForGroup(isGroupE)
   }
