@@ -1,3 +1,8 @@
+const abdomen = `
+ <path d="M29 135v-9c20-17 43-25 81-25s61 8 81 25v9Z" fill="#e9b18f" stroke="#845846" stroke-width="2"/>
+ <path d="M106 122q4 4 8 0" fill="none" stroke="#845846" stroke-width="2" stroke-linecap="round"/>
+`;
+
 const comparison = document.createElement('template');
 comparison.innerHTML = `
 <style>
@@ -16,38 +21,38 @@ comparison.innerHTML = `
  .note { font-size:.88rem }
  @media (max-width:520px) { .cases { grid-template-columns:1fr } }
 </style>
-<h4>La mateixa força sobre dues superfícies</h4>
-<p>La palma i la panxa pressionen un coixí amb <strong>20 N</strong> en tots dos casos. Compara l’àrea de contacte i la pressió mitjana.</p>
+<h4>Palma i punta del dit sobre la mateixa panxa</h4>
+<p>En aquesta simulació, la palma i la punta del dit fan la mateixa força (<strong>20 N</strong>) sobre la mateixa panxa. Fixa’t en la zona de contacte marcada en taronja.</p>
 <div class="cases">
  <figure>
-  <svg viewBox="0 0 220 124" aria-hidden="true">
-   <rect x="22" y="103" width="176" height="14" rx="6" fill="#dbeaf3" stroke="#7195ae"/>
+  <svg viewBox="0 0 220 144" aria-hidden="true">
+   ${abdomen}
    <path class="contact" d="M86 102h48" stroke="#c05034"/>
    <g class="actor">
     <path d="M37 68h34l13-14c5-5 11 1 7 6l-7 11 58 2c8 0 9 10 1 12l-13 2 17 2c6 1 5 9-1 10H92c-9 0-17-4-23-8H37Z" fill="#f3c6a9" stroke="#845846" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M110 87h20m-23 5h24" stroke="#b37b5e" stroke-width="1.5" stroke-linecap="round"/>
-    <path class="force" d="M161 44v43m-6-6 6 6 6-6"/>
+    <path class="force" d="M163 44v43m-6-6 6 6 6-6"/>
    </g>
   </svg>
   <figcaption><strong>Palma de la mà</strong><span>40 cm² · <strong>5 kPa</strong></span></figcaption>
  </figure>
  <figure>
-  <svg viewBox="0 0 220 124" aria-hidden="true">
-   <rect x="22" y="103" width="176" height="14" rx="6" fill="#dbeaf3" stroke="#7195ae"/>
-   <path class="contact" d="M50 102h120" stroke="#34809f"/>
+  <svg viewBox="0 0 220 144" aria-hidden="true">
+   ${abdomen}
+   <path class="contact" d="M106 102h9" stroke="#c05034"/>
    <g class="actor">
-    <path d="M43 40c22-13 34-21 56-23 27-2 49 6 76 22l1 28c-6 11-17 20-30 26-19 9-51 9-70 1-17-7-27-16-33-30Z" fill="#f3c6a9" stroke="#845846" stroke-width="2"/>
-    <path d="M43 40c22-13 34-21 56-23 27-2 49 6 76 22l1 14c-19-11-46-17-68-15-23 1-43 9-65 17Z" fill="#72abc8" stroke="#426984" stroke-width="2"/>
-    <path d="M108 87q3 4 7 0" fill="none" stroke="#845846" stroke-width="2" stroke-linecap="round"/>
-    <path class="force" d="M191 44v43m-6-6 6 6 6-6"/>
+    <path d="M43 32h34l11-6 18 2 15 13 3 19-4 9-4-13-1 36c0 11-11 11-11 0l-2-29-12-5-3 8-11-8H43Z" fill="#f3c6a9" stroke="#845846" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M106 90q4-3 8 0" fill="none" stroke="#b37b5e" stroke-width="1.5" stroke-linecap="round"/>
+    <path class="force" d="M163 44v43m-6-6 6 6 6-6"/>
    </g>
   </svg>
-  <figcaption><strong>Panxa</strong><span>100 cm² · <strong>2 kPa</strong></span></figcaption>
+  <figcaption><strong>Punta del dit índex</strong><span>2 cm² · <strong>100 kPa</strong></span></figcaption>
  </figure>
 </div>
 <button type="button">Reprodueix la comparació</button>
-<p><strong>Amb la mateixa força, la pressió augmenta quan l’àrea disminueix.</strong> Al pistó coneixem la diferència de pressió i l’àrea, i les multipliquem per trobar la força.</p>
-<p class="note">Les àrees i la força són valors d’exemple. La pressió mitjana no mesura el dolor.</p>
+<p><strong>Amb la mateixa força, la punta del dit fa 20 vegades més pressió en aquest exemple.</strong> Com que la força es concentra en una zona més petita de la panxa, pot fer més mal en aquell punt.</p>
+<p>Al pistó fem servir la mateixa relació. Si coneixem la diferència de pressió i l’àrea, les multipliquem per trobar la força.</p>
+<p class="note">Les àrees i la força són valors d’exemple. Els kPa mesuren pressió. El dolor també depèn de la sensibilitat de la zona.</p>
 `;
 
 class PressureContactDemo extends HTMLElement {
