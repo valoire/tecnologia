@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="308" viewBox="0 0 424 308" role="img" aria-labelledby="title description">
+  <title id="title">Cilindrada unitària d’un motor</title>
+  <desc id="description">Secció d’un cilindre. El diàmetre interior D es mesura entre les parets. La cursa C va del punt mort superior (PMS) al punt mort inferior (PMI). La zona blava entre els dos nivells representa el volum escombrat pel pistó.</desc>
+  <rect x="1" y="1" width="422" height="306" rx="18" fill="#f3f8fc" stroke="#c2dbe9"/>
+
+  <!-- La culata i les parets interiors delimiten la cambra i el cilindre. -->
+  <path d="M92 256V68h194v188h-16V85H108v171Z" fill="#b9c9d5" stroke="#486477" stroke-width="2"/>
+  <rect x="109" y="86" width="160" height="17" fill="#e1e9ef"/>
+  <rect x="109" y="103" width="160" height="113" fill="#b5e3f6"/>
+  <rect x="109" y="216" width="160" height="40" fill="#e9f1f7"/>
+
+  <!-- La cara superior del pistó marca els dos extrems de la cursa. -->
+  <path d="M108 103h162" fill="none" stroke="#215575" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <path d="M185 236h8l10 46h-15Z" fill="#92a9ba" stroke="#486477" stroke-width="2"/>
+  <rect x="110" y="216" width="158" height="25" rx="3" fill="#9db6c8" stroke="#486477" stroke-width="2"/>
+  <path d="M115 223h148m-148 6h148" stroke="#486477" stroke-width="2"/>
+
+  <g fill="none" stroke="#365f79" stroke-width="1.5">
+    <path d="M108 52v14m162-14v14M108 46h162"/>
+    <path d="M109 46l8-4v8Zm160 0-8-4v8Z" fill="#365f79"/>
+  </g>
+  <g fill="none" stroke="#a45723" stroke-width="1.5">
+    <path d="M286 103h46m-46 113h46m-9-112v111"/>
+    <path d="M323 104l-4 8h8Zm0 111-4-8h8Z" fill="#a45723"/>
+  </g>
+  <path d="M70 234h34" fill="none" stroke="#486477" stroke-width="1.5"/>
+
+  <g font-family="system-ui, sans-serif" font-size="15" font-weight="650" fill="#203f54">
+    <text x="189" y="34" text-anchor="middle">D · Diàmetre interior</text>
+    <text x="189" y="153" text-anchor="middle" fill="#104b6b" font-size="27" font-weight="750">Vᵤ</text>
+    <text x="189" y="177" text-anchor="middle" fill="#104b6b">Volum escombrat</text>
+    <text x="340" y="108">PMS</text>
+    <text x="340" y="221">PMI</text>
+    <text x="337" y="164" fill="#864319">C · Cursa</text>
+    <text x="24" y="239">Pistó</text>
+  </g>
+</svg>

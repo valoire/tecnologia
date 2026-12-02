@@ -536,7 +536,14 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 </details>
 </article></div></div><div class="example"><strong>EXEMPLE RESOLT PAS A PAS</strong><p>A 3.000 rpm, un cilindre 4T fa <strong>1.500 cicles/min</strong> i un cilindre 2T fa <strong>3.000 cicles/min</strong>.</p></div></section>
 </section><section class="topic unit-core" id="geometria-motor"><h2>3. Cilindrada, compressió i règim</h2><p class="deep-lead">La cilindrada mesura el volum desplaçat pel pistó. La relació de compressió compara dos volums del cilindre. El règim de gir permet calcular quants cicles o combustions fa el motor per minut.</p>
-<section class="unit-subtopic" id="cilindrada"><h3 class="unit-subtitle">Volum desplaçat i cilindrada total</h3><p class="deep-lead">La cilindrada és el volum que escombra el pistó entre el PMS i el PMI. La secció del cilindre és circular. Així podem deduir la fórmula a partir de la geometria que ja coneixem: volum = àrea de la base multiplicada per l'altura. La cilindrada total és la suma de les cilindrades de tots els cilindres.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>D és el diàmetre interior del cilindre; C és la cursa; N és el nombre de cilindres.</li><li>Converteix mm a cm abans de calcular: 10 mm = 1 cm.</li><li>No s'ha de confondre cilindrada amb volum de la cambra de combustió. Aquest darrer es manté al PMS.</li></ul></div><div class="derive"><h3>Cilindrada unitària</h3><p><strong>1. Base física o matemàtica:</strong> El volum d'un cilindre geomètric és V = A·h i l'àrea de la base és A = π·r².</p><p class="mathline">V = A·C; r = D/2</p><p><strong>2. Desenvolupament:</strong> V = π·r²·C = π·(D/2)²·C = π·D²·C/4.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>Vᵤ = (π·D²·C)/4</div></div>
+<section class="unit-subtopic" id="cilindrada"><h3 class="unit-subtitle">Volum desplaçat i cilindrada total</h3><p class="deep-lead">La cilindrada és el volum que escombra el pistó entre el PMS i el PMI. La secció del cilindre és circular. Així podem deduir la fórmula a partir de la geometria que ja coneixem: volum = àrea de la base multiplicada per l'altura. La cilindrada total és la suma de les cilindrades de tots els cilindres.</p><div class="concepts"><h3>Conceptes que cal entendre</h3><ul><li>D és el diàmetre interior del cilindre; C és la cursa; N és el nombre de cilindres.</li><li>Converteix mm a cm abans de calcular: 10 mm = 1 cm.</li><li>No s'ha de confondre cilindrada amb volum de la cambra de combustió. Aquest darrer es manté al PMS.</li></ul></div><div class="derive"><h3>Cilindrada unitària</h3><p><strong>1. Base física o matemàtica:</strong> El volum d'un cilindre geomètric és V = A·h i l'àrea de la base és A = π·r².</p>
+<figure class="asset">
+  <img src="imatges/cilindrada-unitaria.svg" width="424" height="308" loading="lazy"
+    alt="Cilindre amb el diàmetre interior D i la cursa C del pistó entre el PMS i el PMI. El blau marca el volum escombrat Vᵤ."
+    style="height:auto">
+  <figcaption>La zona blava és la cilindrada unitària. El pistó escombra aquest volum entre el punt mort superior (PMS) i el punt mort inferior (PMI).</figcaption>
+</figure>
+<p class="mathline">V = A·C; r = D/2</p><p><strong>2. Desenvolupament:</strong> V = π·r²·C = π·(D/2)²·C = π·D²·C/4.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>Vᵤ = (π·D²·C)/4</div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>V o Vᵤ, volum desplaçat per un cilindre · cm³</li><li>D, diàmetre interior · cm</li><li>r, radi · cm</li><li>C (h en el cilindre geomètric), cursa · cm</li><li>A, àrea del pistó · cm².</li></ul></div>
 </div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex7"><div class="ex-no">EXERCICI 13</div><p class="statement">Un motor té un diàmetre de cilindre de 80 mm i una cursa de 100 mm. Calcula la cilindrada unitària.</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
@@ -569,9 +576,27 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{background:#f4f9fd;colo
 <li>Cmax = 300/(π·7²/4) = 7,795 cm = 77,95 mm.</li>
 </ol>
 </details>
-</article></div></div><div class="derive"><h3>Cilindrada total</h3><p><strong>1. Base física o matemàtica:</strong> El volum total és la suma dels N volums desplaçats idèntics.</p><p class="mathline">Vₜ = Vᵤ + Vᵤ + ...</p><p><strong>2. Desenvolupament:</strong> Si hi ha N cilindres iguals, sumar N vegades és multiplicar per N.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>Vₜ = N·Vᵤ</div></div>
+</article></div></div><div class="derive"><h3>Cilindrada total</h3><p><strong>1. Base física o matemàtica:</strong> El volum total és la suma dels N volums desplaçats idèntics.</p>
+<figure class="asset">
+  <img src="imatges/cilindrada-total.svg" width="440" height="278" loading="lazy"
+    alt="Quatre cilindres de 500 cm³ cadascun sumen una cilindrada total de 2.000 cm³, equivalent a 2 litres."
+    style="height:auto">
+  <figcaption>Cada zona blava és el volum escombrat per un pistó. La suma dels quatre volums dona la cilindrada de tot el motor.</figcaption>
+</figure>
+<p class="mathline">Vₜ = Vᵤ + Vᵤ + ...</p><p><strong>2. Desenvolupament:</strong> Si hi ha N cilindres iguals, sumar N vegades és multiplicar per N.</p><div class="final-formula"><span>FÓRMULA QUE UTILITZAREM</span><div>Vₜ = N·Vᵤ</div></div>
 <div class="formula-legend"><strong>Llegenda de símbols i unitats</strong><ul><li>Vₜ, cilindrada total · cm³ o L</li><li>Vᵤ, cilindrada unitària · en la mateixa unitat que Vₜ</li><li>N, nombre de cilindres · sense unitats. 1.000 cm³ = 1 L.</li></ul></div>
-</div><div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex8"><div class="ex-no">EXERCICI 15</div><p class="statement">Un motor de quatre cilindres té D = 80 mm i C = 90 mm. Calcula la cilindrada total en litres.</p><details><summary>Veure la resolució pas a pas</summary>
+</div>
+<div class="concepts">
+  <h4>Nombre de cilindres i temps del motor</h4>
+  <p><strong>Cilindres.</strong> Un motor pot tenir un sol cilindre (monocilíndric) o diversos. Per exemple, n’hi ha de 2, 3, 4, 6 i 8 cilindres. A la fórmula de la cilindrada total, <strong>N</strong> és el nombre de cilindres.</p>
+  <p><strong>Temps.</strong> Per als motors de pistó d’aquesta unitat estudiem dos tipus de cicle. Cada temps és una cursa del pistó.</p>
+  <ul>
+    <li><strong>2 temps (2T).</strong> Dues curses del pistó i <strong>una volta del cigonyal (360°)</strong> per cicle.</li>
+    <li><strong>4 temps (4T).</strong> Quatre curses i <strong>dues voltes del cigonyal (720°)</strong> per cicle. Els temps són admissió, compressió, expansió i escapament.</li>
+  </ul>
+  <p>Per exemple, un motor de <strong>4 cilindres i 4 temps</strong> té quatre pistons i cadascun fa quatre curses per completar un cicle. <a href="#tipus">Veure les animacions de 2T i 4T</a>.</p>
+</div>
+<div class="practice-inline"><p><strong>Ara practica</strong></p><div class="exercises"><article class="exercise" id="ex8"><div class="ex-no">EXERCICI 15</div><p class="statement">Un motor de quatre cilindres té D = 80 mm i C = 90 mm. Calcula la cilindrada total en litres.</p><details><summary>Veure la resolució pas a pas</summary>
 <ol class="solution-steps">
 <li>Calcula el volum desplaçat per un cilindre en cm³. Multiplica per quatre i divideix per mil per obtenir litres.</li>
 <li>D = 8 cm.</li>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="278" viewBox="0 0 440 278" role="img" aria-labelledby="title description">
+  <title id="title">Cilindrada total d’un motor de quatre cilindres</title>
+  <desc id="description">Quatre cilindres iguals aporten 500 centímetres cúbics cadascun. La suma és de 2.000 centímetres cúbics, és a dir, 2 litres.</desc>
+  <defs>
+    <g id="cylinder">
+      <path d="M-32 112V0h64v112" fill="#e1e9ef" stroke="#486477" stroke-width="2"/>
+      <rect x="-25" y="12" width="50" height="68" fill="#b5e3f6"/>
+      <path d="M-25 12h50" fill="none" stroke="#215575" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <path d="M0 94v18" stroke="#486477" stroke-width="5"/>
+      <rect x="-25" y="80" width="50" height="14" rx="3" fill="#9db6c8" stroke="#486477" stroke-width="2"/>
+      <path d="M-20 85h40" stroke="#486477" stroke-width="1.5"/>
+      <text x="0" y="55" font-size="21" font-weight="750" fill="#104b6b">Vᵤ</text>
+      <text x="0" y="134" font-size="15" font-weight="700">500 cm³</text>
+    </g>
+  </defs>
+
+  <rect x="1" y="1" width="438" height="276" rx="18" fill="#f3f8fc" stroke="#c2dbe9"/>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" fill="#203f54">
+    <text x="220" y="33" font-size="19" font-weight="750">Un motor amb quatre cilindres iguals</text>
+    <use href="#cylinder" x="65" y="57"/>
+    <use href="#cylinder" x="168" y="57"/>
+    <use href="#cylinder" x="272" y="57"/>
+    <use href="#cylinder" x="375" y="57"/>
+    <g font-size="19" font-weight="750">
+      <text x="117" y="191">+</text>
+      <text x="220" y="191">+</text>
+      <text x="323" y="191">+</text>
+    </g>
+    <path d="M31 204v8h378v-8m-189 8v14" fill="none" stroke="#365f79" stroke-width="2"/>
+    <rect x="26" y="226" width="388" height="35" rx="9" fill="#dbeef8"/>
+    <text x="220" y="250" font-size="18" font-weight="750">Vₜ = 4 × 500 cm³ = 2.000 cm³ = 2 L</text>
+  </g>
+</svg>
