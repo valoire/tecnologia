@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="268" viewBox="0 0 520 268" role="img" aria-labelledby="title description">
+  <title id="title">Volum mínim i volum màxim del cilindre</title>
+  <desc id="description">Amb el pistó a dalt, al punt mort superior, el gas ocupa només la cambra, de color taronja. Amb el pistó a baix, al punt mort inferior, el gas ocupa la cambra i el volum escombrat, de color blau.</desc>
+  <defs>
+    <g id="cylinder">
+      <path d="M66 213V65h128v148h-12V77H78v136Z" fill="#b9c9d5" stroke="#486477" stroke-width="2"/>
+      <rect x="79" y="78" width="102" height="22" fill="#f3c59a"/>
+    </g>
+    <g id="piston" fill="#9db6c8" stroke="#486477" stroke-width="2">
+      <path d="M126 17h8v21h-8Z"/>
+      <rect x="79" y="0" width="102" height="17" rx="3"/>
+      <path d="M83 5h94m-94 4h94" fill="none"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="518" height="266" rx="16" fill="#f3f8fc" stroke="#c2dbe9"/>
+  <path d="M260 22v223" stroke="#c2dbe9"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#203f54">
+    <g transform="translate(0 0)">
+      <text x="130" y="30" font-size="19" font-weight="750">PMS · Pistó a dalt</text>
+      <text x="130" y="52" font-size="16">Volum mínim</text>
+      <use href="#cylinder"/>
+      <use href="#piston" y="100"/>
+      <text x="130" y="94" font-size="14" font-weight="700" fill="#693b1b">Cambra</text>
+      <text x="130" y="239" font-size="17" font-weight="750">Només la cambra</text>
+    </g>
+    <g transform="translate(260 0)">
+      <text x="130" y="30" font-size="19" font-weight="750">PMI · Pistó a baix</text>
+      <text x="130" y="52" font-size="16">Volum màxim</text>
+      <use href="#cylinder"/>
+      <rect x="79" y="100" width="102" height="77" fill="#b5e3f6"/>
+      <path d="M79 100h102" fill="none" stroke="#486477" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <use href="#piston" y="177"/>
+      <text x="130" y="94" font-size="14" font-weight="700" fill="#693b1b">Cambra</text>
+      <text x="130" y="134" font-size="14" font-weight="700" fill="#104b6b">Volum</text>
+      <text x="130" y="153" font-size="14" font-weight="700" fill="#104b6b">escombrat</text>
+      <text x="130" y="239" font-size="17" font-weight="750">Cambra + volum escombrat</text>
+    </g>
+  </g>
+</svg>
